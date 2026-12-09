@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Фризьорски салон „Ема“ — Пловдив</title>
+  <meta name="description" content="Фризьорски салон „Ема“ в Пловдив — подстригване, боядисване и прически. Адрес, работно време и телефон за записване.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#content" class="skip-link">Към съдържанието</a>
+
+  <p class="demo-banner">Демо сайт — салон „Ема“ е измислен. Полетата „[да се уточни]“ се попълват с реални данни.</p>
+
+  <header class="site-header">
+    <a href="#content" class="brand" aria-label="Салон „Ема“ — начало">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M11 9h10M11 16h8M11 23h10M11 9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>Ема</span>
+    </a>
+    <nav aria-label="Основна навигация">
+      <ul>
+        <li><a href="#uslugi">Услуги</a></li>
+        <li><a href="#za-nas">За нас</a></li>
+        <li><a href="#rabotno-vreme">Работно време</a></li>
+        <li><a href="#kontakti">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Фризьорски салон · Пловдив</p>
+        <h1 id="hero-title">Салон „Ема“</h1>
+        <p class="lead">Подстригване, боядисване и прически в Пловдив. Запазете час по телефона.</p>
+        <div class="actions">
+          <!-- ТЕЛЕФОН: когато има реален номер, всички бутони „Запази час“ стават href="tel:+359XXXXXXXXX". Докато няма — водят към #kontakti. -->
+          <a class="button primary" href="#kontakti" data-call>Запази час</a>
+          <a class="button" href="#uslugi">Виж услугите</a>
+        </div>
+        <ul class="hero-tags" role="list">
+          <li>Подстригване</li>
+          <li>Боядисване</li>
+          <li>Прически</li>
+        </ul>
+      </div>
+
+      <!-- Собствена илюстрация: огледало-арка с коси и ножица (CSS/SVG, без чужди снимки) -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 520" class="mirror">
+          <defs>
+            <clipPath id="arch-clip">
+              <path d="M20 520V210a180 180 0 0 1 360 0v310z"/>
+            </clipPath>
+          </defs>
+          <path class="mirror-frame" d="M8 520V210a192 192 0 0 1 384 0v310"/>
+          <g clip-path="url(#arch-clip)">
+            <rect class="mirror-glass" width="400" height="520"/>
+            <circle class="mirror-glow" cx="290" cy="150" r="150"/>
+            <g class="hair">
+              <path d="M-20 140C80 120 120 220 60 300S40 460 140 540"/>
+              <path d="M20 100C130 90 170 200 110 290S90 450 200 540"/>
+              <path d="M70 70C190 70 220 190 160 280S140 450 260 540"/>
+              <path d="M130 50C250 60 270 180 210 270S190 450 320 540"/>
+              <path d="M200 40C310 60 320 180 260 265S250 450 390 540"/>
+              <path d="M270 40C370 70 370 180 310 260S310 440 440 540"/>
+            </g>
+            <g class="scissors" transform="translate(255 330) rotate(-30) scale(1.6)">
+              <path class="blade" d="M-12 22L30 -118L3 2Z"/>
+              <path class="blade" d="M12 22L-30 -118L-3 2Z"/>
+              <circle class="handle" cx="-22" cy="40" r="19"/>
+              <circle class="handle" cx="22" cy="40" r="19"/>
+              <circle class="pivot" r="5"/>
+            </g>
+          </g>
+          <g class="sparkles">
+            <path d="M60 60l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/>
+            <path d="M360 430l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="uslugi" class="section" aria-labelledby="uslugi-title">
+      <h2 id="uslugi-title">Услуги</h2>
+      <p class="section-intro">Точният списък с услуги и цени — <span class="todo">[да се уточни]</span>.</p>
+      <ul class="cards" role="list">
+        <li class="card">
+          <h3>Дамско подстригване</h3>
+          <p class="price">Цена: <span class="todo">[да се уточни]</span></p>
+        </li>
+        <li class="card">
+          <h3>Мъжко подстригване</h3>
+          <p class="price">Цена: <span class="todo">[да се уточни]</span></p>
+        </li>
+        <li class="card">
+          <h3>Боядисване</h3>
+          <p class="price">Цена: <span class="todo">[да се уточни]</span></p>
+        </li>
+        <li class="card">
+          <h3>Прически за повод</h3>
+          <p class="price">Цена: <span class="todo">[да се уточни]</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="za-nas" class="section alt" aria-labelledby="za-nas-title">
+      <div class="split">
+        <div>
+          <h2 id="za-nas-title">За нас</h2>
+          <p>Кратко представяне на салона и екипа — <span class="todo">[да се уточни]</span>.</p>
+          <p>От кога работи салонът — <span class="todo">[да се уточни]</span>.</p>
+        </div>
+        <figure class="photo-slot">
+          <div class="photo-placeholder">
+            <span class="todo">[снимка на салона — да се уточни]</span>
+          </div>
+          <figcaption>Тук ще стои снимка, предоставена от салона.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="rabotno-vreme" class="section" aria-labelledby="vreme-title">
+      <h2 id="vreme-title">Работно време</h2>
+      <dl class="hours">
+        <div><dt>Понеделник – Петък</dt><dd><span class="todo">[да се уточни]</span></dd></div>
+        <div><dt>Събота</dt><dd><span class="todo">[да се уточни]</span></dd></div>
+        <div><dt>Неделя</dt><dd><span class="todo">[да се уточни]</span></dd></div>
+      </dl>
+    </section>
+
+    <section id="kontakti" class="section alt" aria-labelledby="kontakti-title">
+      <h2 id="kontakti-title">Контакти</h2>
+      <div class="contact-grid">
+      <ul class="contact-list" role="list">
+        <li>
+          <span class="label">Телефон</span>
+          <!-- Когато има номер: <a href="tel:+359XXXXXXXXX" data-call>0XXX XXX XXX</a> -->
+          <span class="todo">[да се уточни]</span>
+        </li>
+        <li>
+          <span class="label">Адрес</span>
+          <address>гр. Пловдив, <span class="todo">[улица и номер — да се уточни]</span></address>
+        </li>
+        <li>
+          <span class="label">Социални мрежи</span>
+          <span class="todo">[да се уточни]</span>
+        </li>
+      </ul>
+
+      <figure class="map">
+        <!-- КАРТА: щом адресът е известен, замени „Пловдив“ в двата адреса по-долу с пълния адрес (URL-кодиран). -->
+        <iframe
+          src="https://www.google.com/maps?q=%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2&amp;hl=bg&amp;output=embed"
+          title="Карта: местоположение на салон „Ема“ в Пловдив"
+          width="600" height="450"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <figcaption>
+          Картата показва Пловдив, докато адресът е <span class="todo">[да се уточни]</span>.
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2">Отвори в Google Maps</a>
+        </figcaption>
+      </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Салон „Ема“, Пловдив</p>
+  </footer>
+
+  <!-- ТЕЛЕФОН: когато има номер → href="tel:+359XXXXXXXXX" и текст „Обади се и запази час“ -->
+  <a class="call-bar" href="#kontakti" data-call>Запази час</a>
+</body>
+</html>

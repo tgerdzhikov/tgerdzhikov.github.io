@@ -1,0 +1,444 @@
+@layer reset, tokens, base, layout, components;
+
+@layer reset {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+  ul[role="list"] { list-style: none; padding: 0; }
+  img, svg { display: block; max-inline-size: 100%; }
+  :where(a, button, iframe, section, div, li, figure) { box-sizing: border-box; }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Сурови цветове */
+    --plum-light: oklch(42% 0.11 350);
+    --plum-dark: oklch(80% 0.09 350);
+    --cream-light: oklch(98% 0.012 80);
+    --cream-dark: oklch(20% 0.015 340);
+    --ink-light: oklch(24% 0.02 340);
+    --ink-dark: oklch(94% 0.01 80);
+    --soft-light: oklch(94% 0.025 40);
+    --soft-dark: oklch(25% 0.025 340);
+    --muted-light: oklch(45% 0.02 340);
+    --muted-dark: oklch(78% 0.015 80);
+
+    /* Резервни стойности (без light-dark()) */
+    --accent: var(--plum-light);
+    --bg: var(--cream-light);
+    --text: var(--ink-light);
+    --surface: var(--soft-light);
+    --muted: var(--muted-light);
+    --on-accent: white;
+
+    @media (prefers-color-scheme: dark) {
+      --accent: var(--plum-dark);
+      --bg: var(--cream-dark);
+      --text: var(--ink-dark);
+      --surface: var(--soft-dark);
+      --muted: var(--muted-dark);
+      --on-accent: var(--cream-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --accent: light-dark(var(--plum-light), var(--plum-dark));
+      --bg: light-dark(var(--cream-light), var(--cream-dark));
+      --text: light-dark(var(--ink-light), var(--ink-dark));
+      --surface: light-dark(var(--soft-light), var(--soft-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --on-accent: light-dark(white, var(--cream-dark));
+    }
+
+    --border: color-mix(in oklab, var(--text) 18%, transparent);
+    --todo-bg: color-mix(in oklab, oklch(85% 0.15 90) 45%, transparent);
+
+    --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+    --space-s: 0.75rem;
+    --space-m: 1.25rem;
+    --space-l: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    --radius: 1rem;
+    --content: 70rem;
+    --header-h: 4rem;
+
+    accent-color: var(--accent);
+  }
+}
+
+@layer base {
+  html { scroll-padding-block-start: calc(var(--header-h) + 1rem); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 5rem); font-weight: 600; }
+  h2 { font-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem); margin-block-end: var(--space-m); }
+  h3 { font-size: 1.3rem; }
+
+  p { text-wrap: pretty; max-inline-size: 65ch; }
+
+  a { color: var(--accent); }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  address { font-style: normal; }
+}
+
+@layer layout {
+  .section {
+    padding-block: var(--space-l);
+    padding-inline: max(var(--space-m), (100% - var(--content)) / 2);
+  }
+  .section.alt { background: var(--surface); }
+  .section-intro { color: var(--muted); margin-block-end: var(--space-m); }
+
+  .split {
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    @media (width >= 48rem) { grid-template-columns: 1fr 1fr; }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    z-index: 100;
+    translate: 0 -200%;
+    &:focus-visible { translate: 0 0; }
+  }
+
+  .demo-banner {
+    max-inline-size: none;
+    padding: 0.5rem var(--space-m);
+    text-align: center;
+    font-size: 0.875rem;
+    background: var(--todo-bg);
+  }
+
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem var(--space-m);
+    min-block-size: var(--header-h);
+    padding-inline: max(var(--space-m), (100% - var(--content)) / 2);
+    background: color-mix(in oklab, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-block-end: 1px solid var(--border);
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.25rem;
+      list-style: none;
+      padding: 0;
+    }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding-inline: 0.6rem;
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.95rem;
+      &:hover { color: var(--accent); }
+    }
+
+    @media (width < 40rem) {
+      nav { inline-size: 100%; }
+      nav ul { margin-inline: -0.5rem; }
+      nav a { padding-inline: 0.5rem; font-size: 0.9rem; }
+    }
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .brand-mark { inline-size: 1.75rem; block-size: 1.75rem; }
+
+  .hero {
+    --hero-rose: light-dark(oklch(88% 0.06 15), oklch(32% 0.08 350));
+    --hero-peach: light-dark(oklch(93% 0.05 60), oklch(27% 0.05 30));
+    --hero-lilac: light-dark(oklch(88% 0.05 320), oklch(26% 0.07 320));
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: var(--space-l);
+    align-items: center;
+    padding-block: var(--space-l);
+    padding-inline: max(var(--space-m), (100% - var(--content)) / 2);
+    overflow: clip;
+    background:
+      radial-gradient(40rem 30rem at 85% 20%, var(--hero-rose), transparent 70%),
+      radial-gradient(35rem 30rem at 10% 90%, var(--hero-peach), transparent 70%),
+      radial-gradient(30rem 25rem at 50% 50%, var(--hero-lilac), transparent 70%),
+      var(--bg);
+
+    @media (width >= 56rem) {
+      grid-template-columns: 1.1fr 0.9fr;
+      min-block-size: min(85dvh, 48rem);
+    }
+  }
+  .hero-inner { position: relative; z-index: 1; max-inline-size: 38rem; }
+  .hero h1 {
+    font-size: clamp(3rem, 1.5rem + 6vw, 6.5rem);
+    letter-spacing: -0.01em;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: var(--space-m);
+    li {
+      padding: 0.3rem 0.9rem;
+      border: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--bg) 60%, transparent);
+      font-size: 0.9rem;
+    }
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-block-end: var(--space-s);
+  }
+  .lead {
+    font-size: clamp(1.1rem, 1rem + 0.6vw, 1.35rem);
+    color: var(--muted);
+    margin-block: var(--space-m) var(--space-l);
+  }
+
+  /* Собствена декорация с CSS — без чужди снимки */
+  .hero-art {
+    justify-self: center;
+    inline-size: min(100%, 17rem);
+    @media (width >= 56rem) { inline-size: min(100%, 26rem); }
+  }
+  .mirror {
+    inline-size: 100%;
+    block-size: auto;
+    filter: drop-shadow(0 1.5rem 2.5rem color-mix(in oklab, var(--accent) 30%, transparent));
+
+    .mirror-frame {
+      fill: none;
+      stroke: light-dark(oklch(72% 0.09 70), oklch(70% 0.08 70));
+      stroke-width: 6;
+    }
+    .mirror-glass { fill: light-dark(oklch(45% 0.12 350), oklch(36% 0.1 350)); }
+    .mirror-glow { fill: light-dark(oklch(70% 0.12 20 / 0.55), oklch(60% 0.12 20 / 0.45)); }
+    .hair path {
+      fill: none;
+      stroke: oklch(96% 0.02 60 / 0.55);
+      stroke-width: 9;
+      stroke-linecap: round;
+    }
+    .hair path:nth-child(even) { stroke: oklch(85% 0.08 60 / 0.45); stroke-width: 5; }
+    .scissors {
+      .blade { fill: oklch(97% 0.01 80); }
+      .handle { fill: none; stroke: oklch(80% 0.1 70); stroke-width: 7; }
+      .pivot { fill: oklch(80% 0.1 70); }
+    }
+    .sparkles path { fill: light-dark(oklch(72% 0.09 70), oklch(80% 0.09 70)); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hair path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: hair-draw 2.4s ease-out forwards;
+    }
+    .hair path:nth-child(2) { animation-delay: 0.15s; }
+    .hair path:nth-child(3) { animation-delay: 0.3s; }
+    .hair path:nth-child(4) { animation-delay: 0.45s; }
+    .hair path:nth-child(5) { animation-delay: 0.6s; }
+    .hair path:nth-child(6) { animation-delay: 0.75s; }
+  }
+  @keyframes hair-draw { to { stroke-dashoffset: 0; } }
+
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+    &:hover { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+    &.primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      &:hover { background: color-mix(in oklab, var(--accent) 85%, var(--text)); }
+    }
+  }
+
+  .cards {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .card {
+    padding: var(--space-m);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    border-block-start: 4px solid var(--accent);
+    h3 { margin-block-end: var(--space-s); }
+  }
+  .price { color: var(--muted); }
+
+  .photo-slot figcaption { color: var(--muted); font-size: 0.9rem; margin-block-start: var(--space-s); }
+  .photo-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-m);
+    text-align: center;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+
+  .hours {
+    display: grid;
+    max-inline-size: 32rem;
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.25rem var(--space-m);
+      padding-block: var(--space-s);
+    }
+    > div:not(:last-child) { border-block-end: 1px solid var(--border); }
+    dt { font-weight: 600; }
+  }
+
+  .contact-list {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    li { display: grid; gap: 0.25rem; justify-items: start; }
+  }
+  .contact-grid {
+    display: grid;
+    gap: var(--space-l);
+    @media (width >= 56rem) {
+      grid-template-columns: 1fr 1.4fr;
+      align-items: start;
+      .contact-list { grid-template-columns: 1fr; }
+    }
+  }
+
+  .map {
+    iframe {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 3;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--bg);
+      box-shadow: 0 0.75rem 2rem color-mix(in oklab, var(--accent) 15%, transparent);
+    }
+    figcaption {
+      margin-block-start: var(--space-s);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    a { display: inline-block; min-block-size: 1.5rem; font-weight: 600; }
+  }
+
+  .label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* Липсващи данни — видимо маркирани */
+  .todo {
+    background: var(--todo-bg);
+    padding-inline: 0.3em;
+    border-radius: 0.25em;
+    font-style: italic;
+  }
+
+  .site-footer {
+    padding: var(--space-l) var(--space-m) calc(var(--space-l) + 4rem);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    p { margin-inline: auto; }
+    @media (width >= 48rem) { padding-block-end: var(--space-l); }
+  }
+
+  /* Бутон за записване, закачен долу — само на телефон */
+  .call-bar {
+    position: fixed;
+    inset-inline: var(--space-s);
+    inset-block-end: max(var(--space-s), env(safe-area-inset-bottom));
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 0.5rem 1.5rem color-mix(in oklab, black 25%, transparent);
+    @media (width >= 48rem) { display: none; }
+  }
+
+  @media (forced-colors: active) {
+    .todo, .demo-banner { border: 1px solid CanvasText; }
+    .call-bar, .button.primary { border: 2px solid ButtonText; }
+  }
+}
