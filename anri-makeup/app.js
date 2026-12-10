@@ -96,8 +96,118 @@ function render(data) {
   if (!data.showBrands) document.getElementById("za-brandove")?.remove();
 }
 
+/* ---------- Записване за грим (демо) ---------- */
+
+const SLOTS = ["09:00", "11:00", "13:00", "15:00", "17:00"]; // примерни свободни часове
+
+function isoDay(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+// Следващите 30 дни (от утре); неделите са затворени.
+function nextDays(from = new Date(), count = 30) {
+  const fmtW = new Intl.DateTimeFormat("bg-BG", { weekday: "short" });
+  const fmtD = new Intl.DateTimeFormat("bg-BG", { day: "numeric", month: "short" });
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i + 1);
+    return { iso: isoDay(d), weekday: fmtW.format(d), label: fmtD.format(d), closed: d.getDay() === 0 };
+  });
+}
+
+function bookingForm(serviceId) {
+  const days = nextDays();
+  return `
+    <form id="booking-form" class="booking-form">
+      <fieldset>
+        <legend>1. Услуга</legend>
+        <div class="choices">
+          ${ANRI.services.map(s => `
+            <label class="choice"><input type="radio" name="service" value="${esc(s.id)}" required
+              ${s.id === serviceId ? "checked" : ""}><span>${esc(s.name)}</span></label>`).join("")}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Ден</legend>
+        <p class="hint">Неделя е почивен ден.</p>
+        <div class="choices days">
+          ${days.map(d => `
+            <label class="choice day${d.closed ? " closed" : ""}"><input type="radio" name="day" value="${d.iso}" required
+              ${d.closed ? "disabled" : ""}><span><small>${esc(d.weekday)}</small> ${esc(d.label)}</span></label>`).join("")}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3. Час</legend>
+        <p class="hint">Примерни свободни часове.</p>
+        <div class="choices">
+          ${SLOTS.map(t => `
+            <label class="choice"><input type="radio" name="time" value="${t}" required><span>${t}</span></label>`).join("")}
+        </div>
+      </fieldset>
+      <section class="summary" aria-live="polite" aria-labelledby="summary-title">
+        <h2 id="summary-title">4. Обобщение</h2>
+        <p id="booking-summary">Избери услуга, ден и час.</p>
+        ${ANRI.bookingUrl
+          ? `<a class="button primary" id="booking-confirm" href="${esc(ANRI.bookingUrl)}" target="_blank" rel="noopener">Потвърди</a>`
+          : `<button class="button primary" id="booking-confirm" type="submit">Потвърди</button>`}
+      </section>
+    </form>`;
+}
+
+function bookingChoice(form) {
+  const f = new FormData(form);
+  const service = ANRI.services.find(s => s.id === f.get("service"));
+  return { service, day: f.get("day"), time: f.get("time") };
+}
+
+function updateSummary(form) {
+  const { service, day, time } = bookingChoice(form);
+  const out = form.querySelector("#booking-summary");
+  out.textContent = service && day && time
+    ? `${service.name} · ${formatDate(day)} · ${time} · Цена: ${formatPrice(service.price)}`
+    : "Избери услуга, ден и час.";
+}
+
+function openBooking(serviceId) {
+  const dialog = document.getElementById("booking");
+  const body = document.getElementById("booking-body");
+  body.innerHTML = bookingForm(serviceId);
+  const form = body.querySelector("#booking-form");
+  form.addEventListener("change", () => updateSummary(form));
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // демо: нищо не се изпраща
+    const { service, day, time } = bookingChoice(form);
+    body.innerHTML = `
+      <div class="confirmation" tabindex="-1">
+        <h2>Готово — това е пример</h2>
+        <p><strong>${esc(service.name)}</strong>, ${esc(formatDate(day))}, ${esc(time)}.</p>
+        <p>Това е пример. В истинския сайт часът ще се запази в календара на Франческа.</p>
+        <p>Нищо не е изпратено. За истински час: <a href="tel:+359${esc(ANRI.phone.slice(1))}">${esc(ANRI.phone)}</a>.</p>
+        <form method="dialog"><button class="button secondary">Затвори</button></form>
+      </div>`;
+    body.querySelector(".confirmation").focus();
+  });
+  updateSummary(form);
+  dialog.showModal();
+  // Фокус: избраната услуга или първото поле.
+  (form.querySelector("input:checked") || form.querySelector("input"))?.focus();
+}
+
+function initBooking() {
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("a.book[data-service]");
+    if (!btn) return;
+    e.preventDefault();
+    openBooking(btn.dataset.service);
+  });
+  // Резервен вариант за браузъри без command/commandfor.
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    document.querySelector("#booking .close")?.addEventListener("click", () => document.getElementById("booking").close());
+  }
+}
+
 if (window.ANRI) {
   render(window.ANRI);
+  initBooking();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }

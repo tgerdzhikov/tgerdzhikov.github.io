@@ -127,6 +127,14 @@
     <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
   </footer>
 
+  <dialog id="booking" class="booking" aria-labelledby="booking-title" closedby="any">
+    <div class="booking-head">
+      <h1 id="booking-title">Запиши час</h1>
+      <button type="button" class="close" command="close" commandfor="booking" aria-label="Затвори">×</button>
+    </div>
+    <div id="booking-body"></div>
+  </dialog>
+
   <nav class="sticky-bar" aria-label="Бързи действия">
     <a class="button primary" href="#grim">Запиши час</a>
     <a class="button secondary" href="tel:+359894737073">Обади се</a>
