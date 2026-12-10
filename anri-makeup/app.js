@@ -357,7 +357,10 @@ function initGifts() {
     (open ? gift.querySelector(".gift-inside .button") : cover).focus({ preventScroll: true });
   };
   document.querySelectorAll(".gift").forEach(gift => {
-    gift.querySelector(".gift-cover").addEventListener("click", () => setOpen(gift, true));
+    // Кликът където и да е по затворената картичка я отваря — и по ваучера, показан под повдигнатия капак.
+    gift.addEventListener("click", e => {
+      if (!gift.classList.contains("is-open") && !e.target.closest(".gift-close")) setOpen(gift, true);
+    });
     gift.querySelector(".gift-close").addEventListener("click", () => setOpen(gift, false));
   });
 }
@@ -413,6 +416,72 @@ function initTilt() {
       set(clamp(e.gamma / 30), clamp((e.beta - 45) / 30));
     });
   }
+}
+
+const desk3d = matchMedia("(min-width: 1024px) and (pointer: fine)");
+
+// Картите на услугите (само компютър с мишка): наклон към мишката до 8° и отблясък на мястото ѝ.
+function initServiceTilt() {
+  const list = document.getElementById("services-list");
+  if (!list || reduceMotion.matches || !desk3d.matches) return;
+  const MAX = 8;
+  let card = null, ev = null, queued = false;
+  const draw = () => {
+    queued = false;
+    if (!card || !ev) return;
+    const r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+    card.style.setProperty("--rx", `${((.5 - y) * 2 * MAX).toFixed(2)}deg`);
+    card.style.setProperty("--ry", `${((x - .5) * 2 * MAX).toFixed(2)}deg`);
+    card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+    card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+  };
+  const leave = c => { c.classList.remove("is-tilting"); ["--rx", "--ry"].forEach(p => c.style.removeProperty(p)); };
+  list.addEventListener("pointermove", e => {
+    const c = e.target.closest(".flip");
+    if (c !== card) { card && leave(card); card = c; card?.classList.add("is-tilting"); }
+    ev = e;
+    if (!queued) { queued = true; requestAnimationFrame(draw); }
+  });
+  list.addEventListener("pointerleave", () => { card && leave(card); card = null; });
+}
+
+// Секциите като слоеве — резервен вариант за браузъри без scroll-driven animations (същото като CSS „recede“).
+function initRecedeFallback() {
+  if (CSS.supports?.("(animation-timeline: view()) and (animation-range: entry)") || reduceMotion.matches || !desk3d.matches) return;
+  const secs = [...document.querySelectorAll("main > .section")];
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const vh = innerHeight;
+    for (const s of secs) {
+      const b = s.getBoundingClientRect().bottom, p = Math.min(1, Math.max(0, (vh - b) / vh)); // 0: долният ръб е долу на екрана, 1: горе
+      s.style.transform = p ? `perspective(1000px) translateZ(${(-64 * p).toFixed(1)}px)` : "";
+      s.style.filter = p ? `brightness(${(1 - .14 * p).toFixed(3)})` : "";
+    }
+  };
+  update();
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+}
+
+// Въртящата се 3D чаша (само компютър с мишка): 19 кадъра (0–180°) от Blender се сменят, докато началото излиза от екрана.
+// На телефон и при намалено движение остава статичният рендер — кадрите изобщо не се свалят.
+function initGlassSpin() {
+  const img = document.querySelector(".hero-glass img"), hero = document.querySelector(".hero");
+  if (!img || !hero || reduceMotion.matches || !desk3d.matches || navigator.connection?.saveData) return;
+  const N = 19, urls = Array.from({ length: N }, (_, i) => `images/glass-spin/glass-${String(i).padStart(2, "0")}.webp`);
+  const frames = urls.map(u => Object.assign(new Image(), { src: u }));
+  Promise.all(frames.map(f => f.decode())).then(() => {
+    img.closest("picture")?.querySelector("source")?.remove();
+    let cur = -1, queued = false;
+    const show = () => {
+      queued = false;
+      const end = hero.getBoundingClientRect().bottom + scrollY, p = Math.min(1, Math.max(0, scrollY / end));
+      const i = Math.round(p * (N - 1));
+      if (i !== cur) { cur = i; img.src = urls[i]; }
+    };
+    show();
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(show); } }, { passive: true });
+  }).catch(() => {}); // без кадри остава статичната чаша
 }
 
 // Броячът на местата отброява плавно до истинското число, когато картата се покаже.
@@ -677,6 +746,9 @@ if (window.ANRI) {
   initCounters();
   initTrail();
   initHeroGlass();
+  initGlassSpin();
+  initServiceTilt();
+  initRecedeFallback();
   initWineSway();
   initBrushes();
   initSignature();

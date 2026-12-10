@@ -713,3 +713,47 @@ body { padding-bottom: 72px; }
   to { mask-size: 260% 190%, 100% 100%; }
 }
 @keyframes drift { from { translate: 0 var(--d); } to { translate: 0 calc(var(--d) * -1); } }
+
+/* =========================================================
+   Повече 3D на компютър с мишка (≥1024px, pointer: fine). Телефонът и таблетът не се променят.
+   ========================================================= */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Секциите като слоеве: щом следващата влиза отдолу, предишната се отдалечава назад и леко потъмнява */
+  main > .section { transform-origin: 50% 100%; }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    main > .section { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    :is(#grim, #vaucheri, #za-franceska) {
+      animation-name: brush, recede; animation-timeline: view(), view(); animation-range: cover 0% cover 55vh, exit 0% exit 100%;
+    }
+    #vecheri { animation-name: brush-wide, recede; animation-timeline: view(), view(); animation-range: cover 0% cover 55vh, exit 0% exit 100%; }
+  }
+
+  /* Картите на услугите: наклон към мишката (до 8°) и отблясък, който я следва */
+  #services-list .flip {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .25s ease-out;
+  }
+  #services-list .flip::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); pointer-events: none;
+    transform: translateZ(1px); /* над обръщащите се страни (3D) */
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .7), rgb(255 255 255 / .25) 22%, rgb(255 255 255 / 0) 50%);
+    opacity: 0; transition: opacity .3s;
+  }
+  #services-list .flip.is-tilting { transition: transform .08s linear; }
+  #services-list .flip.is-tilting::after { opacity: 1; }
+
+  /* Ваучерите: при посочване панделката се развързва от възела навън, а капакът се повдига в 3D */
+  .gift-ribbon {
+    mask-image: radial-gradient(circle at 50% 50%, transparent var(--untie), #000 calc(var(--untie) + 1px));
+    transition: --untie .5s ease-in, opacity .5s ease-in .1s;
+  }
+  .gift:not(.is-open):is(:hover, :focus-within) .gift-ribbon { --untie: 75%; opacity: 0; }
+  .gift:not(.is-open):is(:hover, :focus-within) .gift-cover {
+    transform: translateY(-.5rem) rotateX(-76deg); box-shadow: 0 18px 28px rgb(74 15 29 / .28);
+    transition-delay: .2s;
+  }
+  .gift:not(.is-open) { cursor: pointer; }
+}
+@property --untie { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@keyframes recede { to { transform: perspective(1000px) translateZ(-64px); filter: brightness(.86); } }

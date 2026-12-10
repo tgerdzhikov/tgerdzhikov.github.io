@@ -34,3 +34,7 @@
 | playfair-display-cyrillic.woff2, playfair-display-latin.woff2 | Playfair Display (Claus Eggers Sørensen) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Playfair+Display/license |
 
 Началото вече няма снимка: фонът е CSS градиент, а чашата и надписът ANRI са собствен SVG/текст.
+
+## Собствени 3D рендери (без чужди снимки)
+
+- `images/glass-render*.{webp,png}` и `images/glass-spin/glass-00…35.webp` — чаша вино, моделирана и рендерирана в Blender (Cycles) от скрипта в `_blender/anri-glass/`. Златното „A“ на въртящите се кадри е изписано с шрифта Playfair Display (SIL Open Font License 1.1, вж. по-горе).
