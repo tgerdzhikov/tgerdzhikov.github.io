@@ -13,10 +13,10 @@ window.ANRI = {
 
   // price: число в € или "[да се уточни]"
   services: [
-    { id: "bridal",   name: "Булчински грим", duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
-    { id: "evening",  name: "Вечерен грим",   duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
-    { id: "occasion", name: "Грим за повод",  duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
-    { id: "trial",    name: "Пробен грим",    duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" }
+    { id: "bridal", photo: { src: "https://images.unsplash.com/photo-1730486559425-45221a85d6dd", alt: "Булка с деликатен грим и воал" },   name: "Булчински грим", duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
+    { id: "evening", photo: { src: "https://images.unsplash.com/photo-1594465919760-441fe5908ab0", alt: "Жена с червено червило и златни обеци" },  name: "Вечерен грим",   duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
+    { id: "occasion", photo: { src: "https://images.unsplash.com/photo-1773688189414-7637b9b138e1", alt: "Гримьорка нанася руж с четка" }, name: "Грим за повод",  duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
+    { id: "trial", photo: { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348", alt: "Комплект розови четки за грим" },    name: "Пробен грим",    duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" }
   ],
 
   // spotsLeft/capacity: null = не е известно
@@ -26,8 +26,17 @@ window.ANRI = {
 
   // Примерни събития: датите и местата са само за демото, ясно отбелязани с „(пример)“.
   events: [
-    { id: "mw-1", kind: "makeup-wine", title: "Грим & вино (пример)",    date: "2026-12-19", time: "19:00", place: "[да се уточни]", price: "[да се уточни]", capacity: 12, spotsLeft: 8 },
-    { id: "pw-1", kind: "paint-wine",  title: "Рисуване & вино (пример)", date: "2027-01-16", time: "19:00", place: "[да се уточни]", price: "[да се уточни]", capacity: 12, spotsLeft: 10 }
+    { id: "mw-1", kind: "makeup-wine", title: "Грим & вино (пример)", photo: { src: "https://images.unsplash.com/photo-1474722883778-792e7990302f", alt: "Чаша червено вино и грозде" },    date: "2026-12-19", time: "19:00", place: "[да се уточни]", price: "[да се уточни]", capacity: 12, spotsLeft: 8 },
+    { id: "pw-1", kind: "paint-wine",  title: "Рисуване & вино (пример)", photo: { src: "https://images.unsplash.com/photo-1723408778833-75cde5f11d50", alt: "Картина и чаша вино на маса" }, date: "2027-01-16", time: "19:00", place: "[да се уточни]", price: "[да се уточни]", capacity: 12, spotsLeft: 10 }
+  ],
+
+  // Примерни снимки (Unsplash License). Автори и линкове: CREDITS.md.
+  portfolio: [
+    { src: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796", alt: "Червила и козметика отблизо" },
+    { src: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937", alt: "Четки за грим" },
+    { src: "https://images.unsplash.com/photo-1757990939518-61d786ea1684", alt: "Четка с коралова пудра" },
+    { src: "https://images.unsplash.com/photo-1704621354138-e124277356f2", alt: "Четка за грим на тъмен фон" },
+    { src: "https://images.unsplash.com/photo-1764333746348-1df13b3a4aae", alt: "Палитри и продукти за грим на маса" }
   ],
 
   faq: [

@@ -1,9 +1,21 @@
 # Снимки и лицензи — Anri Makeup | Art & Wine (демо)
 
-Всички снимки са примерни, със свободен лиценз (Unsplash License: https://unsplash.com/license или Pexels License: https://www.pexels.com/license/).
-Не се ползват снимки от Instagram на Anri Makeup. На сайта стои надпис: „Снимките са примерни — в истинския сайт ще са вашите“.
-При продажба се заменят със снимки на Франческа.
+Всички снимки са примерни, от Unsplash, под Unsplash License (https://unsplash.com/license): безплатни, без задължително посочване на автор.
+Зареждат се директно от images.unsplash.com. Не се ползват снимки от Instagram на Anri Makeup.
+На сайта стои надпис: „Снимките са примерни — в истинския сайт ще са вашите“. При продажба се заменят със снимки на Франческа.
+Проверено на 10.12.2026: всички са безплатни снимки (не Unsplash+), без логота и разпознаваеми места.
 
-| Къде | Автор | Линк | Лиценз |
-|------|-------|------|--------|
-| _(още няма снимки — добавят се в следващите задачи)_ | | | |
+| Къде | Автор | Страница на снимката |
+|------|-------|----------------------|
+| Начало | LOLA AZIZADA | https://unsplash.com/photos/a-woman-getting-her-make-up-done-with-a-brush-I3y-aJ4DWng |
+| Булчински грим | Faramarz Falaki | https://unsplash.com/photos/a-woman-dressed-as-a-bride-with-makeup-on-ilOOSY9tJZI |
+| Вечерен грим | Amir Seilsepour | https://unsplash.com/photos/woman-with-red-lipstick-and-gold-hoop-earrings-_hAaFD1ucfk |
+| Грим за повод | Alexander Mass | https://unsplash.com/photos/a-makeup-artist-applies-blush-to-a-womans-face-tKUG1Ckuryw |
+| Пробен грим | Shamblen Studios | https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk |
+| Грим & вино | Roberta Sorge | https://unsplash.com/photos/red-wine-glass-with-grapes-IywM7AQTZcM |
+| Рисуване & вино | Melina Lozano Arellano | https://unsplash.com/photos/a-painting-and-a-glass-of-wine-on-a-table-Mw_gPBGIHXk |
+| Портфолио 1 | Jazmin Quaynor | https://unsplash.com/photos/close-up-photography-of-assorted-cosmetics-FoeIOgztCXo |
+| Портфолио 2 | Rosa Rafael | https://unsplash.com/photos/assorted-make-up-brushes-closed-up-photography-pxax5WuM7eY |
+| Портфолио 3 | Denisa Rama | https://unsplash.com/photos/a-makeup-brush-with-scattered-coral-powder-BuPHrr4rbR0 |
+| Портфолио 4 | Kate Laine | https://unsplash.com/photos/a-close-up-of-a-makeup-brush-on-a-black-background-6ZXJFyTCZ_w |
+| Портфолио 5 | Ranmali Kirinde | https://unsplash.com/photos/assortment-of-makeup-palettes-and-products-on-a-table-5JvL0u4gjko |

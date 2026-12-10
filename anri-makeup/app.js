@@ -32,17 +32,47 @@ function spotsText(left, cap) {
     : TBD;
 }
 
+// Снимка от Unsplash в два размера; мързеливо зареждане (не е в началото на страницата).
+function photo(p, w = 400, h = 300) {
+  if (!p) return "";
+  const u = (width) => `${esc(p.src)}?w=${width}&q=70&auto=format&fit=crop`;
+  return `<img src="${u(w * 2)}" srcset="${u(w)} ${w}w, ${u(w * 2)} ${w * 2}w" sizes="(min-width: 768px) 300px, 100vw"
+    alt="${esc(p.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+}
+
+// Обръщаща се карта: отпред снимка и име, отзад цена, продължителност и „Запиши час“.
 function renderServices(list) {
   return list.map(s => `
-    <li class="card service" id="usluga-${esc(s.id)}">
-      <h3>${esc(s.name)}</h3>
-      <dl class="facts">
-        <div><dt>Цена</dt><dd class="price">${val(formatPrice(s.price))}</dd></div>
-        <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
-        <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
-      </dl>
-      <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
+    <li class="flip service" id="usluga-${esc(s.id)}">
+      <div class="flip-inner">
+        <div class="face flip-front">
+          ${photo(s.photo)}
+          <h3>${esc(s.name)}</h3>
+          <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Цена и детайли <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="face flip-back" id="back-${esc(s.id)}" inert>
+          <h3>${esc(s.name)}</h3>
+          <dl class="facts">
+            <div><dt>Цена</dt><dd class="price">${val(formatPrice(s.price))}</dd></div>
+            <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
+            <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
+          </dl>
+          <a class="button primary book shine" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
+          <button type="button" class="flip-btn flip-back-btn"><span aria-hidden="true">←</span> Обратно</button>
+        </div>
+      </div>
     </li>`).join("");
+}
+
+function renderPortfolio(list = []) {
+  return list.map((p, i) => `<li style="--i: ${i - (list.length - 1) / 2}">${photo(p, 300, 400)}</li>`).join("");
+}
+
+// Брояч на местата: число, което отброява плавно от капацитета до истинското число.
+function spotsHtml(left, cap) {
+  return typeof left === "number" && typeof cap === "number"
+    ? `остават <span class="count" data-from="${cap}">${left}</span> от ${cap} места`
+    : val(TBD);
 }
 
 function renderCourses(list) {
@@ -92,6 +122,7 @@ function renderEvents(list, today = isoDay(new Date())) {
   }
   return upcoming.map(({ e, state }, i) => `
     <li class="card event${i === 0 ? " next" : ""}" data-kind="${esc(e.kind)}" data-state="${state}">
+      ${photo(e.photo)}
       <p class="kind">${i === 0 ? "Следващо събитие · " : ""}${esc(KIND[e.kind] || e.kind)}</p>
       <h3>${esc(e.title)}</h3>
       <dl class="facts">
@@ -99,7 +130,7 @@ function renderEvents(list, today = isoDay(new Date())) {
         <div><dt>Къде</dt><dd>${val(e.place)}</dd></div>
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(e.price))}</dd></div>
       </dl>
-      <p class="spots">${val(spotsText(e.spotsLeft, e.capacity))}</p>
+      <p class="spots">${spotsHtml(e.spotsLeft, e.capacity)}</p>
       ${signup(state)}
     </li>`).join("");
 }
@@ -130,6 +161,7 @@ function render(data) {
   fill("#courses-list", renderCourses(data.courses));
   fill("#events-list", renderEvents(data.events));
   fill("#faq-list", renderFaq(data.faq));
+  fill("#portfolio-list", renderPortfolio(data.portfolio));
 
   // Секции, които Франческа може да изключи.
   if (!data.showVouchers) document.getElementById("vaucheri")?.remove();
@@ -245,10 +277,149 @@ function initBooking() {
   }
 }
 
+/* ---------- Анимации и подписни моменти ---------- */
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const isPhone = matchMedia("(max-width: 767px)");
+
+// Обръщащи се карти. На телефон е отворена само една карта наведнъж.
+function setFlipped(card, on) {
+  card.classList.toggle("is-flipped", on);
+  card.querySelector(".flip-front").inert = on;
+  card.querySelector(".flip-back").inert = !on;
+  card.querySelector(".flip-front .flip-btn").setAttribute("aria-expanded", String(on));
+}
+
+function initFlipCards() {
+  document.getElementById("services-list")?.addEventListener("click", e => {
+    const btn = e.target.closest(".flip-btn");
+    if (!btn) return;
+    const card = btn.closest(".flip");
+    const open = !card.classList.contains("is-flipped");
+    if (open && isPhone.matches) {
+      document.querySelectorAll("#services-list .flip.is-flipped").forEach(c => c !== card && setFlipped(c, false));
+    }
+    setFlipped(card, open);
+    // Фокусът отива на видимата страна.
+    card.querySelector(open ? ".flip-back .book" : ".flip-front .flip-btn").focus({ preventScroll: true });
+  });
+}
+
+// Подаръчни картички (ваучери), които се отварят при натискане.
+function initGifts() {
+  const setOpen = (gift, open) => {
+    const cover = gift.querySelector(".gift-cover");
+    gift.classList.toggle("is-open", open);
+    cover.setAttribute("aria-expanded", String(open));
+    gift.querySelector(".gift-inside").inert = !open;
+    (open ? gift.querySelector(".gift-inside .button") : cover).focus({ preventScroll: true });
+  };
+  document.querySelectorAll(".gift").forEach(gift => {
+    gift.querySelector(".gift-cover").addEventListener("click", () => setOpen(gift, true));
+    gift.querySelector(".gift-close").addEventListener("click", () => setOpen(gift, false));
+  });
+}
+
+// „Двата пътя“: завеса се разделя (около 600 ms), после страницата е на секцията.
+function initCurtain() {
+  const curtain = document.querySelector(".curtain");
+  document.querySelectorAll(".paths a").forEach(link => {
+    link.addEventListener("click", e => {
+      if (reduceMotion.matches || !curtain?.animate) return; // обикновен преход към котвата
+      e.preventDefault();
+      const target = document.querySelector(link.hash);
+      const [left, right] = curtain.children;
+      const opts = { duration: 300, easing: "cubic-bezier(.6,0,.4,1)", fill: "forwards" };
+      curtain.classList.add("is-active");
+      left.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(0)" }], opts);
+      right.animate([{ transform: "translateX(100%)" }, { transform: "translateX(0)" }], opts).finished.then(() => {
+        const root = document.documentElement;
+        root.style.scrollBehavior = "auto";
+        target.scrollIntoView();
+        history.pushState(null, "", link.hash);
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+        root.style.scrollBehavior = "";
+        left.animate([{ transform: "translateX(0)" }, { transform: "translateX(-100%)" }], opts);
+        return right.animate([{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], opts).finished;
+      }).then(() => curtain.classList.remove("is-active"));
+    });
+  });
+}
+
+// 3D наклон на „Следващо събитие“ след мишката или жироскопа (до 8°).
+function initTilt() {
+  const card = document.querySelector(".event.next");
+  if (!card) return;
+  const MAX = 8;
+  const set = (x, y) => { // x, y от -1 до 1
+    if (reduceMotion.matches) return;
+    card.style.setProperty("--rx", `${(-y * MAX).toFixed(2)}deg`);
+    card.style.setProperty("--ry", `${(x * MAX).toFixed(2)}deg`);
+  };
+  if (matchMedia("(pointer: fine)").matches) {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      set((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
+    });
+    card.addEventListener("pointerleave", () => set(0, 0));
+  } else if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+    // Жироскоп без искане на разрешение (Android). На iPhone картата остава права.
+    const clamp = v => Math.max(-1, Math.min(1, v));
+    addEventListener("deviceorientation", e => {
+      if (e.gamma == null) return;
+      set(clamp(e.gamma / 30), clamp((e.beta - 45) / 30));
+    });
+  }
+}
+
+// Броячът на местата отброява плавно до истинското число, когато картата се покаже.
+function initCounters() {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      io.unobserve(target);
+      const to = Number(target.textContent), from = Number(target.dataset.from);
+      const start = performance.now(), dur = 900;
+      const step = now => {
+        const t = Math.min(1, (now - start) / dur);
+        target.textContent = Math.round(from + (to - from) * (1 - (1 - t) ** 3));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll(".count[data-from]").forEach(el => io.observe(el));
+}
+
+// Златиста следа след курсора — само с мишка и без намалено движение.
+function initTrail() {
+  if (reduceMotion.matches || !matchMedia("(pointer: fine)").matches) return;
+  let last = 0;
+  addEventListener("pointermove", e => {
+    if (e.timeStamp - last < 40) return;
+    last = e.timeStamp;
+    const dot = document.createElement("span");
+    dot.className = "trail";
+    dot.setAttribute("aria-hidden", "true");
+    dot.style.translate = `${e.clientX}px ${e.clientY}px`;
+    document.body.append(dot);
+    dot.animate([{ opacity: .8, scale: 1 }, { opacity: 0, scale: .2 }], { duration: 700, easing: "ease-out" })
+      .finished.then(() => dot.remove());
+  }, { passive: true });
+}
+
 if (window.ANRI) {
   render(window.ANRI);
   initBooking();
   initGroupForm();
+  initFlipCards();
+  initGifts();
+  initCurtain();
+  initTilt();
+  initCounters();
+  initTrail();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }
