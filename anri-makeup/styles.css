@@ -655,7 +655,7 @@ body { padding-bottom: 72px; }
   .gifts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 
   /* Портфолио: ветрилото се разтваря по цялата ширина */
-  .fan { height: 40rem; padding-bottom: 12rem; }
+  .fan { height: 37rem; margin-top: 1rem; padding-bottom: 12rem; }
   .fan li { width: 16rem; transform-origin: 50% 300%; rotate: calc(var(--i) * 11deg); }
 
   /* За Франческа: снимка вляво, текст и подпис вдясно */
@@ -700,6 +700,16 @@ body { padding-bottom: 72px; }
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .course-collage img { animation: drift linear both; animation-timeline: --collage; }
     .edge-decor span { animation: drift linear both; animation-timeline: view(); }
+    /* Винената секция: мазката е по-широка от екрана от самото начало — вълната и фонът стигат до двата края */
+    #vecheri { animation-name: brush-wide; mask-position: center, center; }
+    /* Ветрилото се разтваря още докато секцията влиза; напълно отворено, щом заглавието стигне горе */
+    #portfolio { view-timeline: --portfolio; }
+    .fan li { animation-timeline: --portfolio; animation-range: entry 0% entry 85%; }
   }
+}
+@keyframes brush-wide {
+  from { mask-size: 160% 110%, 0% 0%; } /* горният ръб е вълна през цялата ширина */
+  70% { mask-size: 260% 190%, 0% 0%; }
+  to { mask-size: 260% 190%, 100% 100%; }
 }
 @keyframes drift { from { translate: 0 var(--d); } to { translate: 0 calc(var(--d) * -1); } }
