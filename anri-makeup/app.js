@@ -422,6 +422,126 @@ function initTrail() {
   }, { passive: true });
 }
 
+// Чашата-герой: отлита към малката чаша в лентата, докато началото излиза от екрана.
+// Движението е в CSS (scroll-timeline); тук само се мери накъде. Без поддръжка — резервен вариант със scroll събитие.
+function initHeroGlass() {
+  const wrap = document.querySelector(".hero-glass"), hero = document.querySelector(".hero");
+  const smallBox = document.querySelector(".wine-glass"), small = smallBox?.querySelector("svg");
+  if (!wrap || !hero || !small || reduceMotion.matches) return;
+  const big = wrap.querySelector("svg"), root = document.documentElement.style;
+  const native = CSS.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
+  let end = 1, fx = 0, fy = 0, fs = 1, fx1 = 0, fy1 = 0, queued = false;
+
+  function measure() {
+    const r = wrap.getBoundingClientRect(), t = small.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    end = Math.max(1, Math.round(h.bottom + scrollY));
+    fx = t.left + t.width / 2 - (r.left + r.width / 2);
+    fy = t.top + t.height / 2 - (r.top + scrollY + r.height / 2 - end);
+    fs = t.height / r.height;
+    // 75%: още вътре в началото — най-ниско до долния му ръб, вече смалена до 35%
+    fx1 = fx * .6;
+    fy1 = Math.max(0, end - (r.top + scrollY + r.height / 2) - 24 - .35 * r.height / 2);
+    root.setProperty("--fly-x1", `${fx1.toFixed(1)}px`);
+    root.setProperty("--fly-y1", `${fy1.toFixed(1)}px`);
+    root.setProperty("--fly-end", `${end}px`);
+    root.setProperty("--fly-x", `${fx.toFixed(1)}px`);
+    root.setProperty("--fly-y", `${fy.toFixed(1)}px`);
+    root.setProperty("--fly-s", fs.toFixed(3));
+    if (!native) update();
+  }
+  function update() {
+    queued = false;
+    const p = Math.min(1, Math.max(0, scrollY / end)), lerp = (a, b, t) => a + (b - a) * t;
+    let x, y, sc, rot;
+    if (p < .75) { const t = p / .75; x = fx1 * t; y = fy1 * t; sc = lerp(1, .35, t); rot = p < .4 ? 12 * p / .4 : lerp(12, 6, (p - .4) / .35); }
+    else { const t = (p - .75) / .25; x = lerp(fx1, fx, t); y = lerp(fy1, fy, t); sc = lerp(.35, fs, t); rot = lerp(6, 0, t); }
+    big.style.translate = `${x}px ${y}px`;
+    big.style.rotate = `${rot}deg`;
+    big.style.scale = String(sc);
+    big.style.opacity = String(p < .9 ? 1 : 1 - (p - .9) / .1);
+    smallBox.style.opacity = String(p < .9 ? 0 : (p - .9) / .1);
+  }
+  measure();
+  document.fonts?.ready.then(measure);
+  addEventListener("resize", measure, { passive: true });
+  if (native) {
+    wrap.classList.add("is-ready");
+    smallBox.classList.add("is-ready");
+  } else {
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+}
+
+// Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
+function initBrushes() {
+  const head = document.querySelector(".grim-head"), box = head?.querySelector(".brushes");
+  const canvas = head?.querySelector(".sparkle");
+  if (!head || !box || !canvas || reduceMotion.matches || !("IntersectionObserver" in window) || !box.animate) return;
+  const brushes = [...box.querySelectorAll(".brush")];
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const COLORS = ["#C9A24B", "#C9A24B", "#e5a1ae", "#f2d4d7"], LIFE = 1.5, GRAVITY = 520;
+  let parts = [], pending = brushes.length, raf = 0, last = 0;
+  box.classList.add("is-waiting");
+  canvas.dataset.state = "idle";
+
+  function burst(brush) {
+    const c = canvas.getBoundingClientRect(), b = brush.getBoundingClientRect();
+    const x = b.left + b.width / 2 - c.left, y = b.top + b.height * .15 - c.top;
+    for (let i = 0; i < 40; i++) {
+      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 90 + Math.random() * 170;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, r: 1 + Math.random() * 2.2,
+        c: COLORS[i % COLORS.length], star: i % 7 === 0 });
+    }
+    pending--;
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    parts = parts.filter(p => (p.t += dt) < LIFE);
+    for (const p of parts) {
+      p.vy += GRAVITY * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = 1 - p.t / LIFE;
+      ctx.fillStyle = p.c;
+      if (p.star) {
+        ctx.fillRect(p.x - p.r * 2, p.y - .6, p.r * 4, 1.2);
+        ctx.fillRect(p.x - .6, p.y - p.r * 2, 1.2, p.r * 4);
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    if (parts.length || pending > 0) {
+      canvas.dataset.state = "running";
+      raf = requestAnimationFrame(frame);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      raf = 0;
+      canvas.dataset.state = pending > 0 ? "waiting" : "done"; // спира да рисува
+    }
+  }
+  function fly() {
+    const dpr = Math.min(2, devicePixelRatio || 1), c = canvas.getBoundingClientRect();
+    canvas.width = Math.round(c.width * dpr); canvas.height = Math.round(c.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    box.classList.remove("is-waiting");
+    const from = head.getBoundingClientRect().right - box.getBoundingClientRect().left + 40;
+    brushes.forEach((brush, i) => {
+      brush.animate(
+        [{ translate: `${from}px -10px`, rotate: "540deg" }, { translate: "0 0", rotate: "0deg" }],
+        { duration: 1200, delay: i * 160, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
+      ).finished.then(() => burst(brush), () => { pending--; });
+    });
+  }
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    io.disconnect();
+    fly();
+  }, { rootMargin: "0px 0px -30% 0px" });
+  io.observe(head.querySelector("h2"));
+}
+
 if (window.ANRI) {
   render(window.ANRI);
   initBooking();
@@ -432,6 +552,8 @@ if (window.ANRI) {
   initTilt();
   initCounters();
   initTrail();
+  initHeroGlass();
+  initBrushes();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }
