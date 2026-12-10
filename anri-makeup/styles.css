@@ -390,11 +390,12 @@ body { padding-bottom: 72px; }
   .gift { flex: 0 0 75vw; scroll-snap-align: start; } /* ~75% от ширината на екрана; следващата се подава */
 }
 .gift-inside {
-  position: relative; min-height: 13rem; padding: 3rem 1.25rem 1.25rem; border-radius: var(--radius);
+  position: relative; min-height: 13rem; padding: 1.25rem; border-radius: var(--radius);
   background: #fff; box-shadow: 0 2px 12px rgb(74 15 29 / .08);
   display: flex; flex-direction: column; gap: .25rem;
 }
 .gift-inside p { margin: 0; }
+.gift-title { margin: 0 5.5rem .35rem 0; color: var(--wine); font-size: 1.2rem; } /* вдясно е „Затвори“ */
 .gift-inside .button { margin-top: auto; align-self: flex-start; }
 .gift-cover {
   position: absolute; inset: 0; z-index: 1; width: 100%;
@@ -408,10 +409,11 @@ body { padding-bottom: 72px; }
               linear-gradient(0deg, transparent calc(50% - 10px), var(--gold) 0 calc(50% + 10px), transparent 0); opacity: .9; }
 .gift-cover > span:last-child { position: relative; padding: .4rem .8rem; background: var(--wine-dark); border-radius: 8px; }
 /* Отворена: капакът се обръща нагоре като корица и изчезва; вътре има „Затвори“. */
-.gift-cover { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s cubic-bezier(.3, .7, .2, 1), visibility 0s; }
+.gift-cover { backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s cubic-bezier(.3, .7, .2, 1), opacity .45s ease-in, visibility 0s; }
+/* Отворена: капакът се отмята назад над картичката и избледнява — заглавието вътре остава открито */
 .gift.is-open .gift-cover {
-  transform: rotateX(-180deg); visibility: hidden; pointer-events: none;
-  transition: transform .6s cubic-bezier(.3, .7, .2, 1), visibility 0s .6s;
+  transform: translateY(-.5rem) rotateX(-110deg); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform .6s cubic-bezier(.3, .7, .2, 1), opacity .45s ease-in .1s, visibility 0s .6s;
 }
 .gift-close {
   position: absolute; top: .25rem; right: .25rem; min-height: 44px; min-width: 44px; padding: 0 .75rem;
