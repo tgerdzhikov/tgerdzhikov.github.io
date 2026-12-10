@@ -42,7 +42,7 @@
   <a href="#content" class="skip-link">Към съдържанието</a>
 
   <p class="demo-banner">
-    Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на Anri Makeup | Art &amp; Wine.
+    Демо от Тихомир Герджиков · Не е официалният сайт
   </p>
 
   <header class="site-header">
@@ -61,11 +61,8 @@
 
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <!-- Начало: снимка на цял екран (плакат). Когато в data.js има heroVideo, app.js добавя видеото над нея (без reduced-motion и Save-Data).
-           Снимка: „Булчински грим“ — виж CREDITS.md (Unsplash License). Видео: Pexels — да се добави в images/ + запис в CREDITS.md. -->
-      <img class="hero-media" src="https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=1600&amp;q=70&amp;auto=format&amp;fit=crop"
-        srcset="https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w"
-        sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high">
+      <!-- Начало: плакат (първият кадър на видеото) — собствено видео от Pexels, виж CREDITS.md. app.js добавя видеото над плаката (без reduced-motion и Save-Data). -->
+      <img class="hero-media" src="images/hero-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
       <a class="voucher-tag" href="#vaucheri"><span aria-hidden="true">🎁</span> Коледни ваучери</a>
       <h1 id="hero-title">Красива по твоя начин.</h1>
       <p class="lead">Грим за сватби, балове и всеки специален повод · Димитровград</p>
@@ -77,9 +74,9 @@
     <section id="za-franceska" class="section" aria-labelledby="franceska-title">
       <h2 id="franceska-title">Здравей, аз съм Франческа</h2>
       <img class="about-photo" src="https://images.unsplash.com/photo-1773688189414-7637b9b138e1?w=960&amp;q=70&amp;auto=format&amp;fit=crop" alt="Примерна снимка: гримьорка нанася руж с четка" width="480" height="600" loading="lazy" decoding="async"> <!-- само на компютър -->
-      <p><span class="tbd">[да се уточни]</span></p>
+      <p id="about-text"></p>
       <!-- Декоративен ръкописен надпис (собствен path), не е истинският подпис на Франческа -->
-      <svg class="signature" viewBox="16 8 376 98" width="376" height="98" role="img" aria-label="Francheska">
+      <svg class="signature" viewBox="0 0 420 112" width="420" height="112" role="img" aria-label="Francheska">
         <path pathLength="1" transform="skewX(-12) translate(18 0)" d="M34 34 C46 22 78 14 104 18 C88 16 70 18 66 26 C62 48 56 76 44 92 C38 100 24 98 26 88 C40 70 64 62 82 62 C86 60 88 56 90 50 C91 56 95 58 102 55 C100 63 98 72 100 80 C104 76 114 62 124 60 C116 56 104 66 106 76 C108 84 118 82 124 72 C126 66 126 60 126 58 C126 70 124 78 134 80 C138 72 140 64 142 58 C142 66 142 74 142 80 C144 66 152 56 158 60 C162 64 160 76 166 80 C172 76 180 64 190 60 C182 56 172 66 174 74 C176 82 186 82 194 76 C202 64 212 36 208 24 C204 16 196 24 198 40 C200 56 200 70 200 80 C202 66 210 58 216 60 C222 62 218 76 224 80 C232 80 242 72 240 64 C238 58 228 60 228 70 C228 80 238 82 246 76 C250 70 252 62 254 58 C258 66 264 72 260 78 C256 84 248 80 248 76 C252 80 260 80 266 78 C274 64 282 36 278 24 C274 16 266 24 268 40 C270 56 270 70 270 80 C272 70 280 58 288 60 C292 62 288 70 276 70 C284 72 286 80 294 80 C300 76 310 62 320 60 C312 56 300 66 302 76 C304 84 314 82 320 72 C322 66 322 60 322 58 C322 70 320 78 330 80 C348 82 366 70 380 60"/>
       </svg>
     </section>
@@ -242,11 +239,11 @@
     <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
       <h2 id="kontakti-title">Контакти</h2>
       <ul class="contact-list">
-        <li>Адрес: Димитровград, <span class="tbd">[да се уточни]</span></li>
+        <li>Адрес: Димитровград, <span id="address"></span></li>
         <li>Телефон: <a href="tel:+359894737073">0894737073</a></li>
         <li>Имейл: <a href="mailto:anri.makeup@gmail.com">anri.makeup@gmail.com</a></li>
         <li>Instagram: <a href="https://www.instagram.com/anri_makeupandwine/">@anri_makeupandwine</a></li>
-        <li>Работно време: <span class="tbd">[да се уточни]</span></li>
+        <li>Работно време: <span id="hours"></span></li>
       </ul>
       <a class="button primary" href="tel:+359894737073">Обади се</a>
       <iframe class="map" title="Карта на Димитровград"

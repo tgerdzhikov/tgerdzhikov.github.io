@@ -7,7 +7,10 @@ window.ANRI = {
   phone: "0894737073",
   email: "anri.makeup@gmail.com",
   instagram: "https://www.instagram.com/anri_makeupandwine/",
-  heroVideo: "",               // видео за началото (напр. "images/hero.mp4", ≤4 MB, Pexels); празно = само снимка
+  heroVideo: "images/hero.mp4", // видео за началото (≤4 MB, Pexels, виж CREDITS.md); празно = само снимка
+  about: "[да се уточни]",     // текст „Здравей, аз съм Франческа“
+  address: "[да се уточни]",   // улица и номер в Димитровград
+  hours: "[да се уточни]",     // работно време
   bookingUrl: "",              // празно = демо режим; по-късно линк към Google Calendar / Fresha / Studio24
   showVouchers: true,          // коледни ваучери (тя решава)
   showBrands: true,            // секция „За брандове“ (тя решава)

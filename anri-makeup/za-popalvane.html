@@ -59,8 +59,16 @@
       return out;
     }
 
+    const TOP = { about: "Текст „Здравей, аз съм Франческа“", address: "Адрес", hours: "Работно време" };
     const list = document.getElementById("list");
     let total = 0;
+    const topMissing = Object.entries(TOP).filter(([k]) => String(window.ANRI[k] ?? T).includes(T)).map(([, l]) => l);
+    if (topMissing.length) {
+      total += topMissing.length;
+      const h2 = Object.assign(document.createElement("h2"), { textContent: "Франческа и контакти" }), ul = document.createElement("ul");
+      topMissing.forEach(t => ul.append(Object.assign(document.createElement("li"), { textContent: t })));
+      list.append(h2, ul);
+    }
     for (const [key, label, nameKey] of SECTIONS) {
       const rows = (window.ANRI[key] || []).map(item => [item[nameKey], missing(item)]).filter(([, m]) => m.length);
       if (!rows.length) continue;

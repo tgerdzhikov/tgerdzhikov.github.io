@@ -205,6 +205,8 @@ function renderFaq(list) {
 function render(data) {
   const brideDay = document.getElementById("bride-day-list");
   if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
+  const setText = (id, v) => { const el = document.getElementById(id); if (!el) return; el.textContent = v; el.classList.toggle("tbd", String(v).includes(TBD)); };
+  setText("about-text", data.about); setText("address", data.address); setText("hours", data.hours);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
@@ -344,6 +346,14 @@ function initBooking() {
 
 // Видео в началото: само ако в data.js има heroVideo, без намалено движение и без Save-Data.
 // Снимката (плакатът) е винаги отдолу; видеото се показва чак когато започне да върви и спира, щом началото излезе от екрана.
+// Долната лента „Запиши час / Обади се“ се показва чак след като началото излезе от екрана.
+function initStickyBar() {
+  const bar = document.querySelector(".sticky-bar"), hero = document.querySelector(".hero");
+  if (!bar || !hero || !("IntersectionObserver" in window)) return;
+  bar.classList.add("is-hidden");
+  new IntersectionObserver(([e]) => bar.classList.toggle("is-hidden", e.isIntersecting)).observe(hero);
+}
+
 function initHeroVideo() {
   const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
   if (!poster || !ANRI.heroVideo || reduceMotion.matches || navigator.connection?.saveData) return;
@@ -554,6 +564,7 @@ if (window.ANRI) {
   initEdgeDecor();
   initBooking();
   initHeroVideo();
+  initStickyBar();
   initGroupForm();
   initSheet();
   initCompare();

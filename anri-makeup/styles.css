@@ -50,13 +50,12 @@ body {
 .skip-link:focus { top: 1rem; }
 
 .demo-banner {
-  margin: 0;
-  padding: .6rem 1rem;
+  margin: 0; text-align: center; font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; /* един ред и на 390 px */
+  padding: .6rem .5rem;
   background: var(--wine-dark);
   color: var(--cream);
-  font-size: .875rem;
-  text-align: center;
 }
+@media (min-width: 600px) { .demo-banner { font-size: .875rem; } }
 
 .site-header {
   display: flex;
@@ -114,7 +113,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   min-height: calc(100svh - 7.5rem); padding: 5rem 1rem 6.5rem; color: var(--cream);
   background: var(--wine-dark);
 }
-.hero-media, .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-media, .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 8% 50%; } /* устните са отляво — на телефон се виждат, не празната стена */
 .hero-video { opacity: 0; transition: opacity .8s; }
 .hero-video.is-playing { opacity: 1; }
 .hero::before { /* винен слой: текстът се чете и върху най-светлия кадър */
@@ -141,7 +140,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .signature path { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 359px) { /* 320 px: по-плътен банер, меню и лента */
-  .demo-banner { font-size: .8rem; padding: .4rem .75rem; }
+  .demo-banner { font-size: .62rem; padding: .4rem .5rem; }
   .site-header { padding: .5rem .75rem; gap: .5rem; }
   .brand { white-space: nowrap; font-size: .95rem; }
   .brand small { display: none; }
@@ -214,6 +213,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .price { white-space: nowrap; }
 
 .tbd { color: #8a5a00; background: #fff4d6; padding: 0 .25em; border-radius: 4px; white-space: normal; }
+#za-franceska .tbd { background: none; padding: 0; color: var(--wine); font-style: italic; } /* тих стил, без жълто */
 
 .empty-note { font-style: italic; }
 
@@ -277,6 +277,9 @@ dialog:modal { overscroll-behavior: contain; }
   background: rgb(251 246 239 / .96); box-shadow: 0 -2px 12px rgb(0 0 0 / .1);
 }
 body { padding-bottom: 72px; }
+.sticky-bar { transition: translate .3s ease-out, visibility .3s; }
+.sticky-bar.is-hidden { translate: 0 100%; visibility: hidden; } /* докато началото се вижда */
+@media (prefers-reduced-motion: reduce) { .sticky-bar { transition: none; } }
 @media (min-width: 768px) {
   .sticky-bar { display: none; }
   body { padding-bottom: 0; }

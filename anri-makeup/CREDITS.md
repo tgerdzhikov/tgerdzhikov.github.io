@@ -33,7 +33,11 @@
 | manrope-cyrillic.woff2, manrope-latin.woff2 | Manrope (Mikhail Sharanda) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Manrope/license |
 | playfair-display-cyrillic.woff2, playfair-display-latin.woff2 | Playfair Display (Claus Eggers Sørensen) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Playfair+Display/license |
 
-Началото вече няма снимка: фонът е CSS градиент, а чашата и надписът ANRI са собствен SVG/текст.
+## Видео в началото
+
+- `images/hero.mp4` (1280×720, без звук, 12 s, ≈0,7 MB) и `images/hero-poster.jpg` (първият кадър) — Pexels, Pexels License (безплатно, без посочване): https://www.pexels.com/video/7291754/ (линкът е по номера от името на файла 7291754; авторът не е проверен — Pexels блокира автоматично четене). Източникът е 3840×2160, смален и изрязан.
+- Неизползваните видеа са в `images/_neizpolzvani/` (в .gitignore, не се качват).
+
 
 ## Собствени 3D рендери (без чужди снимки)
 
