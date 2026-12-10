@@ -82,6 +82,7 @@ body {
   min-height: 44px;
   min-width: 44px;
   padding: .6rem 1.2rem;
+  white-space: nowrap;
   border: 0;
   border-radius: 999px;
   font: inherit;
@@ -108,18 +109,20 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .hero {
   position: relative; z-index: 1; isolation: isolate; /* над следващата секция, за да се вижда отлитащата чаша */
   overflow-x: clip; /* огромният надпис ANRI не прави хоризонтално превъртане */
-  display: grid; align-content: center; gap: 1rem;
-  padding: 1.25rem 1rem 2.5rem; text-align: center; color: var(--cream);
+  display: grid; align-content: center; gap: .5rem;
+  padding: .5rem 1rem 2.5rem; text-align: center; color: var(--cream);
   background: linear-gradient(170deg, var(--wine-dark) 0%, #6e1a2c 55%, #8c2a42 100%);
 }
 .hero-text { position: relative; z-index: 1; } /* текстът е над чашата и докато тя отлита */
 .hero h1 { color: var(--cream); margin: 0 0 .5rem; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.1; }
 .hero h1 span { display: block; color: #ecd08f; font-size: .55em; } /* светло злато: ≥ 4.5:1 и върху по-светлото винено */
-.hero .lead { font-size: 1.15rem; margin: 0 0 1.5rem; }
+.hero .lead { font-size: 1.15rem; margin: 0 0 1rem; }
 .hero-question { font-weight: 600; margin: 0 0 .75rem; }
 
 /* --- Чашата-герой: над текста на телефон, в дясна колона на компютър --- */
-.hero-visual { position: relative; display: grid; place-items: center; height: 45svh; min-height: 260px; }
+.hero-visual { /* на телефон и двата бутона се виждат над долната лента */
+  position: relative; display: grid; grid-template-rows: 100%; place-items: center; height: 36svh; min-height: 170px;
+}
 .hero-word {
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   font: 700 40vw/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em; white-space: nowrap;
@@ -151,6 +154,16 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 .path-beauty { background: var(--powder); color: var(--wine-dark); }
 .path-evening { background: var(--wine); color: var(--cream); border: 2px solid rgb(251 246 239 / .6); }
+@media (max-width: 359px) { /* 320 px: по-плътен банер, меню и лента, за да се виждат и двата бутона в началото */
+  .hero-visual { height: 26svh; min-height: 150px; }
+  .demo-banner { font-size: .8rem; padding: .4rem .75rem; }
+  .site-header { padding: .5rem .75rem; gap: .5rem; }
+  .brand { white-space: nowrap; font-size: .95rem; }
+  .brand small { display: none; }
+  .site-header .button, .sticky-bar .button { padding-inline: .8rem; }
+  .paths { gap: .5rem; }
+  .path { padding-block: .6rem; min-height: 52px; }
+}
 
 .section { padding: 3rem 1rem; max-width: 72rem; margin-inline: auto; }
 .section h2 { color: var(--wine); margin: 0 0 .5rem; font-size: clamp(1.5rem, 5vw, 2.25rem); }
