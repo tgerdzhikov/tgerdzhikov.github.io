@@ -113,6 +113,23 @@ function renderPortfolio(list = []) {
   return list.map(p => `<li>${photo(p, 600, 800)}</li>`).join("");
 }
 
+// Ваучери: от data.js; „[да се уточни]“ влиза в za-popalvane.html.
+function renderVouchers(list = []) {
+  return list.map((v, i) => `
+    <li class="gift">
+      <button type="button" class="gift-cover" aria-expanded="false" aria-controls="gift-${i + 1}">
+        <span class="gift-ribbon" aria-hidden="true"></span><span>${esc(v.title)}</span>
+      </button>
+      <div class="gift-inside" id="gift-${i + 1}" inert>
+        <h3 class="gift-title">${esc(v.title)}</h3>
+        <p>${esc(v.text)}</p>
+        <p>Стойност и срок: ${val(v.value)}</p>
+        <a class="button primary" href="tel:+359${esc(ANRI.phone.slice(1))}">Поръчай</a>
+        <button type="button" class="gift-close">Затвори</button>
+      </div>
+    </li>`).join("");
+}
+
 // Брояч на местата: число, което отброява плавно от капацитета до истинското число.
 function spotsHtml(left, cap) {
   return typeof left === "number" && typeof cap === "number"
@@ -206,13 +223,14 @@ function render(data) {
   const brideDay = document.getElementById("bride-day-list");
   if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const setText = (id, v) => { const el = document.getElementById(id); if (!el) return; el.textContent = v; el.classList.toggle("tbd", String(v).includes(TBD)); };
-  setText("about-text", data.about); setText("address", data.address); setText("hours", data.hours);
+  setText("about-text", data.about); setText("address", data.address); setText("hours", data.hours); setText("brands-text", data.brands);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
   fill("#events-list", renderEvents(data.events));
   fill("#faq-list", renderFaq(data.faq));
   fill("#portfolio-list", renderPortfolio(data.portfolio));
+  fill("#gifts-list", renderVouchers(data.vouchers));
   fill("#compare", renderCompare(data.compare));
 
   // Секции, които Франческа може да изключи.
@@ -316,18 +334,10 @@ function openBooking(serviceId) {
   (form.querySelector("input:checked") || form.querySelector("input"))?.focus();
 }
 
-function initBooking() {
-  document.addEventListener("click", e => {
-    if (e.target.closest("[data-open-booking]")) return openBooking();
-    const btn = e.target.closest("a.book[data-service]");
-    if (!btn) return;
-    e.preventDefault();
-    openBooking(btn.dataset.service);
-  });
-  // Затваряне при клик върху фона и там, където няма closedby (Safari):
-  // натискането и пускането трябва да са извън прозореца, за да не се затваря при влачене.
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    const dialog = document.getElementById("booking");
+// Затваряне на диалозите без command/closedby (те не работят навсякъде, напр. Safari на iPhone):
+// бутон „×“ / „Затвори“, Esc и натискане върху фона. Натискането и пускането трябва да са извън прозореца, за да не се затваря при влачене.
+function initDialogs() {
+  for (const dialog of document.querySelectorAll("dialog")) {
     const outside = e => {
       const r = dialog.getBoundingClientRect();
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -335,11 +345,19 @@ function initBooking() {
     let pressedOutside = false;
     dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e); });
     dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e)) dialog.close(); pressedOutside = false; });
+    dialog.addEventListener("click", e => { if (e.target.closest(".close")) dialog.close(); });
+    dialog.addEventListener("keydown", e => { if (e.key === "Escape") dialog.close(); });
   }
-  // Резервен вариант за браузъри без command/commandfor.
-  if (!("commandForElement" in HTMLButtonElement.prototype)) {
-    document.querySelector("#booking .close")?.addEventListener("click", () => document.getElementById("booking").close());
-  }
+}
+
+function initBooking() {
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-open-booking]")) { e.preventDefault(); return openBooking(); }
+    const btn = e.target.closest("a.book[data-service]");
+    if (!btn) return;
+    e.preventDefault();
+    openBooking(btn.dataset.service);
+  });
 }
 
 /* ---------- Анимации и подписни моменти ---------- */
@@ -453,85 +471,6 @@ function initSignature() {
   io.observe(sig);
 }
 
-function initBrushes() {
-  const head = document.querySelector(".grim-head"), box = head?.querySelector(".brushes");
-  const canvas = head?.querySelector(".sparkle");
-  if (!head || !box || !canvas || reduceMotion.matches || !("IntersectionObserver" in window) || !box.animate) return;
-  const brushes = [...box.querySelectorAll(".brush")];
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const COLORS = ["#C9A24B", "#C9A24B", "#e5a1ae", "#f2d4d7"], LIFE = 1.5, GRAVITY = 520;
-  let parts = [], pending = brushes.length, raf = 0, last = 0;
-  box.classList.add("is-waiting");
-  canvas.dataset.state = "idle";
-
-  function burst(brush) {
-    const c = canvas.getBoundingClientRect(), b = brush.getBoundingClientRect();
-    const x = b.left + b.width / 2 - c.left, y = b.top + b.height * .15 - c.top;
-    for (let i = 0; i < 40; i++) {
-      const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 90 + Math.random() * 170;
-      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, r: 1 + Math.random() * 2.2,
-        c: COLORS[i % COLORS.length], star: i % 7 === 0 });
-    }
-    pending--;
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
-  }
-  function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000);
-    last = now;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    parts = parts.filter(p => (p.t += dt) < LIFE);
-    for (const p of parts) {
-      p.vy += GRAVITY * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-      ctx.globalAlpha = 1 - p.t / LIFE;
-      ctx.fillStyle = p.c;
-      if (p.star) {
-        ctx.fillRect(p.x - p.r * 2, p.y - .6, p.r * 4, 1.2);
-        ctx.fillRect(p.x - .6, p.y - p.r * 2, 1.2, p.r * 4);
-      } else {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    if (parts.length || pending > 0) {
-      canvas.dataset.state = "running";
-      raf = requestAnimationFrame(frame);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      raf = 0;
-      canvas.dataset.state = pending > 0 ? "waiting" : "done"; // спира да рисува
-    }
-  }
-  function fly() {
-    const dpr = Math.min(2, devicePixelRatio || 1), c = canvas.getBoundingClientRect();
-    canvas.width = Math.round(c.width * dpr); canvas.height = Math.round(c.height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    box.classList.remove("is-waiting");
-    const k = matchMedia("(min-width: 1024px)").matches ? 2 : 1; // на компютър — по-широк полет
-    const from = head.getBoundingClientRect().right - box.getBoundingClientRect().left + 40 * k;
-    brushes.forEach((brush, i) => {
-      // долита → замах назад (-20°) → въртене → спира; в момента на спирането — блясък и затихващо махало
-      brush.style.transformOrigin = "";
-      brush.animate([
-        { translate: `${from}px -10px`, rotate: "0deg", easing: "cubic-bezier(.2,.7,.3,1)" },
-        { translate: `${60 * k}px 0`, rotate: "0deg", offset: .3, easing: "ease-in-out" },
-        { translate: `${68 * k}px 2px`, rotate: "-20deg", offset: .42, easing: "cubic-bezier(.2,.75,.25,1)" },
-        { translate: "0 0", rotate: "360deg" }
-      ], { duration: 1500, delay: i * 160, easing: "linear", fill: "backwards" }).finished.then(() => {
-        burst(brush);
-        brush.style.transformOrigin = "50% 100%"; // махало около дръжката
-        brush.animate([0, 14, -10, 6, -3, 1, 0].map(d => ({ rotate: `${d}deg` })), { duration: 1700, easing: "ease-in-out" })
-          .finished.finally(() => { brush.style.transformOrigin = ""; });
-      }, () => { pending--; });
-    });
-  }
-  const io = new IntersectionObserver(entries => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    io.disconnect();
-    fly();
-  }, { rootMargin: "0px 0px -30% 0px" });
-  io.observe(head.querySelector("h2"));
-}
-
 // Ширина на лентата за превъртане → --sbw, за да са полетата на компютър точно равни (CSS: --edge)
 function initScrollbarWidth() {
   const set = () => document.documentElement.style.setProperty("--sbw", `${innerWidth - document.documentElement.clientWidth}px`);
@@ -563,6 +502,7 @@ if (window.ANRI) {
   initScrollbarWidth();
   initEdgeDecor();
   initBooking();
+  initDialogs();
   initHeroVideo();
   initStickyBar();
   initGroupForm();
@@ -570,7 +510,6 @@ if (window.ANRI) {
   initCompare();
   initGifts();
   initCounters();
-  initBrushes();
   initSignature();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");

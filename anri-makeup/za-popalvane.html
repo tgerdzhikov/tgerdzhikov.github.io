@@ -34,12 +34,13 @@
     "use strict";
     const T = "[да се уточни]";
     const FIELD = { price: "Цена", duration: "Продължителност", includes: "Включва", nextDate: "Следваща дата", date: "Дата", time: "Час",
-      place: "Място", a: "Отговор", when: "Кога", what: "Какво", capacity: "Брой места", spotsLeft: "Свободни места" };
+      place: "Място", value: "Стойност и срок", a: "Отговор", when: "Кога", what: "Какво", capacity: "Брой места", spotsLeft: "Свободни места" };
     // Секциите са в реда на сайта; name е полето със заглавието на елемента.
     const SECTIONS = [
       ["services", "Услуги", "name"],
       ["courses", "Курсове", "name"],
       ["events", "Вечери Art & Wine", "title"],
+      ["vouchers", "Ваучери", "title"],
       ["faq", "Въпроси и отговори", "q"]
     ];
 
@@ -59,7 +60,7 @@
       return out;
     }
 
-    const TOP = { about: "Текст „Здравей, аз съм Франческа“", address: "Адрес", hours: "Работно време" };
+    const TOP = { about: "Текст „Здравей, аз съм Франческа“", address: "Адрес", hours: "Работно време", brands: "„За брандове“: какво предлагате" };
     const list = document.getElementById("list");
     let total = 0;
     const topMissing = Object.entries(TOP).filter(([k]) => String(window.ANRI[k] ?? T).includes(T)).map(([, l]) => l);
