@@ -26,6 +26,11 @@ function val(s) {
   return s === TBD ? `<span class="tbd">${TBD}</span>` : esc(s);
 }
 
+// Текст за заглавие: „&“ става <span class="amp"> (курсив, златист)
+function title(s) {
+  return esc(s).replaceAll("&amp;", '<span class="amp">&amp;</span>');
+}
+
 // Като val, но маркира „[да се уточни]“ и вътре в по-дълъг текст.
 function valIn(s) {
   return esc(s).replaceAll(TBD, `<span class="tbd">${TBD}</span>`);
@@ -66,12 +71,12 @@ function renderServices(list) {
       <div class="flip-inner">
         <div class="face flip-front">
           ${photo(s.photo)}
-          <h3>${esc(s.name)}</h3>
+          <h3>${title(s.name)}</h3>
           <p class="price price-front">${val(formatPrice(s.price))}</p>
           <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Детайли <span aria-hidden="true">↻</span></button>
         </div>
         <div class="face flip-back" id="back-${esc(s.id)}" inert>
-          <h3>${esc(s.name)}</h3>
+          <h3>${title(s.name)}</h3>
           <dl class="facts">
             <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
             <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
@@ -98,7 +103,7 @@ function spotsHtml(left, cap) {
 function renderCourses(list) {
   return list.map(c => `
     <li class="card course">
-      <h3>${esc(c.name)}</h3>
+      <h3>${title(c.name)}</h3>
       <dl class="facts">
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(c.price))}</dd></div>
         <div><dt>Продължителност</dt><dd>${val(c.duration)}</dd></div>
@@ -145,7 +150,7 @@ function renderEvents(list, today = isoDay(new Date())) {
     <li class="card event${i === 0 ? " next" : ""}" data-kind="${esc(e.kind)}" data-state="${state}">
       ${photo(e.photo)}
       <p class="kind">${i === 0 ? "Следващо събитие · " : ""}${esc(KIND[e.kind] || e.kind)}</p>
-      <h3>${esc(e.title)}</h3>
+      <h3>${title(e.title)}</h3>
       <dl class="facts">
         <div><dt>Кога</dt><dd>${val(formatDate(e.date))}, ${val(e.time)}</dd></div>
         <div><dt>Къде</dt><dd>${val(e.place)}</dd></div>
@@ -537,6 +542,19 @@ function initWineSway() {
 }
 
 // Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
+// Подписът в „За Франческа“ се изписва веднъж, щом секцията влезе в екрана
+function initSignature() {
+  const sig = document.querySelector(".signature");
+  if (!sig || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  sig.classList.add("is-waiting");
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    sig.classList.replace("is-waiting", "is-signing");
+  }, { threshold: .6 });
+  io.observe(sig);
+}
+
 function initBrushes() {
   const head = document.querySelector(".grim-head"), box = head?.querySelector(".brushes");
   const canvas = head?.querySelector(".sparkle");
@@ -628,6 +646,7 @@ if (window.ANRI) {
   initHeroGlass();
   initWineSway();
   initBrushes();
+  initSignature();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }
