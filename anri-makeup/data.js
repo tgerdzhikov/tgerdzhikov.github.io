@@ -13,7 +13,7 @@ window.ANRI = {
 
   // price: число в € или "[да се уточни]"
   services: [
-    { id: "bridal", photo: { src: "https://images.unsplash.com/photo-1730486559425-45221a85d6dd", alt: "Булка с деликатен грим и воал" },   name: "Булчински грим", duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
+    { id: "bridal", photo: { src: "https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3", alt: "Гримьорка нанася естествен грим на булка", focus: "50% 30%" },   name: "Булчински грим", duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
     { id: "evening", photo: { src: "https://images.unsplash.com/photo-1594465919760-441fe5908ab0", alt: "Жена с червено червило и златни обеци" },  name: "Вечерен грим",   duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
     { id: "occasion", photo: { src: "https://images.unsplash.com/photo-1773688189414-7637b9b138e1", alt: "Гримьорка нанася руж с четка" }, name: "Грим за повод",  duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
     { id: "trial", photo: { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348", alt: "Комплект розови четки за грим" },    name: "Пробен грим",    duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" }

@@ -37,7 +37,7 @@ function photo(p, w = 400, h = 300) {
   if (!p) return "";
   const u = (width) => `${esc(p.src)}?w=${width}&q=70&auto=format&fit=crop`;
   return `<img src="${u(w * 2)}" srcset="${u(w)} ${w}w, ${u(w * 2)} ${w * 2}w" sizes="(min-width: 768px) 300px, 100vw"
-    alt="${esc(p.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+    alt="${esc(p.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
 }
 
 // Обръщаща се карта: отпред снимка и име, отзад цена, продължителност и „Запиши час“.
@@ -430,7 +430,7 @@ function initHeroGlass() {
   if (!wrap || !hero || !small || reduceMotion.matches) return;
   const big = wrap.querySelector("svg"), root = document.documentElement.style;
   const native = CSS.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
-  let end = 1, fx = 0, fy = 0, fs = 1, fx1 = 0, fy1 = 0, queued = false;
+  let end = 1, fx = 0, fy = 0, fs = 1, fx1 = 0, fy1 = 0, dim = 1, queued = false;
 
   function measure() {
     const r = wrap.getBoundingClientRect(), t = small.getBoundingClientRect(), h = hero.getBoundingClientRect();
@@ -443,6 +443,8 @@ function initHeroGlass() {
     fy1 = Math.max(0, end - (r.top + scrollY + r.height / 2) - 24 - .35 * r.height / 2);
     root.setProperty("--fly-x1", `${fx1.toFixed(1)}px`);
     root.setProperty("--fly-y1", `${fy1.toFixed(1)}px`);
+    dim = isPhone.matches ? .15 : 1; // на телефон чашата минава под текста
+    root.setProperty("--fly-dim", String(dim));
     root.setProperty("--fly-end", `${end}px`);
     root.setProperty("--fly-x", `${fx.toFixed(1)}px`);
     root.setProperty("--fly-y", `${fy.toFixed(1)}px`);
@@ -458,7 +460,8 @@ function initHeroGlass() {
     big.style.translate = `${x}px ${y}px`;
     big.style.rotate = `${rot}deg`;
     big.style.scale = String(sc);
-    big.style.opacity = String(p < .9 ? 1 : 1 - (p - .9) / .1);
+    const op = p < .15 ? lerp(1, dim, p / .15) : p < .7 ? dim : p < .82 ? lerp(dim, 1, (p - .7) / .12) : p < .9 ? 1 : 1 - (p - .9) / .1;
+    big.style.opacity = String(op);
     smallBox.style.opacity = String(p < .9 ? 0 : (p - .9) / .1);
   }
   measure();
@@ -470,6 +473,25 @@ function initHeroGlass() {
   } else {
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   }
+}
+
+// Виното в голямата чаша: люлее се ~5 s и се успокоява; при натискане или посочване с мишка — отново.
+function initWineSway() {
+  const sway = document.querySelector(".hero-glass .wine-sway"), wave = document.querySelector(".hero-glass .wine-wave");
+  const glass = document.querySelector(".hero-glass svg");
+  if (!sway || !wave || !glass || !sway.animate || reduceMotion.matches) return;
+  let running = null;
+  function shake() {
+    if (running) return;
+    const opts = { duration: 5000, easing: "linear" };
+    running = Promise.all([
+      sway.animate([-7, 6, -5, 4, -3, 2, -1, 0].map(d => ({ rotate: `${d}deg` })), { ...opts, easing: "ease-in-out" }).finished,
+      wave.animate([{ translate: "0 0" }, { translate: "-200px 0" }], { ...opts, easing: "cubic-bezier(.2,.6,.35,1)" }).finished
+    ]).catch(() => {}).finally(() => { running = null; });
+  }
+  shake();
+  glass.addEventListener("pointerdown", shake);
+  glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
 }
 
 // Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
@@ -553,6 +575,7 @@ if (window.ANRI) {
   initCounters();
   initTrail();
   initHeroGlass();
+  initWineSway();
   initBrushes();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");

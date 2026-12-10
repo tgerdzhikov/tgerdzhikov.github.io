@@ -25,8 +25,7 @@
 
     ПРИМЕРНИ СНИМКИ (всички от Unsplash, под Unsplash License: безплатни, без задължително посочване на автор;
     https://unsplash.com/license). Зареждат се директно от images.unsplash.com.
-    - Начало: LOLA AZIZADA, https://unsplash.com/photos/a-woman-getting-her-make-up-done-with-a-brush-I3y-aJ4DWng
-    - Булчински грим: Faramarz Falaki, https://unsplash.com/photos/a-woman-dressed-as-a-bride-with-makeup-on-ilOOSY9tJZI
+    - Булчински грим: Rodrigo Rodrigues | WOLF ΛRT, https://unsplash.com/photos/bride-getting-makeup-applied-before-wedding-ceremony-S08VfhoKhQI
     - Вечерен грим: Amir Seilsepour, https://unsplash.com/photos/woman-with-red-lipstick-and-gold-hoop-earrings-_hAaFD1ucfk
     - Грим за повод: Alexander Mass, https://unsplash.com/photos/a-makeup-artist-applies-blush-to-a-womans-face-tKUG1Ckuryw
     - Пробен грим: Shamblen Studios, https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk
@@ -57,56 +56,55 @@
 
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop"
-          srcset="https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1709477542149-f4e0e21d590b?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w"
-          sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high">
-      </div>
-      <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен SVG, украса). При превъртане отлита към малката чаша долу. -->
-      <div class="hero-art" aria-hidden="true"><span class="hero-word">ANRI</span></div>
-      <div class="hero-glass" aria-hidden="true">
-        <svg viewBox="0 0 200 320" width="200" height="320">
-          <defs>
-            <clipPath id="hero-bowl"><path d="M33 24 C33 112 62 158 100 158 C138 158 167 112 167 24 Z"/></clipPath>
-            <linearGradient id="hg-glass" x1="0" x2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".06"/>
-              <stop offset=".45" stop-color="#fff" stop-opacity=".03"/>
-              <stop offset="1" stop-color="#fff" stop-opacity=".04"/>
-            </linearGradient>
-            <linearGradient id="hg-wine" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#7a1d33"/>
-              <stop offset="1" stop-color="#3a0b17"/>
-            </linearGradient>
-            <linearGradient id="hg-stem" x1="0" x2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".1"/>
-              <stop offset=".5" stop-color="#fff" stop-opacity=".11"/>
-              <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
-            </linearGradient>
-          </defs>
-          <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20 Z" fill="url(#hg-glass)"/>
-          <g clip-path="url(#hero-bowl)">
-            <g class="wine-sway">
-              <g class="wine-wave">
-                <path fill="url(#hg-wine)" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V280 H-200 Z"/>
-                <path fill="none" stroke="#f2d4d7" stroke-opacity=".2" stroke-width="2.5" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+      <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен SVG, украса). При превъртане отлита към малката чаша долу; при натискане/посочване виното се разклаща. -->
+      <div class="hero-visual" aria-hidden="true">
+        <span class="hero-word">ANRI</span>
+        <div class="hero-glass">
+          <svg viewBox="0 0 200 320" width="200" height="320">
+            <defs>
+              <clipPath id="hero-bowl"><path d="M33 24 C33 112 62 158 100 158 C138 158 167 112 167 24 Z"/></clipPath>
+              <linearGradient id="hg-glass" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity=".05"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+              </linearGradient>
+              <linearGradient id="hg-wine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#b3213d"/>
+                <stop offset="1" stop-color="#5a0a1c"/>
+              </linearGradient>
+              <linearGradient id="hg-stem" x1="0" x2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".25"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".25"/>
+              </linearGradient>
+            </defs>
+            <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20 Z" fill="url(#hg-glass)"/>
+            <g clip-path="url(#hero-bowl)">
+              <g class="wine-sway">
+                <g class="wine-wave">
+                  <path fill="url(#hg-wine)" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V280 H-200 Z"/>
+                  <path fill="none" stroke="#ff9fb2" stroke-opacity=".6" stroke-width="2.5" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                </g>
               </g>
             </g>
-          </g>
-          <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2.5"/>
-          <ellipse cx="100" cy="20" rx="70" ry="9" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2.5"/>
-          <path d="M48 40 C48 92 62 122 80 138" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="6" stroke-linecap="round"/>
-          <path d="M96 160 C97 200 96 250 93 284 H107 C104 250 103 200 104 160 Z" fill="url(#hg-stem)"/>
-          <ellipse cx="100" cy="290" rx="54" ry="11" fill="url(#hg-stem)" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
-        </svg>
+            <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
+            <ellipse cx="100" cy="20" rx="70" ry="9" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>
+            <path d="M48 40 C48 92 62 122 80 138" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
+            <path d="M152 46 C150 76 144 98 134 114" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            <path d="M96 160 C97 200 96 250 93 284 H107 C104 250 103 200 104 160 Z" fill="url(#hg-stem)"/>
+            <ellipse cx="100" cy="290" rx="54" ry="11" fill="url(#hg-stem)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+          </svg>
+        </div>
       </div>
-      <h1 id="hero-title">Anri Makeup <span>Art &amp; Wine</span></h1>
-      <p class="lead">Грим, курсове и вечери с вино в Димитровград.</p>
-      <p class="hero-question">Какво искаш днес?</p>
-      <div class="paths">
-        <a class="path path-beauty" href="#grim">Искам да изглеждам красиво</a>
-        <a class="path path-evening" href="#vecheri">Искам незабравима вечер</a>
+      <div class="hero-text">
+        <h1 id="hero-title">Anri Makeup <span>Art &amp; Wine</span></h1>
+        <p class="lead">Грим, курсове и вечери с вино в Димитровград.</p>
+        <p class="hero-question">Какво искаш днес?</p>
+        <div class="paths">
+          <a class="path path-beauty" href="#grim">Искам да изглеждам красиво</a>
+          <a class="path path-evening" href="#vecheri">Искам незабравима вечер</a>
+        </div>
       </div>
-      <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
     </section>
 
     <section id="grim" class="section" aria-labelledby="grim-title">

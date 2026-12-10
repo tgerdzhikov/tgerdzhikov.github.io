@@ -107,36 +107,40 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 
 .hero {
   position: relative; z-index: 1; isolation: isolate; /* над следващата секция, за да се вижда отлитащата чаша */
-  min-height: min(86svh, 46rem); display: grid; align-content: center;
-  padding: 3rem 1rem 2rem; text-align: center; color: var(--cream);
-  perspective: 800px;
+  overflow-x: clip; /* огромният надпис ANRI не прави хоризонтално превъртане */
+  display: grid; align-content: center; gap: 1rem;
+  padding: 1.25rem 1rem 2.5rem; text-align: center; color: var(--cream);
+  background: linear-gradient(170deg, var(--wine-dark) 0%, #6e1a2c 55%, #8c2a42 100%);
 }
-.hero-photo { position: absolute; inset: 0; z-index: -1; overflow: clip; }
-
-/* --- Чашата-герой --- */
-.hero-art { position: absolute; inset: 0; z-index: -1; overflow: clip; display: grid; place-items: center; }
-.hero-word {
-  font: 700 min(40vw, 16rem)/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em;
-  color: rgb(214 120 140 / .24); /* винено-розово, полупрозрачно */
-}
-.hero-glass {
-  position: absolute; z-index: -1; left: 50%; top: 50%; translate: -50% -46%;
-  width: clamp(180px, 62vw, 300px); pointer-events: none;
-}
-.hero-glass svg { display: block; width: 100%; height: auto; transform-origin: 50% 50%; }
-.wine-sway { transform-box: view-box; transform-origin: 100px 100px; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.hero-photo::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgb(74 15 29 / .55), rgb(74 15 29 / .85));
-}
+.hero-text { position: relative; z-index: 1; } /* текстът е над чашата и докато тя отлита */
 .hero h1 { color: var(--cream); margin: 0 0 .5rem; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.1; }
-.hero .photo-note { margin: 1.5rem 0 0; color: var(--cream); }
-.hero h1 span { display: block; color: #ecd08f; font-size: .55em; } /* по-светло злато: четимо и над виното в чашата */
-.hero .lead { font-size: 1.15rem; margin: 0 0 2rem; }
-/* Мек тъмен ореол: текстът остава четим и когато чашата минава зад него */
-.hero h1, .hero .lead, .hero-question, .hero .photo-note { text-shadow: 0 0 .2em rgb(46 8 18 / .95), 0 0 .6em rgb(46 8 18 / .75); }
+.hero h1 span { display: block; color: #ecd08f; font-size: .55em; } /* светло злато: ≥ 4.5:1 и върху по-светлото винено */
+.hero .lead { font-size: 1.15rem; margin: 0 0 1.5rem; }
 .hero-question { font-weight: 600; margin: 0 0 .75rem; }
+
+/* --- Чашата-герой: над текста на телефон, в дясна колона на компютър --- */
+.hero-visual { position: relative; display: grid; place-items: center; height: 45svh; min-height: 260px; }
+.hero-word {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  font: 700 40vw/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em; white-space: nowrap;
+  color: rgb(242 150 172 / .3); /* винено-розово, полупрозрачно */
+}
+.hero-glass { position: relative; height: 100%; pointer-events: none; }
+.hero-glass svg {
+  display: block; height: 100%; width: auto; transform-origin: 50% 50%; pointer-events: auto; cursor: pointer;
+  filter: drop-shadow(0 12px 24px rgb(20 0 6 / .45));
+}
+.wine-sway { transform-box: view-box; transform-origin: 100px 100px; }
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1.1fr .9fr; grid-template-areas: "text visual"; align-items: center;
+    min-height: min(80svh, 42rem); padding: 3rem max(1.5rem, (100% - 70rem) / 2); text-align: left; gap: 2rem;
+  }
+  .hero-text { grid-area: text; }
+  .hero-visual { grid-area: visual; height: min(66svh, 32rem); }
+  .hero-word { font-size: min(22vw, 13rem); }
+  .hero .paths { margin-inline: 0; }
+}
 .paths { display: grid; gap: .75rem; max-width: 40rem; margin-inline: auto; }
 @media (min-width: 600px) { .paths { grid-template-columns: 1fr 1fr; } }
 .path {
@@ -466,10 +470,6 @@ body { padding-bottom: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .shine::after { animation: shine 6s ease-in-out 2s 10; }
 
-  /* Виното в голямата чаша бавно се люлее */
-  .wine-wave { animation: wave 4s linear infinite; }
-  .wine-sway { animation: sway 4s ease-in-out infinite; }
-
   /* Чашата отлита към малката чаша долу; JS задава --fly-* и .is-ready */
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .hero-glass.is-ready svg { animation: glass-fly linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
@@ -481,7 +481,6 @@ body { padding-bottom: 72px; }
     .wine-fill { animation: fill-glass linear both; animation-timeline: scroll(root); }
 
     /* „Влез вътре“: снимката се приближава като камера */
-    .hero-photo img { animation: enter-studio linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
 
     /* Мазка с четка: всяка секция се разкрива с маска */
     .section {
@@ -503,19 +502,18 @@ body { padding-bottom: 72px; }
 }
 
 @keyframes shine { 0%, 85% { translate: -120% 0; } 100% { translate: 120% 0; } }
-@keyframes wave { to { translate: -100px 0; } }
-@keyframes sway { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
 /* До 75% чашата остава в началото (смалява се и се накланя), после малка отлита до лентата */
 @keyframes glass-fly {
   0% { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+  15% { opacity: var(--fly-dim); } /* на телефон минава под текста — по-прозрачна, за да не пречи */
   40% { rotate: 12deg; }
+  70% { opacity: var(--fly-dim); }
   75% { translate: var(--fly-x1) var(--fly-y1); rotate: 6deg; scale: .35; }
-  90% { opacity: 1; }
+  82%, 90% { opacity: 1; }
   100% { translate: var(--fly-x) var(--fly-y); rotate: 0deg; scale: var(--fly-s); opacity: 0; }
 }
 @keyframes glass-take { 0%, 90% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes fill-glass { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes enter-studio { to { transform: translateZ(220px); } }
 @keyframes brush {
   from { mask-size: 0% 130%, 0% 0%; }
   70% { mask-size: 260% 190%, 0% 0%; }

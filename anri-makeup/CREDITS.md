@@ -7,8 +7,7 @@
 
 | Къде | Автор | Страница на снимката |
 |------|-------|----------------------|
-| Начало | LOLA AZIZADA | https://unsplash.com/photos/a-woman-getting-her-make-up-done-with-a-brush-I3y-aJ4DWng |
-| Булчински грим | Faramarz Falaki | https://unsplash.com/photos/a-woman-dressed-as-a-bride-with-makeup-on-ilOOSY9tJZI |
+| Булчински грим | Rodrigo Rodrigues \| WOLF ΛRT | https://unsplash.com/photos/bride-getting-makeup-applied-before-wedding-ceremony-S08VfhoKhQI (добавена на 10.12.2026, безплатна, Unsplash License) |
 | Вечерен грим | Amir Seilsepour | https://unsplash.com/photos/woman-with-red-lipstick-and-gold-hoop-earrings-_hAaFD1ucfk |
 | Грим за повод | Alexander Mass | https://unsplash.com/photos/a-makeup-artist-applies-blush-to-a-womans-face-tKUG1Ckuryw |
 | Пробен грим | Shamblen Studios | https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk |
@@ -28,3 +27,5 @@
 |------|-------|--------|
 | manrope-cyrillic.woff2, manrope-latin.woff2 | Manrope (Mikhail Sharanda) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Manrope/license |
 | playfair-display-cyrillic.woff2, playfair-display-latin.woff2 | Playfair Display (Claus Eggers Sørensen) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Playfair+Display/license |
+
+Началото вече няма снимка: фонът е CSS градиент, а чашата и надписът ANRI са собствен SVG/текст.
