@@ -3,19 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>Ресторант „Чорбаджии“ — барбекю ресторант в Пловдив (демо)</title>
-  <meta name="description" content="Демо сайт за барбекю ресторант „Чорбаджии“, бул. „Никола Вапцаров“ №7, Пловдив — обедно меню, специални предложения, музика на живо, работно време и контакти.">
+  <meta name="description" content="Демо сайт за барбекю ресторант „Чорбаджии“, бул. „Никола Вапцаров“ №7, Пловдив: скара на жар, лятна градина, музика на живо, меню, обедно меню с доставка и контакти.">
   <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className = "js";</script>
 </head>
 <body>
   <!--
-    ИЗТОЧНИЦИ НА ДАННИТЕ (проверени на 09.12.2026):
-    - chorbadjii.com: адрес, телефон, работно време, обедно меню, специални предложения, програма, 15 години опит, 18 професионалисти, линкове към Facebook и Instagram.
+    ИЗТОЧНИЦИ НА ДАННИТЕ (проверени на 10.12.2026):
+    - chorbadjii.com: адрес, телефон, работно време, „Всеки петък и събота музика на живо“, 15 години опит, 18 професионалисти,
+      „150 места в прохладна лятна градина, 150 места на закрито … и безплатен паркинг“, „оркестър с жива музика“,
+      „Български и турски специалитети приготвени на жар“, „уюта и топлината на бита и традициите“, Facebook и Instagram.
+      Стил: тъмносин фон (#0F172B), златисто-оранжев акцент (#FEA116), серифен шрифт; слоган „Най-доброто BBQ“.
+    - chorbadjii.smartqr.bg (публичното им меню): ястия и цени, ястия по предварителна заявка и описанието им,
+      обедно меню за 10.12.2026, условия за доставка, работно време (същото като на сайта).
     - Facebook (Ресторант Чорбаджии): „Барбекю ресторант“, „Вкусно, весело, уютно!“, адрес.
     - Google Maps: адрес (4004 Пловдив, до Втора градска болница), телефон, сайт.
     - Имейлът chorbadjii@gmail.com от chorbadjii.com е махнат: Gmail върна писмо до него с „адресът не е намерен“.
+      В smartqr е посочен chorbadjii2012@gmail.com; не е сложен, докато ресторантът не го потвърди.
+
+    ПРИМЕРНИ СНИМКИ (всички от Unsplash, под Unsplash License: безплатни, без задължително посочване на автор;
+    https://unsplash.com/license). Зареждат се директно от images.unsplash.com.
+    - Скарата: sarah richer, https://unsplash.com/photos/grill-above-fire-NTKZrDk-ENM
+    - Градина: Maram Alkrdy, https://unsplash.com/photos/a-dark-garden-illuminated-by-many-hanging-lights-and-lanterns-3JzuzJ-5Myo
+    - Музика: Gio Bartlett, https://unsplash.com/photos/man-in-black-t-shirt-playing-brown-acoustic-guitar-OPQ_0C_JHxM
+    - Лампички: Chelsey Marques, https://unsplash.com/photos/a-string-of-lights-hanging-from-a-wooden-post-uzPuVqQPgv4
+    - Специалитети: Victoria Shes, https://unsplash.com/photos/grilled-meat-and-vegetable-on-the-table-UC0HZdUitWY
+    - Шпага: Hamid Roshaan, https://unsplash.com/photos/grilled-meat-on-charcoal-grill-uIiMSu88RZQ
+    - Основни ястия: Diego Arenas de Rodrigo, https://unsplash.com/photos/grilled-lamb-chops-and-sausages-served-with-rosemary-jvj1iWn5wmo
+    - От нашето BBQ: Iulia Buta, https://unsplash.com/photos/grilled-meat-on-black-charcoal-grill-8GNkoWJTchc
+    - Риба на жар: Clint Bustrillos, https://unsplash.com/photos/fish-being-grilled-3_M4NxDo89A
+    - По заявка: José Ignacio Pompé, https://unsplash.com/photos/person-slicing-a-meat-on-brown-wooden-board-s-Z-h0fEiBM
   -->
   <a href="#content" class="skip-link">Към съдържанието</a>
 
@@ -25,186 +46,432 @@
   </p>
 
   <header class="site-header">
-    <a href="#content" class="brand" aria-label="Ресторант „Чорбаджии“ — начало">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3c3 5 8 8 8 15a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-8 1-12z" fill="currentColor"/>
-      </svg>
-      <span>Чорбаджии</span>
-    </a>
+    <a href="#content" class="brand">Чорбаджии <small>барбекю ресторант</small></a>
+    <!-- Попълва се от скрипта долу; без JavaScript остава скрито -->
+    <p class="open-now" hidden></p>
     <nav aria-label="Основна навигация">
       <ul>
+        <li><a href="#menyu">Меню</a></li>
         <li><a href="#obedno-menyu">Обедно меню</a></li>
-        <li><a href="#predlozheniya">Предложения</a></li>
-        <li><a href="#rabotno-vreme">Работно време</a></li>
+        <li><a href="#atmosfera">Музика</a></li>
         <li><a href="#kontakti">Контакти</a></li>
       </ul>
     </nav>
+    <a class="button primary header-call" href="tel:+359876270260">Обади се</a>
   </header>
 
+  <!-- Шишче отстрани: пълни се с превъртането (само украса) -->
+  <div class="skewer" aria-hidden="true"><span></span></div>
+
   <main id="content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <p class="eyebrow">Барбекю ресторант · Пловдив</p>
-        <h1 id="hero-title">„Чорбаджии“</h1>
-        <p class="lead">Вкусно, весело, уютно! Ястия на жар и на пещ, обедна витрина в делничните дни и музика на живо в петък и събота.</p>
-        <div class="actions">
-          <a class="button primary" href="tel:+359876270260">Запази маса</a>
-          <a class="button" href="https://chorbadjii.smartqr.bg/">Виж менюто</a>
-        </div>
-        <p class="hero-address">бул. „Никола Вапцаров“ №7, до Втора градска болница</p>
+    <!-- 1. Жарта -->
+    <section class="ember" aria-labelledby="hero-title">
+      <div class="sparks" aria-hidden="true">
+        <i style="--x:8%;--d:.1s"></i><i style="--x:17%;--d:.9s"></i><i style="--x:26%;--d:.4s"></i>
+        <i style="--x:35%;--d:1.3s"></i><i style="--x:44%;--d:.2s"></i><i style="--x:52%;--d:1s"></i>
+        <i style="--x:61%;--d:.6s"></i><i style="--x:70%;--d:1.5s"></i><i style="--x:78%;--d:.3s"></i>
+        <i style="--x:86%;--d:1.1s"></i><i style="--x:93%;--d:.7s"></i><i style="--x:48%;--d:1.7s"></i>
       </div>
+      <p class="eyebrow">Глава 1 · Жарта</p>
+      <h1 id="hero-title">Чорбаджии</h1>
+      <p class="lead">Барбекю ресторант в Пловдив. Вкусно, весело, уютно!</p>
+      <div class="hero-actions">
+        <a class="button primary" href="tel:+359876270260">Запази маса</a>
+        <!-- Оценка от Google Maps, проверена на 10.12.2026: 4,1 от 987 отзива (профил „Ресторант "Чорбаджии"“).
+             Текстовете на отзивите не са копирани. Обнови числата преди показване. -->
+        <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%82+%D0%A7%D0%BE%D1%80%D0%B1%D0%B0%D0%B4%D0%B6%D0%B8%D0%B8%2C+%D0%B1%D1%83%D0%BB.+%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0+%D0%92%D0%B0%D0%BF%D1%86%D0%B0%D1%80%D0%BE%D0%B2+7%2C+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2"><span aria-hidden="true">★</span> 4,1 от 987 отзива в Google</a>
+      </div>
+      <a class="scroll-hint" href="#skara">Превърти <span aria-hidden="true"></span></a>
+    </section>
 
-      <!-- Собствена илюстрация: скара с шишове и пламъци (SVG, без чужди снимки) -->
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 400 400" class="grill">
-          <circle class="glow" cx="200" cy="230" r="170"/>
-          <g class="smoke">
-            <path d="M150 120c-20-30 20-40 0-75"/>
-            <path d="M210 105c-20-30 20-40 0-80"/>
-            <path d="M270 120c-20-30 20-40 0-75"/>
-          </g>
-          <g class="flames">
-            <path class="flame-back" d="M95 300c-5-50 30-60 25-105 30 30 40 55 35 80 10-15 12-35 8-55 35 35 45 70 30 95z"/>
-            <path class="flame-back" d="M205 300c-5-55 35-70 25-115 35 35 45 65 35 95 12-18 14-38 10-58 30 40 35 75 20 90z"/>
-            <path class="flame-front" d="M140 300c-8-40 20-55 18-85 25 25 30 50 25 70 10-12 12-28 8-42 28 30 30 55 20 75z"/>
-            <path class="flame-front" d="M235 300c-6-35 18-50 15-78 22 22 28 45 22 65 9-10 11-24 7-38 24 28 26 52 16 68z"/>
-          </g>
-          <g class="skewers">
-            <line x1="60" y1="205" x2="340" y2="205"/>
-            <g class="meat">
-              <rect x="105" y="190" width="34" height="30" rx="9"/>
-              <rect x="150" y="190" width="34" height="30" rx="9"/>
-              <rect x="195" y="190" width="34" height="30" rx="9"/>
-              <rect x="240" y="190" width="34" height="30" rx="9"/>
-            </g>
-            <g class="veg">
-              <circle cx="144" cy="205" r="7"/>
-              <circle cx="189" cy="205" r="7"/>
-              <circle cx="234" cy="205" r="7"/>
-            </g>
-          </g>
-          <g class="grate">
-            <path d="M50 300h300"/>
-            <path d="M70 300v-12M110 300v-12M150 300v-12M190 300v-12M230 300v-12M270 300v-12M310 300v-12M330 300v-12"/>
-          </g>
-          <path class="bowl" d="M50 300h300c0 60-70 85-150 85S50 360 50 300z"/>
-        </svg>
+    <!-- 2. Скарата -->
+    <section id="skara" class="chapter photo parallax" aria-labelledby="skara-title">
+      <img class="bg" alt="" loading="lazy" width="1600" height="1067"
+        src="https://images.unsplash.com/photo-1558540319-35836c870b28?auto=format&fit=crop&q=60&w=1024"
+        srcset="https://images.unsplash.com/photo-1558540319-35836c870b28?auto=format&fit=crop&q=60&w=640 640w,
+                https://images.unsplash.com/photo-1558540319-35836c870b28?auto=format&fit=crop&q=60&w=1024 1024w,
+                https://images.unsplash.com/photo-1558540319-35836c870b28?auto=format&fit=crop&q=60&w=1600 1600w"
+        sizes="100vw">
+      <div class="glass chapter-card">
+        <p class="eyebrow">Глава 2 · Скарата</p>
+        <h2 id="skara-title">Най-доброто BBQ</h2>
+        <p>Български и турски специалитети, приготвени на жар. При нас ще усетите уюта и топлината на бита и традициите.</p>
+        <ul class="facts" role="list">
+          <li><strong class="count"><span class="n">15</span></strong> години опит</li>
+          <li><strong>18</strong> професионалисти</li>
+        </ul>
+      </div>
+      <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
+    </section>
+
+    <!-- 3. Атмосферата -->
+    <section id="atmosfera" class="chapter atmosphere" aria-labelledby="atmosfera-title">
+      <div class="atmo-text">
+        <p class="eyebrow">Глава 3 · Атмосферата</p>
+        <h2 id="atmosfera-title">Лятна градина и музика на живо</h2>
+        <p>150 места в прохладна лятна градина и още 150 на закрито. Безплатен паркинг. Празниците ви минават под звуците на оркестър с жива музика.</p>
+      </div>
+      <img class="atmo-photo slide-l a1" alt="" loading="lazy" width="1024" height="683"
+        src="https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&q=60&w=800"
+        srcset="https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&q=60&w=480 480w,
+                https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&q=60&w=800 800w,
+                https://images.unsplash.com/photo-1781946024474-85cb7b297def?auto=format&fit=crop&q=60&w=1200 1200w"
+        sizes="(width >= 56rem) 45vw, 90vw">
+      <img class="atmo-photo slide-r a2" alt="" loading="lazy" width="800" height="1000"
+        src="https://images.unsplash.com/photo-1614999098814-23c48ffa512d?auto=format&fit=crop&q=60&w=640"
+        srcset="https://images.unsplash.com/photo-1614999098814-23c48ffa512d?auto=format&fit=crop&q=60&w=400 400w,
+                https://images.unsplash.com/photo-1614999098814-23c48ffa512d?auto=format&fit=crop&q=60&w=640 640w"
+        sizes="(width >= 56rem) 25vw, 60vw">
+      <img class="atmo-photo slide-l a3" alt="" loading="lazy" width="800" height="600"
+        src="https://images.unsplash.com/photo-1694726361295-6a188bc577b3?auto=format&fit=crop&q=60&w=640"
+        srcset="https://images.unsplash.com/photo-1694726361295-6a188bc577b3?auto=format&fit=crop&q=60&w=400 400w,
+                https://images.unsplash.com/photo-1694726361295-6a188bc577b3?auto=format&fit=crop&q=60&w=640 640w"
+        sizes="(width >= 56rem) 25vw, 60vw">
+      <div class="poster">
+        <p class="poster-top">Програма</p>
+        <p class="poster-days">Всеки петък и събота</p>
+        <p class="poster-main">Музика на живо</p>
+        <p>Запазете маса навреме: <a href="tel:+359876270260">0876 270 260</a></p>
       </div>
     </section>
 
-    <section id="za-nas" class="section" aria-labelledby="za-nas-title">
-      <div class="split">
-        <div>
-          <h2 id="za-nas-title">За нас</h2>
-          <p>При нас ще усетите уюта и топлината на бита и традициите. Вашите желания и доброто ви настроение са наша грижа.</p>
-          <ul class="facts" role="list">
-            <li><strong>15 години</strong> опит</li>
-            <li><strong>18</strong> професионалисти в екипа</li>
-          </ul>
-        </div>
-        <figure class="photo-slot">
-          <div class="photo-placeholder">
-            <span class="todo">[снимка на ресторанта — да се уточни]</span>
-          </div>
-          <figcaption>Тук ще стои снимка, предоставена от ресторанта.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <!-- 4. Менюто -->
+    <section id="menyu" class="chapter menu" aria-labelledby="menyu-title">
+      <p class="eyebrow">Глава 4 · Менюто</p>
+      <h2 id="menyu-title">Докоснете картата</h2>
+      <p>Всяка карта се обръща и показва ястията. Цените са в евро.</p>
 
-    <section id="obedno-menyu" class="section alt" aria-labelledby="obedno-title">
-      <h2 id="obedno-title">Обедно меню</h2>
-      <p class="section-intro">От понеделник до петък предлагаме ястия на топла витрина.</p>
       <ul class="cards" role="list">
-        <li class="card">
-          <h3>Топла витрина</h3>
-          <p>Всеки делничен ден — готвени ястия за обяд.</p>
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k1">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">Специалитети на жар</span>
+            <span class="card-hint">5 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k1">
+            <button class="card-title back-title" type="button" aria-label="Специалитети на жар — затвори">Специалитети на жар <span aria-hidden="true">×</span></button>
+            <ul class="dishes" role="list">
+              <li><span>Пилешка скара <small>1500 г</small></span><b>22,80 €</b><p>Пилешка пържола филе, пилешка пържола бут, пилешки крилца на шпага.</p></li>
+              <li><span>Свинска скара <small>1200 г</small></span><b>31,20 €</b><p>Свинска вратна и котлетна пържола, свински гърди, кебапче и кюфте.</p></li>
+              <li><span>Чорбаджийска скара <small>1100 г</small></span><b>28,00 €</b><p>Пилешка пържола филе и бут, свинска вратна пържола, карначе, кюфте и кебапче.</p></li>
+              <li><span>Чорбаджийска софра <small>1800 г</small></span><b>44,10 €</b><p>Пилешка пържола филе и бут, свинска вратна пържола, свинска пържола бон филе, домашна луканка, гриловани зеленчуци.</p></li>
+              <li><span>Чорбаджийски мохабед <small>2700 г</small></span><b>62,50 €</b><p>Пилешка, свинска и зеленчукова шпага.</p></li>
+            </ul>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
         </li>
-        <li class="card">
-          <h3>Основно меню</h3>
-          <p>В делничните дни можете да поръчате и от основното ни меню.</p>
-          <p><a href="https://chorbadjii.smartqr.bg/">Отвори менюто</a></p>
-        </li>
-        <li class="card">
-          <h3>Доставка</h3>
-          <p>До дома или офиса. Условия и район на доставка — <span class="todo">[да се уточни]</span>.</p>
-        </li>
-      </ul>
-    </section>
 
-    <section id="predlozheniya" class="section" aria-labelledby="predlozheniya-title">
-      <h2 id="predlozheniya-title">Специални предложения</h2>
-      <p class="section-intro">С предварителна заявка приготвяме на пещ или на жар, по специална родопска рецепта:</p>
-      <ul class="dish-list" role="list">
-        <li>Агнешко чеверме</li>
-        <li>Прасенце на чеверме</li>
-        <li>Сукалче на чеверме</li>
-        <li>Агнешко печено на пещ</li>
-        <li>Прасенце печено на пещ</li>
-        <li>Телешко сукалче печено на пещ</li>
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k2">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1616252980327-ec70572e5df9?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1616252980327-ec70572e5df9?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1616252980327-ec70572e5df9?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">От нашето BBQ</span>
+            <span class="card-hint">14 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k2">
+            <button class="card-title back-title" type="button" aria-label="От нашето BBQ — затвори">От нашето BBQ <span aria-hidden="true">×</span></button>
+            <ul class="dishes" role="list">
+              <li><span>Чорбаджийска котлетна пържола <small>500 г</small></span><b>11,20 €</b></li>
+              <li><span>Агнешки котлетчета <small>400 г</small></span><b>22,50 €</b></li>
+              <li><span>Свинска вратна пържолка <small>250 г</small></span><b>8,20 €</b></li>
+              <li><span>Свинска пържола бон филе <small>250 г</small></span><b>9,20 €</b></li>
+              <li><span>Свински гърдички <small>250 г</small></span><b>8,20 €</b></li>
+              <li><span>Пилешка пържола бут / филе <small>250 г</small></span><b>5,70 / 6,90 €</b></li>
+              <li><span>Кебапче / кюфте <small>100 г</small></span><b>1,80 €</b></li>
+              <li><span>Телешко кюфте <small>100 г</small></span><b>2,30 €</b></li>
+              <li><span>Кълцоне</span><b>4,50 €</b></li>
+              <li><span>Меча лапа</span><b>4,50 €</b></li>
+              <li><span>Плескавица</span><b>4,50 €</b></li>
+              <li><span>Домашна луканка <small>300 г</small></span><b>9,20 €</b></li>
+              <li><span>Свински уши / патешки сърца <small>300 г</small></span><b>6,90 / 7,90 €</b></li>
+              <li><span>Гриловани зеленчуци <small>600 г</small></span><b>6,90 €</b></li>
+            </ul>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
+        </li>
+
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k3">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">Шпага и кебап на жар</span>
+            <span class="card-hint">9 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k3">
+            <button class="card-title back-title" type="button" aria-label="Шпага и кебап на жар — затвори">Шпага и кебап на жар <span aria-hidden="true">×</span></button>
+            <ul class="dishes" role="list">
+              <li><span>Свински ребърца на шпага <small>900 г</small></span><b>24,20 €</b></li>
+              <li><span>Свинска / пилешка шпага <small>1000 г</small></span><b>32,80 / 22,80 €</b></li>
+              <li><span>Комбинирана шпага <small>1000 г</small></span><b>27,80 €</b></li>
+              <li><span>Пилешки крилца на шпага <small>1000 г</small></span><b>10,20 €</b></li>
+              <li><span>Зеленчукова шпага <small>700 г</small></span><b>9,30 €</b></li>
+              <li><span>Свински / пилешки шашлък <small>750 г</small></span><b>19,90 / 14,90 €</b></li>
+              <li><span>Комбиниран шашлък <small>750 г</small></span><b>17,40 €</b></li>
+              <li><span>Адана кебап <small>750 г</small></span><b>12,40 €</b></li>
+              <li><span>Урфа кебап <small>750 г</small></span><b>12,40 €</b></li>
+            </ul>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
+        </li>
+
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k4">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1766589152455-22eb3ab8849e?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1766589152455-22eb3ab8849e?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1766589152455-22eb3ab8849e?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">Основни ястия</span>
+            <span class="card-hint">7 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k4">
+            <button class="card-title back-title" type="button" aria-label="Основни ястия — затвори">Основни ястия <span aria-hidden="true">×</span></button>
+            <ul class="dishes" role="list">
+              <li><span>Специалитет на чорбаджиите <small>700 г</small></span><b>18,20 €</b><p>Пилешко и свинско филе, пълнено с бекон и кашкавал, с печени картофки, панирани домати, чушки, луканка и сос.</p></li>
+              <li><span>Агнешко печено <small>400 г</small></span><b>19,80 €</b><p>Върху канапе от картофено пюре.</p></li>
+              <li><span>Телешки ребърца на пещ <small>450 г</small></span><b>18,20 €</b><p>С барбекю сос и печени картофки.</p></li>
+              <li><span>Печен свински джолан <small>400 г</small></span><b>12,20 €</b></li>
+              <li><span>Обезкостена агнешка главичка <small>300 г</small></span><b>10,80 €</b></li>
+              <li><span>Пиле с броколи и сметана <small>400 г</small></span><b>12,40 €</b></li>
+              <li><span>Пилешки бон филенца с горски гъбки <small>400 г</small></span><b>10,40 €</b></li>
+            </ul>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
+        </li>
+
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k5">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1556814901-18c866c057da?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1556814901-18c866c057da?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1556814901-18c866c057da?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">Риба на жар</span>
+            <span class="card-hint">3 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k5">
+            <button class="card-title back-title" type="button" aria-label="Риба на жар — затвори">Риба на жар <span aria-hidden="true">×</span></button>
+            <ul class="dishes" role="list">
+              <li><span>Лаврак / ципура <small>100 г</small></span><b>3,60 €</b></li>
+              <li><span>Пастърва / шаран <small>100 г</small></span><b>3,10 €</b></li>
+              <li><span>Скумрия <small>100 г</small></span><b>2,90 €</b></li>
+            </ul>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
+        </li>
+
+        <li class="flip">
+          <button class="face front" type="button" aria-expanded="false" aria-controls="k6">
+            <img alt="" loading="lazy" width="800" height="533"
+              src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=60&w=640"
+              srcset="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=60&w=480 480w,
+                      https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&q=60&w=800 800w"
+              sizes="(width >= 56rem) 30vw, (width >= 36rem) 45vw, 90vw">
+            <span class="card-title">По предварителна заявка</span>
+            <span class="card-hint">6 ястия · обърни</span>
+          </button>
+          <div class="face back" id="k6">
+            <button class="card-title back-title" type="button" aria-label="По предварителна заявка — затвори">По предварителна заявка <span aria-hidden="true">×</span></button>
+            <p class="small">На дърва в пещ или на жар с дървени въглища, по специална родопска рецепта.</p>
+            <ul class="dishes" role="list">
+              <li><span>Родопско агнешко чеверме</span></li>
+              <li><span>Прасенце на чеверме</span></li>
+              <li><span>Сукалче на чеверме</span></li>
+              <li><span>Агнешко печено на пещ</span></li>
+              <li><span>Свинско печено на пещ</span></li>
+              <li><span>Телешко печено на пещ</span></li>
+            </ul>
+            <p class="small">Цена и поръчка: <a href="tel:+359876270260">0876 270 260</a></p>
+            <button class="flip-back" type="button">Обърни обратно</button>
+          </div>
+        </li>
       </ul>
-      <p class="order-note">
-        <a class="button primary" href="tel:+359876270260">Поръчай по телефона</a>
+
+      <p class="small full-menu">
+        <a href="https://chorbadjii.smartqr.bg/" target="_blank">Пълното меню с напитки и алергени (отваря се в нов прозорец)</a>
       </p>
     </section>
 
-    <section id="muzika" class="section alt music" aria-labelledby="muzika-title">
-      <h2 id="muzika-title">Музика на живо</h2>
-      <p>Всеки петък и събота.</p>
+    <section id="obedno-menyu" class="section light lunch" aria-labelledby="obedno-title">
+      <div class="lunch-head">
+        <p class="eyebrow">Понеделник – петък</p>
+        <h2 id="obedno-title">Обедно меню</h2>
+        <p>Готови ястия от топлата ни витрина. Менюто се сменя всеки ден; по-долу е това от 10.12.2026.</p>
+      </div>
+
+      <aside class="delivery" aria-labelledby="dostavka-title">
+        <h3 id="dostavka-title">Доставка</h3>
+        <p>Поръчки за доставка приемаме през целия ден на <a href="tel:+359876270260">0876 270 260</a>.</p>
+        <ul role="list">
+          <li><span>кв. Южен</span><b>1,50 €</b></li>
+          <li><span>Други райони на града</span><b>2,50 €</b></li>
+        </ul>
+        <p class="small">За другите райони минималната поръчка е 25,56 €. Кутиите и приборите се таксуват отделно.</p>
+      </aside>
+
+      <div class="menu-list">
+        <details open>
+          <summary>Супи <small>300 мл</small></summary>
+          <ul class="dishes" role="list">
+            <li><span>Пилешка супа</span><b>2,60 €</b></li>
+            <li><span>Шкембе чорба</span><b>2,90 €</b></li>
+            <li><span>Крем супа от зеленчуци</span><b>2,30 €</b></li>
+            <li><span>Спаначена супа</span><b>2,50 €</b></li>
+            <li><span>Таратор <small>чесън, копър, орехи</small></span><b>2,00 €</b></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Основни ястия <small>350 г</small></summary>
+          <ul class="dishes" role="list">
+            <li><span>Свинска кавърма</span><b>4,50 €</b></li>
+            <li><span>Пиле къри</span><b>4,80 €</b></li>
+            <li><span>Агнешка дроб сарма</span><b>4,50 €</b></li>
+            <li><span>Печен свински джолан <small>250 г</small></span><b>4,10 €</b></li>
+            <li><span>Печено пилешко бутче <small>300 г</small></span><b>4,05 €</b></li>
+            <li><span>Зелеви сарми с кайма <small>100 г</small></span><b>2,30 €</b></li>
+            <li><span>Постни зелеви сарми <small>100 г</small></span><b>2,10 €</b></li>
+            <li><span>Пържено кюфте</span><b>1,30 €</b></li>
+            <li><span>Картофи със сирене</span><b>4,00 €</b></li>
+            <li><span>Тиквички с ориз</span><b>3,80 €</b></li>
+            <li><span>Постен зелен фасул</span><b>3,20 €</b></li>
+            <li><span>Пържен патладжан</span><b>4,00 €</b></li>
+            <li><span>Пържен патладжан с доматен сос</span><b>4,20 €</b></li>
+            <li><span>Пържени картофи <small>100 г</small></span><b>1,09 €</b></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Салати <small>100 г</small></summary>
+          <ul class="dishes" role="list">
+            <li><span>Млечна салата с чесън, копър и орехи</span><b>0,90 €</b></li>
+            <li><span>Краставици и домати</span><b>1,10 €</b></li>
+            <li><span>Туршия</span><b>1,10 €</b></li>
+            <li><span>Зелена салата</span><b>1,40 €</b></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Десерти</summary>
+          <ul class="dishes" role="list">
+            <li><span>Чорбаджийски десерт</span><b>3,00 €</b></li>
+            <li><span>Домашна торта с шоколадов мус</span><b>3,00 €</b></li>
+            <li><span>Домашна френска селска торта</span><b>3,00 €</b></li>
+            <li><span>Панакота</span><b>2,50 €</b></li>
+          </ul>
+        </details>
+        <p class="small">С предварителна заявка може да поръчате и от основното меню.</p>
+      </div>
     </section>
 
-    <section id="rabotno-vreme" class="section" aria-labelledby="vreme-title">
-      <h2 id="vreme-title">Работно време</h2>
+    <!-- 5. Финал -->
+    <section id="final" class="chapter finale" aria-labelledby="final-title">
+      <p class="eyebrow">Глава 5 · Масата</p>
+      <h2 id="final-title">Масата ви чака</h2>
+      <p>Заповядайте на бул. „Никола Вапцаров“ №7, до Втора градска болница.</p>
+      <a class="big-call" href="tel:+359876270260">Запази маса</a>
+      <p class="finale-phone">0876 270 260</p>
       <dl class="hours">
-        <div><dt>Понеделник – Петък</dt><dd>9:00 – 24:00</dd></div>
+        <div><dt>Понеделник – петък</dt><dd>9:00 – 24:00</dd></div>
         <div><dt>Събота</dt><dd>16:00 – 02:00</dd></div>
         <div><dt>Неделя</dt><dd>почивен ден</dd></div>
       </dl>
     </section>
 
-    <section id="kontakti" class="section alt" aria-labelledby="kontakti-title">
-      <h2 id="kontakti-title">Контакти</h2>
-      <div class="contact-grid">
+    <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
+      <div>
+        <h2 id="kontakti-title">Контакти</h2>
         <ul class="contact-list" role="list">
-          <li>
-            <span class="label">Телефон</span>
-            <a href="tel:+359876270260">+359 876 270 260</a>
-          </li>
-          <li>
-            <span class="label">Имейл</span>
-            [да се уточни]
-          </li>
-          <li>
-            <span class="label">Адрес</span>
-            <address>бул. „Никола Вапцаров“ №7, 4004 Пловдив<br>(до Втора градска болница)</address>
-          </li>
-          <li>
-            <span class="label">Социални мрежи</span>
+          <li><span class="label">Телефон</span><a href="tel:+359876270260">0876 270 260</a></li>
+          <li><span class="label">Адрес</span><address>бул. „Никола Вапцаров“ №7, 4004 Пловдив<br>(до Втора градска болница)</address></li>
+          <li><span class="label">Имейл</span><span class="todo">[да се уточни]</span></li>
+          <li><span class="label">Социални мрежи</span>
             <span class="social">
               <a href="https://www.facebook.com/profile.php?id=61555671872454">Facebook</a>
               <a href="https://www.instagram.com/chorbadjii/">Instagram</a>
             </span>
           </li>
         </ul>
-
-        <figure class="map">
-          <iframe
-            src="https://www.google.com/maps?q=%D0%B1%D1%83%D0%BB.+%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0+%D0%92%D0%B0%D0%BF%D1%86%D0%B0%D1%80%D0%BE%D0%B2+7,+4004+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2&amp;hl=bg&amp;output=embed"
-            title="Карта: ресторант „Чорбаджии“, бул. „Никола Вапцаров“ №7, Пловдив"
-            width="600" height="450"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <figcaption>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%82+%D0%A7%D0%BE%D1%80%D0%B1%D0%B0%D0%B4%D0%B6%D0%B8%D0%B8%2C+%D0%B1%D1%83%D0%BB.+%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0+%D0%92%D0%B0%D0%BF%D1%86%D0%B0%D1%80%D0%BE%D0%B2+7%2C+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2">Отвори в Google Maps</a>
-          </figcaption>
-        </figure>
       </div>
+      <figure class="map">
+        <iframe
+          src="https://www.google.com/maps?q=%D0%B1%D1%83%D0%BB.+%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0+%D0%92%D0%B0%D0%BF%D1%86%D0%B0%D1%80%D0%BE%D0%B2+7,+4004+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2&amp;hl=bg&amp;output=embed"
+          title="Карта: ресторант „Чорбаджии“, бул. „Никола Вапцаров“ №7, Пловдив"
+          width="600" height="450"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <figcaption>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%82+%D0%A7%D0%BE%D1%80%D0%B1%D0%B0%D0%B4%D0%B6%D0%B8%D0%B8%2C+%D0%B1%D1%83%D0%BB.+%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0+%D0%92%D0%B0%D0%BF%D1%86%D0%B0%D1%80%D0%BE%D0%B2+7%2C+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2">Отвори в Google Maps</a>
+        </figcaption>
+      </figure>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>Ресторант „Чорбаджии“, Пловдив · Демо сайт, изработен от Тихомир Герджиков</p>
+    <p>Снимките са примерни — в истинския сайт ще са вашите.</p>
   </footer>
 
-  <a class="call-bar" href="tel:+359876270260">Обади се · +359 876 270 260</a>
+  <a class="call-bar" href="tel:+359876270260">Обади се · 0876 270 260</a>
+
+  <script>
+    // Обръщане на картите в менюто
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest(".flip button");
+      if (!button) return;
+      const card = button.closest(".flip");
+      const open = !card.classList.contains("flipped");
+      // Само една отворена карта: затваряме останалите, после отваряме/затваряме тази
+      const before = card.getBoundingClientRect().top;
+      for (const other of document.querySelectorAll(".flipped")) setFlipped(other, false);
+      setFlipped(card, open);
+      // Ако се е затворила карта над тази, компенсираме веднага, за да не подскочи
+      window.scrollBy({ top: card.getBoundingClientRect().top - before, behavior: "instant" });
+      card.querySelector(open ? ".back-title" : ".front").focus({ preventScroll: true });
+      // Отворената карта отива горе на екрана; при затваряне връщаме само ако е над екрана.
+      // Плавността идва от scroll-behavior в CSS, която я няма при „по-малко движение“.
+      if (open || card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+    });
+    function setFlipped(card, flipped) {
+      card.classList.toggle("flipped", flipped);
+      card.querySelector(".front").setAttribute("aria-expanded", flipped);
+    }
+
+    // „Отворено сега“ по работното време, винаги по часа в България.
+    // Минути от началото на деня; 1560 = 02:00 на следващия ден. Неделя = 0.
+    const hours = [null, [540, 1440], [540, 1440], [540, 1440], [540, 1440], [540, 1440], [960, 1560]];
+    const clock = (m) => m === 1440 ? "24:00" : `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    const openNow = document.querySelector(".open-now");
+    function updateOpenNow() {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Sofia", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+      }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+      const now = parts.hour * 60 + Number(parts.minute);
+      const today = hours[day];
+      const yesterday = hours[(day + 6) % 7];
+      let text;
+      if (today && now >= today[0] && now < today[1]) text = `Отворено сега · до ${clock(today[1])}`;
+      else if (yesterday && now < yesterday[1] - 1440) text = `Отворено сега · до ${clock(yesterday[1])}`;
+      else {
+        let next = today && now < today[0] ? 0 : 1;
+        while (!hours[(day + next) % 7]) next++;
+        const when = next === 0 ? "днес" : next === 1 ? "утре" : ["в неделя", "в понеделник", "във вторник", "в сряда", "в четвъртък", "в петък", "в събота"][(day + next) % 7];
+        text = `Затворено · отваряме ${when} в ${clock(hours[(day + next) % 7][0]).replace(/^0/, "")}`;
+      }
+      openNow.textContent = text;
+      openNow.classList.toggle("is-open", text.startsWith("Отворено"));
+      openNow.hidden = false;
+    }
+    updateOpenNow();
+    setInterval(updateOpenNow, 60000);
+  </script>
 </body>
 </html>
