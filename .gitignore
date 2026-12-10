@@ -10,3 +10,8 @@
 
 # неизползвани видеа (големи)
 anri-makeup/images/_neizpolzvani/
+
+# смяна на снимките: оригиналите и инструментите не се качват
+anri-makeup/vhodni-snimki/*
+!anri-makeup/vhodni-snimki/.gitkeep
+anri-makeup/.venv-media/

@@ -9,14 +9,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Anri Makeup | Art &amp; Wine — Красива по твоя начин.">
   <meta property="og:description" content="Грим за сватби, балове и всеки специален повод, курсове и вечери с вино в Димитровград. Демо сайт.">
-  <meta property="og:image" content="https://tgerdzhikov.github.io/anri-makeup/images/og-image.jpg">
+  <meta property="og:image" content="https://tgerdzhikov.github.io/anri-makeup/images/media/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="bg_BG">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236e1a2c'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23f2d4d7' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="data.js"></script>
@@ -43,7 +42,7 @@
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
       <!-- Начало: плакат (първият кадър на видеото) — собствено видео от Pexels, виж CREDITS.md. app.js добавя видеото над плаката (без reduced-motion и Save-Data). -->
-      <img class="hero-media" src="images/hero-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+      <picture data-photo="nachalo.poster" data-class="hero-media" data-w="1280" data-h="720" data-sizes="100vw" data-eager="1"></picture>
       <a class="voucher-tag" href="#vaucheri"><span aria-hidden="true">🎁</span> Коледни ваучери</a>
       <h1 id="hero-title">Красива по твоя начин.</h1>
       <p class="lead">Грим за сватби, балове и всеки специален повод · Димитровград</p>
@@ -54,7 +53,7 @@
     </section>
     <section id="za-franceska" class="section" aria-labelledby="franceska-title">
       <h2 id="franceska-title">Здравей, аз съм Франческа</h2>
-      <img class="about-photo" src="https://images.unsplash.com/photo-1773688189414-7637b9b138e1?w=960&amp;q=70&amp;auto=format&amp;fit=crop" alt="Примерна снимка: гримьорка нанася руж с четка" width="480" height="600" loading="lazy" decoding="async"> <!-- само на компютър -->
+      <picture data-photo="franceska" data-class="about-photo" data-w="480" data-h="600" data-sizes="(min-width: 1024px) 30vw, 22rem"></picture> <!-- само на компютър -->
       <p id="about-text"></p>
       <!-- Ръкописен надпис с шрифт Marck Script (fonts/), не е истинският подпис на Франческа -->
       <p class="signature" lang="bg"><span>Франческа</span></p>
@@ -118,15 +117,11 @@
       <h2 id="kursove-title">Курсове</h2>
       <ul id="courses-list" class="cards"></ul>
       <!-- Колаж от 3 примерни снимки с лек паралакс — само на компютър (≥1024px) -->
-      <div class="course-collage" aria-hidden="true">
-        <img src="https://images.unsplash.com/photo-1583241800806-1ab2556fabd0?w=640&amp;q=70&amp;auto=format&amp;fit=crop" alt="" width="320" height="400" loading="lazy" decoding="async">
-        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=640&amp;q=70&amp;auto=format&amp;fit=crop" alt="" width="320" height="400" loading="lazy" decoding="async">
-        <img src="https://images.unsplash.com/photo-1757990939518-61d786ea1684?w=640&amp;q=70&amp;auto=format&amp;fit=crop" alt="" width="320" height="400" loading="lazy" decoding="async">
-      </div>
+      <div class="course-collage" aria-hidden="true"></div>
     </section>
     <section id="vecheri" class="section section-wine" aria-labelledby="vecheri-title">
       <!-- Чаша вино: собствен 3D рендер от Blender (украса, статична) -->
-      <img class="wine-accent" src="images/glass-render-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
+      <img class="wine-accent" data-glass alt="" width="600" height="800" loading="lazy" decoding="async">
       <h2 id="vecheri-title">Грим <span class="amp">&amp;</span> вино · Рисуване <span class="amp">&amp;</span> вино</h2>
       <p class="intro">Вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
       <ul id="events-list" class="cards"></ul>

@@ -85,6 +85,27 @@
       }
       list.append(h2, ul);
     }
+    // Снимки и видеа: от data.js → media. Не влизат в „Общо за попълване“.
+    const el = (tag, text) => Object.assign(document.createElement(tag), text ? { textContent: text } : {});
+    const mh2 = el("h2", "Снимки и видеа"), mp = el("p", "Всички снимки сега са примерни. Сложи твоите във vhodni-snimki/ със същите имена и пусни obnovi-snimki.bat (стъпките са в README-smqna-snimki.md).");
+    const mul = el("ul");
+    const row = (name, where, orient, hint) => {
+      const li = el("li"), inner = el("ul");
+      li.append(el("strong", name), inner);
+      [["Къде стои на сайта", where], ["Ориентация", orient], ["Какво да има на нея", hint]].forEach(([k, v]) => inner.append(el("li", `${k}: ${v}`)));
+      mul.append(li);
+    };
+    const M = window.ANRI.media;
+    for (const [key, v] of Object.entries(M)) {
+      if (key === "nachalo") {
+        row(v.poster.file + ".jpg", v.poster.where, v.poster.orient, v.poster.hint);
+        row("nachalo.mp4", "Начало — видео на цял екран (компютър; на телефон, ако няма вертикално)", "хоризонтално (16:9)", v.videoHint);
+        row("nachalo-telefon.mp4 (по желание)", "Начало — видео на цял екран на телефон", "вертикално (9:16)", v.videoHint);
+      } else if (v.file) {
+        row(v.file + ".jpg", v.where, v.orient, v.hint);
+      }
+    }
+    list.append(mh2, mp, mul);
     document.getElementById("total").textContent = total ? `Общо за попълване: ${total}` : "Всичко от данните е попълнено. 🎉";
   </script>
 </body>

@@ -104,6 +104,7 @@ body {
 @media (min-width: 768px) { .site-header nav { display: block; } }
 
 img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; }
 h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif; line-height: 1.2; text-wrap: balance; }
 
 /* --- Начало: снимка (или видео) на цял екран, винен слой, заглавие --- */
@@ -332,7 +333,7 @@ body { padding-bottom: 72px; }
 .compare-wrap { margin-top: 1.5rem; }
 .compare { position: relative; max-width: 44rem; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--wine-dark); --pos: 50%; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.compare .before { filter: grayscale(1) contrast(.75) brightness(.95); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / .4); pointer-events: none; }
 .compare-line::after { content: "↔"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--wine); font-weight: 700; box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
 .tag { position: absolute; top: .75rem; padding: .25rem .75rem; border-radius: 99px; background: rgb(46 8 18 / .75); color: #fff; font-size: .85rem; font-weight: 600; pointer-events: none; }
@@ -347,7 +348,7 @@ body { padding-bottom: 72px; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
 /* --- Снимка на събитие и 3D наклон на „Следващо събитие“ --- */
-.event > img {
+.event > picture > img {
   width: calc(100% + 2.5rem); max-width: none; margin: -1.25rem -1.25rem .25rem;
   aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0;
 }
@@ -482,9 +483,9 @@ body { padding-bottom: 72px; }
     position: absolute; aspect-ratio: 4 / 5; height: auto; object-fit: cover;
     border: 6px solid #fff; border-radius: 12px; box-shadow: 0 14px 30px rgb(74 15 29 / .22);
   }
-  .course-collage img:nth-child(1) { left: 0; top: 3rem; width: 52%; rotate: -4deg; --d: 30px; }
-  .course-collage img:nth-child(2) { right: 0; top: 0; width: 44%; rotate: 3deg; --d: 70px; }
-  .course-collage img:nth-child(3) { left: 34%; bottom: 1rem; width: 40%; rotate: -1deg; z-index: 1; --d: 110px; }
+  .course-collage picture:nth-child(1) img { left: 0; top: 3rem; width: 52%; rotate: -4deg; --d: 30px; }
+  .course-collage picture:nth-child(2) img { right: 0; top: 0; width: 44%; rotate: 3deg; --d: 70px; }
+  .course-collage picture:nth-child(3) img { left: 34%; bottom: 1rem; width: 40%; rotate: -1deg; z-index: 1; --d: 110px; }
 
   /* Събития: двете карти една до друга; „Организирай…“ вдясно, закачена */
   #vecheri { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 2.5rem; align-items: start; }

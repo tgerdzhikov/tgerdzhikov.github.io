@@ -37,14 +37,13 @@ function valIn(s) {
 }
 
 // Хронология: линия с точки. compact — малката в картите („кога — какво“), иначе като „Денят на една булка“.
-function timelineHtml(list, compact = true, photos = false) {
+function timelineHtml(list, compact = true) {
   if (!Array.isArray(list) || !list.length) return "";
   const items = list.map((t, i) => {
     const when = !t.when ? "" : /^\d{1,2}:\d{2}$/.test(t.when)
       ? `<time class="when">${esc(t.when)}</time>` : `<span class="when">${valIn(t.when)}</span>`;
     const sep = when ? (compact ? " — " : " ") : "";
-    const pic = !compact && photos && t.photo ? photo(t.photo, 300, 360) : "";
-    return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${pic}${when}${sep}${valIn(t.what)}</li>`;
+    return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${when}${sep}${valIn(t.what)}</li>`;
   }).join("");
   return compact
     ? `<p class="tl-title">Как протича <small>(примерно)</small></p><ol class="timeline compact">${items}</ol>`
@@ -57,12 +56,21 @@ function spotsText(left, cap) {
     : TBD;
 }
 
-// Снимка от Unsplash в два размера; мързеливо зареждане (не е в началото на страницата).
-function photo(p, w = 400, h = 300) {
+// Снимка от images/media/ (пътят е в data.js): WebP в два размера + JPG резерва.
+// o: cls — клас на <img>, sizes — подсказка за ширината, eager — без мързеливо зареждане.
+function photo(p, w = 400, h = 300, o = {}) {
   if (!p) return "";
-  const u = (width) => `${esc(p.src)}?w=${width}&q=70&auto=format&fit=crop`;
-  return `<img src="${u(w * 2)}" srcset="${u(w)} ${w}w, ${u(w * 2)} ${w * 2}w" sizes="(min-width: 768px) 300px, 100vw"
-    alt="${esc(p.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
+  const b = esc(p.src), sizes = o.sizes || "(min-width: 1024px) 25vw, 100vw";
+  return `<source type="image/webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${sizes}"><img${o.cls ? ` class="${o.cls}"` : ""} src="${b}.jpg" alt="${esc(p.alt || "")}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
+}
+// Всичко е във <picture>: снимките се вмъкват там, където има data-photo (напр. data-photo="nachalo.poster").
+const pic = (p, w, h, o) => `<picture>${photo(p, w, h, o)}</picture>`;
+function fillPhotos(data) {
+  document.querySelectorAll("[data-photo]").forEach(el => {
+    const p = el.dataset.photo.split(".").reduce((x, k) => x?.[k], data.media);
+    const { w, h, class: cls, sizes, eager } = el.dataset;
+    el.innerHTML = photo(p, +w || 400, +h || 300, { cls, sizes, eager });
+  });
 }
 
 // Когато всички данни в карта още са „[да се уточни]“, вместо няколко жълти реда се показва един тих ред.
@@ -74,7 +82,7 @@ function renderServices(list) {
   return list.map(s => `
     <li class="service" id="usluga-${esc(s.id)}">
       <button type="button" class="svc-card" data-service="${esc(s.id)}" aria-haspopup="dialog">
-        ${photo(s.photo, 600, 750)}
+        ${pic(s.photo, 600, 750)}
         <span class="svc-name"><span>${title(s.name)}</span><span class="svc-more">Подробности <span aria-hidden="true">↑</span></span></span>
       </button>
     </li>`).join("");
@@ -99,9 +107,9 @@ function sheetHtml(s) {
 // Преди/след: плъзгач с истински <input type="range"> — работи с пръст и клавиатура.
 function renderCompare(c) {
   if (!c) return "";
-  const img = (cls, alt) => photo({ src: c.src, alt, focus: c.focus }, 800, 600).replace("<img ", `<img class="${cls}" `);
   return `<div class="compare" style="--pos: 50%">
-      ${img("after", c.alt)}${img("before", "")}
+      <picture>${photo(c.after, 800, 600, { cls: "after", sizes: "(min-width: 768px) 44rem, 100vw" })}</picture>
+      <picture>${photo({ ...c.before, alt: "" }, 800, 600, { cls: "before", sizes: "(min-width: 768px) 44rem, 100vw" })}</picture>
       <span class="tag tag-before" aria-hidden="true">Преди</span><span class="tag tag-after" aria-hidden="true">След</span>
       <span class="compare-line" aria-hidden="true"></span>
       <input type="range" min="0" max="100" value="50" aria-label="Преди и след: колко от снимката е „преди“">
@@ -110,7 +118,7 @@ function renderCompare(c) {
 }
 
 function renderPortfolio(list = []) {
-  return list.map(p => `<li>${photo(p, 600, 800)}</li>`).join("");
+  return list.map(p => `<li>${pic(p, 600, 800, { sizes: "(min-width: 768px) 24rem, 78vw" })}</li>`).join("");
 }
 
 // Ваучери: от data.js; „[да се уточни]“ влиза в za-popalvane.html.
@@ -185,7 +193,7 @@ function renderEvents(list, today = isoDay(new Date())) {
   }
   return upcoming.map(({ e, state }, i) => `
     <li class="card event${i === 0 ? " next" : ""}" data-kind="${esc(e.kind)}" data-state="${state}">
-      ${photo(e.photo)}
+      ${pic(e.photo, 400, 300)}
       <p class="kind">${i === 0 ? "Следващо събитие · " : ""}${esc(KIND[e.kind] || e.kind)}</p>
       <h3>${title(e.title)}</h3>
       <dl class="facts">
@@ -232,6 +240,9 @@ function render(data) {
   fill("#portfolio-list", renderPortfolio(data.portfolio));
   fill("#gifts-list", renderVouchers(data.vouchers));
   fill("#compare", renderCompare(data.compare));
+  fill(".course-collage", (data.collage || []).map(p => pic(p, 320, 400, { sizes: "20rem" })).join(""));
+  fillPhotos(data);
+  const glass = document.querySelector("[data-glass]"); if (glass) glass.src = data.media.glass;
 
   // Секции, които Франческа може да изключи.
   if (!data.showVouchers) document.getElementById("vaucheri")?.remove();
@@ -374,13 +385,16 @@ function initStickyBar() {
 
 function initHeroVideo() {
   const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
-  if (!poster || !ANRI.heroVideo || reduceMotion.matches || navigator.connection?.saveData) return;
-  const video = Object.assign(document.createElement("video"), { className: "hero-video", src: ANRI.heroVideo, poster: poster.currentSrc || poster.src,
+  const v = ANRI.media?.nachalo;
+  if (!poster || !v?.video || reduceMotion.matches || navigator.connection?.saveData) return;
+  // На телефон — вертикалното видео, ако има; иначе (и ако не се зареди) — хоризонталното.
+  const sources = [matchMedia("(max-width: 767px)").matches && v.videoPhone, v.video].filter(Boolean);
+  const video = Object.assign(document.createElement("video"), { className: "hero-video", src: sources[0], poster: poster.currentSrc || poster.src,
     muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata" });
   video.setAttribute("aria-hidden", "true");
   video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
-  video.addEventListener("error", () => video.remove(), { once: true });
-  poster.after(video);
+  video.addEventListener("error", () => { if (sources.length > 1 && video.src.endsWith(sources[0])) { sources.shift(); video.src = sources[0]; } else video.remove(); });
+  poster.closest("picture").after(video);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
   }
