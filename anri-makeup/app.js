@@ -26,6 +26,25 @@ function val(s) {
   return s === TBD ? `<span class="tbd">${TBD}</span>` : esc(s);
 }
 
+// Като val, но маркира „[да се уточни]“ и вътре в по-дълъг текст.
+function valIn(s) {
+  return esc(s).replaceAll(TBD, `<span class="tbd">${TBD}</span>`);
+}
+
+// Хронология: линия с точки. compact — малката в картите („кога — какво“), иначе като „Денят на една булка“.
+function timelineHtml(list, compact = true) {
+  if (!Array.isArray(list) || !list.length) return "";
+  const items = list.map((t, i) => {
+    const when = !t.when ? "" : /^\d{1,2}:\d{2}$/.test(t.when)
+      ? `<time class="when">${esc(t.when)}</time>` : `<span class="when">${valIn(t.when)}</span>`;
+    const sep = when ? (compact ? " — " : " ") : "";
+    return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${when}${sep}${valIn(t.what)}</li>`;
+  }).join("");
+  return compact
+    ? `<p class="tl-title">Как протича <small>(примерно)</small></p><ol class="timeline compact">${items}</ol>`
+    : items;
+}
+
 function spotsText(left, cap) {
   return typeof left === "number" && typeof cap === "number"
     ? `остават ${left} от ${cap} места`
@@ -57,6 +76,7 @@ function renderServices(list) {
             <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
             <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
           </dl>
+          ${timelineHtml(s.timeline)}
           <a class="button primary book shine" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
           <button type="button" class="flip-btn flip-back-btn"><span aria-hidden="true">←</span> Обратно</button>
         </div>
@@ -85,6 +105,7 @@ function renderCourses(list) {
         <div><dt>Следваща дата</dt><dd>${val(formatDate(c.nextDate))}</dd></div>
         <div><dt>Места</dt><dd>${val(spotsText(c.spotsLeft, c.capacity))}</dd></div>
       </dl>
+      ${timelineHtml(c.timeline)}
       ${signup(eventState({ date: c.nextDate, spotsLeft: c.spotsLeft }), "Попитай за курса", "secondary")}
     </li>`).join("");
 }
@@ -131,6 +152,7 @@ function renderEvents(list, today = isoDay(new Date())) {
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(e.price))}</dd></div>
       </dl>
       <p class="spots">${spotsHtml(e.spotsLeft, e.capacity)}</p>
+      ${timelineHtml(e.timeline)}
       ${signup(state)}
     </li>`).join("");
 }
@@ -156,6 +178,8 @@ function renderFaq(list) {
 }
 
 function render(data) {
+  const brideDay = document.getElementById("bride-day-list");
+  if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
@@ -455,7 +479,8 @@ function initHeroGlass() {
     queued = false;
     const p = Math.min(1, Math.max(0, scrollY / end)), lerp = (a, b, t) => a + (b - a) * t;
     let x, y, sc, rot;
-    if (p < .75) { const t = p / .75; x = fx1 * t; y = fy1 * t; sc = lerp(1, .35, t); rot = p < .4 ? 12 * p / .4 : lerp(12, 6, (p - .4) / .35); }
+    if (p < .06) { x = 0; y = -18 * p / .06; sc = 1; rot = 12 * p / .4; } // кратък замах нагоре
+    else if (p < .75) { const t = (p - .06) / .69; x = fx1 * t; y = lerp(-18, fy1, t); sc = lerp(1, .35, (p) / .75); rot = p < .4 ? 12 * p / .4 : lerp(12, 6, (p - .4) / .35); }
     else { const t = (p - .75) / .25; x = lerp(fx1, fx, t); y = lerp(fy1, fy, t); sc = lerp(.35, fs, t); rot = lerp(6, 0, t); }
     big.style.translate = `${x}px ${y}px`;
     big.style.rotate = `${rot}deg`;
@@ -489,8 +514,25 @@ function initWineSway() {
       wave.animate([{ translate: "0 0" }, { translate: "-200px 0" }], { ...opts, easing: "cubic-bezier(.2,.6,.35,1)" }).finished
     ]).catch(() => {}).finally(() => { running = null; });
   }
+  // Пада на място с леко сплескване и отскок (обвивката .glass-bob, за да не пречи на полета)
+  glass.parentElement.animate([
+    { translate: "0 -70px", scale: "1 1", opacity: 0, easing: "cubic-bezier(.55,0,.9,.45)" },
+    { translate: "0 0", scale: "1.03 .96", opacity: 1, offset: .45, easing: "cubic-bezier(.2,.7,.4,1)" },
+    { translate: "0 -10px", scale: ".99 1.015", offset: .7, easing: "cubic-bezier(.6,0,.8,.4)" },
+    { translate: "0 0", scale: "1.01 .985", offset: .88, easing: "ease-out" },
+    { translate: "0 0", scale: "1 1" }
+  ], { duration: 1100, fill: "backwards" });
   shake();
   glass.addEventListener("pointerdown", shake);
+
+  // Кацане: щом началото излезе нагоре, малката чаша в лентата се люшва (2 затихващи махания)
+  const hero = document.querySelector(".hero"), small = document.querySelector(".wine-glass svg");
+  if (hero && small && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting || e.boundingClientRect.bottom > 0) return;
+      small.animate([0, 11, -8, 5, -2, 0].map(d => ({ rotate: `${d}deg` })), { duration: 1100, easing: "ease-in-out" });
+    }).observe(hero);
+  }
   glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
 }
 
@@ -550,10 +592,19 @@ function initBrushes() {
     box.classList.remove("is-waiting");
     const from = head.getBoundingClientRect().right - box.getBoundingClientRect().left + 40;
     brushes.forEach((brush, i) => {
-      brush.animate(
-        [{ translate: `${from}px -10px`, rotate: "540deg" }, { translate: "0 0", rotate: "0deg" }],
-        { duration: 1200, delay: i * 160, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
-      ).finished.then(() => burst(brush), () => { pending--; });
+      // долита → замах назад (-20°) → въртене → спира; в момента на спирането — блясък и затихващо махало
+      brush.style.transformOrigin = "";
+      brush.animate([
+        { translate: `${from}px -10px`, rotate: "0deg", easing: "cubic-bezier(.2,.7,.3,1)" },
+        { translate: "60px 0", rotate: "0deg", offset: .3, easing: "ease-in-out" },
+        { translate: "68px 2px", rotate: "-20deg", offset: .42, easing: "cubic-bezier(.2,.75,.25,1)" },
+        { translate: "0 0", rotate: "360deg" }
+      ], { duration: 1500, delay: i * 160, easing: "linear", fill: "backwards" }).finished.then(() => {
+        burst(brush);
+        brush.style.transformOrigin = "50% 100%"; // махало около дръжката
+        brush.animate([0, 14, -10, 6, -3, 1, 0].map(d => ({ rotate: `${d}deg` })), { duration: 1700, easing: "ease-in-out" })
+          .finished.finally(() => { brush.style.transformOrigin = ""; });
+      }, () => { pending--; });
     });
   }
   const io = new IntersectionObserver(entries => {

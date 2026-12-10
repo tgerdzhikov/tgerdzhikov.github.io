@@ -126,6 +126,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   color: rgb(242 150 172 / .3); /* винено-розово, полупрозрачно */
 }
 .hero-glass { position: relative; height: 100%; pointer-events: none; }
+.glass-bob { height: 100%; transform-origin: 50% 100%; } /* пада на място и се сплесква леко */
 .hero-glass svg {
   display: block; height: 100%; width: auto; transform-origin: 50% 50%; pointer-events: auto; cursor: pointer;
   filter: drop-shadow(0 12px 24px rgb(20 0 6 / .45));
@@ -316,7 +317,7 @@ body { padding-bottom: 72px; }
   border-radius: var(--radius); overflow: hidden;
   background: #fff; color: var(--ink); box-shadow: 0 2px 12px rgb(74 15 29 / .08);
 }
-.flip-front img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.flip-front img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; flex: 1 0 auto; } /* ако гърбът е по-дълъг, снимката отпред расте вместо празно място */
 .flip-front h3 { margin: .5rem 1.25rem 0; color: var(--wine); }
 .flip-front .price-front { margin: 0 1.25rem; font-weight: 700; font-size: 1.1rem; }
 @media (max-width: 599px) { .flip-front img { aspect-ratio: 16 / 9; } }
@@ -432,12 +433,29 @@ body { padding-bottom: 72px; }
   .timeline .when { display: block; }
 }
 
+/* Малка хронология в картите: винаги вертикална, компактен шрифт */
+.tl-title { margin: .25rem 0 0; font-weight: 700; font-size: .85rem; color: var(--wine); }
+.tl-title small { font-weight: 400; color: rgb(42 26 31 / .7); }
+.timeline.compact {
+  grid-template-columns: none; gap: .35rem; margin: 0 0 .5rem; padding: 0 0 0 1.15rem;
+  font-size: .85rem; line-height: 1.35;
+}
+.timeline.compact li::before { left: -1.1rem; top: .28rem; width: .55rem; height: .55rem; box-shadow: 0 0 0 2px var(--cream); }
+.card .timeline.compact li::before { box-shadow: 0 0 0 2px #fff; }
+.timeline.compact li:not(:last-child)::after {
+  left: calc(-.825rem - 1px); right: auto; top: .9rem; bottom: -.6rem; width: 2px; height: auto;
+  background: linear-gradient(var(--gold), var(--wine)); transform-origin: top;
+}
+.timeline.compact li.before { margin: 0 0 .45rem; }
+.timeline.compact li.before::after { bottom: -1.05rem; background: none; border-top: 0; border-left: 2px dashed var(--gold); height: auto; width: 0; }
+.timeline.compact .when { display: inline; min-width: 0; }
+
 /* --- Чаша вино-индикатор --- */
 .wine-glass {
   position: fixed; z-index: 51; pointer-events: none; color: var(--gold);
   left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0;
 }
-.wine-glass svg { width: 28px; height: 45px; }
+.wine-glass svg { width: 28px; height: 45px; transform-origin: 50% 100%; } /* люшка се на крачето */
 @media (min-width: 768px) {
   .wine-glass { left: auto; right: 1.25rem; bottom: auto; top: 50%; translate: 0 -50%; }
   .wine-glass svg { width: 40px; height: 64px; }
@@ -470,6 +488,9 @@ body { padding-bottom: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .shine::after { animation: shine 6s ease-in-out 2s 10; }
 
+  /* Хронологията на гърба на картата се рисува, когато картата се обърне */
+  .flip.is-flipped .timeline.compact li:not(:last-child)::after { animation: draw-v .45s ease-out both; animation-delay: calc(.35s + var(--i) * .15s); }
+
   /* Чашата отлита към малката чаша долу; JS задава --fly-* и .is-ready */
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     .hero-glass.is-ready svg { animation: glass-fly linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
@@ -498,6 +519,7 @@ body { padding-bottom: 72px; }
 
     /* Хронологията се рисува */
     .timeline li:not(:last-child)::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    .timeline.compact li:not(:last-child)::after { animation: draw-v linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
   }
 }
 
@@ -508,6 +530,7 @@ body { padding-bottom: 72px; }
   15% { opacity: var(--fly-dim); } /* на телефон минава под текста — по-прозрачна, за да не пречи */
   40% { rotate: 12deg; }
   70% { opacity: var(--fly-dim); }
+  6% { translate: 0 -18px; } /* кратък замах нагоре преди тръгване */
   75% { translate: var(--fly-x1) var(--fly-y1); rotate: 6deg; scale: .35; }
   82%, 90% { opacity: 1; }
   100% { translate: var(--fly-x) var(--fly-y); rotate: 0deg; scale: var(--fly-s); opacity: 0; }
@@ -522,4 +545,5 @@ body { padding-bottom: 72px; }
 @keyframes rise { from { transform: translateZ(-240px) rotateX(30deg); opacity: .2; } to { transform: none; opacity: 1; } }
 @keyframes fan-open { from { rotate: 0deg; } }
 @keyframes draw { from { scale: 1 0; } }
+@keyframes draw-v { from { scale: 1 0; } }
 @media (min-width: 768px) { @keyframes draw { from { scale: 0 1; } } }

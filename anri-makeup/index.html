@@ -59,7 +59,7 @@
       <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен SVG, украса). При превъртане отлита към малката чаша долу; при натискане/посочване виното се разклаща. -->
       <div class="hero-visual" aria-hidden="true">
         <span class="hero-word">ANRI</span>
-        <div class="hero-glass">
+        <div class="hero-glass"><div class="glass-bob">
           <svg viewBox="0 0 200 320" width="200" height="320">
             <defs>
               <clipPath id="hero-bowl"><path d="M33 24 C33 112 62 158 100 158 C138 158 167 112 167 24 Z"/></clipPath>
@@ -68,9 +68,11 @@
                 <stop offset=".45" stop-color="#fff" stop-opacity=".05"/>
                 <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
               </linearGradient>
-              <linearGradient id="hg-wine" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#b3213d"/>
-                <stop offset="1" stop-color="#5a0a1c"/>
+              <radialGradient id="hg-shadow"><stop offset="0" stop-color="#14000a" stop-opacity=".6"/><stop offset="1" stop-color="#14000a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="hg-wine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c42a48"/>
+              <stop offset=".4" stop-color="#9c1b36"/>
+                <stop offset="1" stop-color="#3d0612"/>
               </linearGradient>
               <linearGradient id="hg-stem" x1="0" x2="1">
                 <stop offset="0" stop-color="#fff" stop-opacity=".25"/>
@@ -78,22 +80,27 @@
                 <stop offset="1" stop-color="#fff" stop-opacity=".25"/>
               </linearGradient>
             </defs>
+            <ellipse cx="100" cy="305" rx="78" ry="10" fill="url(#hg-shadow)"/>
             <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20 Z" fill="url(#hg-glass)"/>
             <g clip-path="url(#hero-bowl)">
               <g class="wine-sway">
                 <g class="wine-wave">
                   <path fill="url(#hg-wine)" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V280 H-200 Z"/>
                   <path fill="none" stroke="#ff9fb2" stroke-opacity=".6" stroke-width="2.5" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+                  <g fill="#fff" fill-opacity=".45"><ellipse cx="-140" cy="84" rx="18" ry="2.2"/><ellipse cx="-40" cy="84" rx="18" ry="2.2"/><ellipse cx="60" cy="84" rx="18" ry="2.2"/><ellipse cx="160" cy="84" rx="18" ry="2.2"/><ellipse cx="260" cy="84" rx="18" ry="2.2"/><ellipse cx="360" cy="84" rx="18" ry="2.2"/></g>
                 </g>
               </g>
             </g>
+            <path d="M164 34 C162 100 142 146 110 156" fill="none" stroke="#2a0510" stroke-opacity=".4" stroke-width="6" stroke-linecap="round"/>
             <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5"/>
             <ellipse cx="100" cy="20" rx="70" ry="9" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5"/>
             <path d="M48 40 C48 92 62 122 80 138" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
             <path d="M152 46 C150 76 144 98 134 114" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            <path d="M64 36 C63 58 67 74 74 86" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
             <path d="M96 160 C97 200 96 250 93 284 H107 C104 250 103 200 104 160 Z" fill="url(#hg-stem)"/>
             <ellipse cx="100" cy="290" rx="54" ry="11" fill="url(#hg-stem)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
-          </svg>
+            <path d="M99 166 C100 210 99 250 97 282" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+          </svg></div>
         </div>
       </div>
       <div class="hero-text">
@@ -113,21 +120,28 @@
         <!-- Три четки за грим (собствен SVG, украса): долитат и пускат блясък веднъж -->
         <div class="brushes" aria-hidden="true">
           <svg class="brush" viewBox="0 0 32 96" width="24" height="72">
-            <ellipse cx="16" cy="20" rx="14" ry="18" fill="#f2d4d7"/>
-            <ellipse cx="12" cy="15" rx="5" ry="8" fill="#fff" fill-opacity=".55"/>
-            <path d="M5 33 H27 L25 46 H7 Z" fill="#b8924a"/>
-            <path d="M8 46 H24 L20 94 H12 Z" fill="#6e1a2c"/>
+            <defs>
+              <linearGradient id="br-metal" x1="0" x2="1"><stop offset="0" stop-color="#7d5f26"/><stop offset=".35" stop-color="#f4e0a8"/><stop offset=".6" stop-color="#c49a4e"/><stop offset="1" stop-color="#5e4519"/></linearGradient>
+              <linearGradient id="br-wine" x1="0" x2="1"><stop offset="0" stop-color="#2e0812"/><stop offset=".3" stop-color="#b04a64"/><stop offset=".55" stop-color="#6e1a2c"/><stop offset="1" stop-color="#2e0812"/></linearGradient>
+              <linearGradient id="br-ink" x1="0" x2="1"><stop offset="0" stop-color="#0d0709"/><stop offset=".3" stop-color="#6d585e"/><stop offset=".55" stop-color="#2a1a1f"/><stop offset="1" stop-color="#0d0709"/></linearGradient>
+              <radialGradient id="br-puff" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff6f7"/><stop offset=".55" stop-color="#f2d4d7"/><stop offset="1" stop-color="#d48d9c"/></radialGradient>
+              <linearGradient id="br-dark" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2e0812"/><stop offset="1" stop-color="#8a3048"/></linearGradient>
+              <linearGradient id="br-liner" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3a2a2f"/><stop offset="1" stop-color="#050304"/></linearGradient>
+            </defs>
+            <ellipse cx="16" cy="20" rx="14" ry="18" fill="url(#br-puff)"/>
+            <path d="M5 33 H27 L25 46 H7 Z" fill="url(#br-metal)"/>
+            <path d="M8 46 H24 L20 94 H12 Z" fill="url(#br-wine)"/>
           </svg>
           <svg class="brush" viewBox="0 0 26 96" width="20" height="72">
-            <path d="M4 32 V14 L22 3 V32 Z" fill="#4a0f1d"/>
+            <path d="M4 32 V14 L22 3 V32 Z" fill="url(#br-dark)"/>
             <path d="M4 14 L22 3 V8 L4 19 Z" fill="#e5a1ae"/>
-            <path d="M3 32 H23 L22 44 H4 Z" fill="#b8924a"/>
-            <path d="M6 44 H20 L17 94 H9 Z" fill="#2a1a1f"/>
+            <path d="M3 32 H23 L22 44 H4 Z" fill="url(#br-metal)"/>
+            <path d="M6 44 H20 L17 94 H9 Z" fill="url(#br-ink)"/>
           </svg>
           <svg class="brush" viewBox="0 0 14 96" width="11" height="72">
-            <path d="M7 2 C9 10 10 20 9.5 30 H4.5 C4 20 5 10 7 2 Z" fill="#2a1a1f"/>
-            <path d="M4 30 H10 L9.6 42 H4.4 Z" fill="#b8924a"/>
-            <path d="M4.6 42 H9.4 L8.4 94 H5.6 Z" fill="#6e1a2c"/>
+            <path d="M7 2 C9 10 10 20 9.5 30 H4.5 C4 20 5 10 7 2 Z" fill="url(#br-liner)"/>
+            <path d="M4 30 H10 L9.6 42 H4.4 Z" fill="url(#br-metal)"/>
+            <path d="M4.6 42 H9.4 L8.4 94 H5.6 Z" fill="url(#br-wine)"/>
           </svg>
         </div>
         <p class="intro">Избери услуга и запиши час.</p>
@@ -137,13 +151,7 @@
 
       <div class="bride-day">
         <h3>Денят на една булка <small>(примерен ден)</small></h3>
-        <ol class="timeline">
-          <li class="before"><span class="when">Седмици преди</span> Пробен грим</li>
-          <li><time class="when">08:00</time> Подготовка</li>
-          <li><time class="when">09:00</time> Грим</li>
-          <li><time class="when">13:00</time> Церемония</li>
-          <li><span class="when">Вечерта</span> Празненство</li>
-        </ol>
+        <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
       </div>
     </section>
 
