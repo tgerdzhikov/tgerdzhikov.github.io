@@ -542,6 +542,14 @@ function initWineSway() {
 }
 
 // Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
+// Първото превъртане: виното в долния край на началото се разлива и капе (веднъж)
+function initSpill() {
+  const hero = document.querySelector(".hero");
+  if (!hero || reduceMotion.matches) return;
+  const go = () => { if (scrollY < 30) return; removeEventListener("scroll", go); hero.classList.add("is-spilling"); };
+  addEventListener("scroll", go, { passive: true });
+}
+
 // Подписът в „За Франческа“ се изписва веднъж, щом секцията влезе в екрана
 function initSignature() {
   const sig = document.querySelector(".signature");
@@ -647,6 +655,7 @@ if (window.ANRI) {
   initWineSway();
   initBrushes();
   initSignature();
+  initSpill();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }

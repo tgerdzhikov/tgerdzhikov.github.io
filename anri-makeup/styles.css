@@ -114,6 +114,13 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   padding: .5rem 1rem 2.5rem; text-align: center; color: var(--cream);
   background: linear-gradient(170deg, var(--wine-dark) 0%, #6e1a2c 55%, #8c2a42 100%);
 }
+/* Повърхност на вино в долния край на началото */
+.hero-surface { position: absolute; inset: auto 0 -1px; height: 2.25rem; pointer-events: none; }
+.wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; transform-origin: 50% 100%; }
+.wave-back path { fill: rgb(251 246 239 / .4); }
+.wave-front path { fill: var(--cream); }
+.wave-front .wave-edge { fill: none; stroke: rgb(255 190 200 / .35); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.drop { display: none; }
 .hero-text { position: relative; z-index: 1; } /* текстът е над чашата и докато тя отлита */
 .hero h1 { color: var(--cream); margin: 0 0 .5rem; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.1; }
 .amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold-ink); padding-inline: .04em; }
@@ -513,6 +520,16 @@ body { padding-bottom: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   .shine::after { animation: shine 6s ease-in-out 2s 10; }
 
+  /* Вълната се люлее бавно (2 слоя, различна скорост); при първото превъртане се разлива и капе */
+  .wave-back { animation: sway 11s ease-in-out infinite alternate; }
+  .wave-front { animation: sway 8s ease-in-out -3s infinite alternate; }
+  .hero.is-spilling .wave-front { animation: sway 8s ease-in-out -3s infinite alternate, spill 1.6s ease-in-out; }
+  .drop {
+    display: block; position: absolute; left: var(--x); top: 40%; width: 11px; height: 14px; opacity: 0;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #8c2a42;
+  }
+  .hero.is-spilling .drop { animation: drip 2.2s cubic-bezier(.5,0,.7,1) calc(.3s + var(--i) * .35s) both; }
+
   /* Подписът се изписва (JS добавя класа веднъж; без JS/при reduce е показан веднага) */
   .signature.is-waiting path { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .signature.is-signing path { stroke-dasharray: 1; animation: sign 2.5s cubic-bezier(.45,.05,.35,1) both; }
@@ -574,6 +591,15 @@ body { padding-bottom: 72px; }
 @keyframes rise { from { transform: translateZ(-240px) rotateX(30deg); opacity: .2; } to { transform: none; opacity: 1; } }
 @keyframes fan-open { from { rotate: 0deg; } }
 @keyframes draw { from { scale: 1 0; } }
+@keyframes sway { from { translate: 0 0; } to { translate: -25% 0; } }
+@keyframes spill { 0%, 100% { scale: 1 1; } 45% { scale: 1 .45; } } /* виното слиза малко надолу */
+@keyframes drip {
+  0% { translate: 0 -8px; scale: .3; opacity: 0; }
+  12% { translate: 0 0; scale: 1 .85; opacity: 1; }
+  28% { translate: 0 8px; scale: .85 1.35; } /* проточва се */
+  75% { translate: 0 30px; scale: .8 1.5; background: #8c2a42; opacity: 1; }
+  100% { translate: 0 44px; scale: 1.8 .3; background: var(--cream); opacity: 0; } /* слива се с кремавия фон */
+}
 @keyframes sign { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes draw-v { from { scale: 1 0; } }
 @media (min-width: 768px) { @keyframes draw { from { scale: 0 1; } } }
