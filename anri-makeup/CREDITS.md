@@ -13,11 +13,11 @@
 | Пробен грим | Shamblen Studios | https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk |
 | Грим & вино | Roberta Sorge | https://unsplash.com/photos/red-wine-glass-with-grapes-IywM7AQTZcM |
 | Рисуване & вино | Melina Lozano Arellano | https://unsplash.com/photos/a-painting-and-a-glass-of-wine-on-a-table-Mw_gPBGIHXk |
-| Портфолио 1 | Jazmin Quaynor | https://unsplash.com/photos/close-up-photography-of-assorted-cosmetics-FoeIOgztCXo |
+| Портфолио 1 | Nina Mercado | https://unsplash.com/photos/a-bride-getting-ready-for-her-wedding-day-2CpMzlIBuN4 (сменена на 10.12.2026: предишната снимка показваше чужди марки) |
 | Портфолио 2 | Rosa Rafael | https://unsplash.com/photos/assorted-make-up-brushes-closed-up-photography-pxax5WuM7eY |
 | Портфолио 3 | Denisa Rama | https://unsplash.com/photos/a-makeup-brush-with-scattered-coral-powder-BuPHrr4rbR0 |
 | Портфолио 4 | Kate Laine | https://unsplash.com/photos/a-close-up-of-a-makeup-brush-on-a-black-background-6ZXJFyTCZ_w |
-| Портфолио 5 | Ranmali Kirinde | https://unsplash.com/photos/assortment-of-makeup-palettes-and-products-on-a-table-5JvL0u4gjko |
+| Портфолио 5 (и колажа при курсовете) | Thomas AE / Shamblen Studios | https://unsplash.com/photos/bride-holding-flower-bouquet-295NLwGdrKM ; колаж: https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk (сменена на 10.12.2026: предишната снимка показваше чужда марка) |
 | Денят на една булка: Подготовка (само на компютър) | Nina Mercado | https://unsplash.com/photos/a-bride-getting-ready-for-her-wedding-day-2CpMzlIBuN4 (добавена на 10.12.2026, безплатна, Unsplash License) |
 | Денят на една булка: Церемония (само на компютър) | Thomas AE | https://unsplash.com/photos/bride-holding-flower-bouquet-295NLwGdrKM (добавена на 10.12.2026, безплатна, Unsplash License) |
 | Колаж при курсовете (само на компютър) | Kelly Sikkema | https://unsplash.com/photos/person-holding-brown-and-white-makeup-brush-KJ-us7cIsl0 (добавена на 10.12.2026, безплатна, Unsplash License) |

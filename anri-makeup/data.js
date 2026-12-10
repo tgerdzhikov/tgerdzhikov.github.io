@@ -54,11 +54,11 @@ window.ANRI = {
   // Преди/след: примерна снимка; „преди“ е същата снимка, обезцветена с CSS. В истинския сайт — две снимки на Франческа.
   compare: { src: "https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3", alt: "Булка с грим — примерна снимка", focus: "50% 30%" },
   portfolio: [
-    { src: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796", alt: "Червила и козметика отблизо" },
+    { src: "https://images.unsplash.com/photo-1632920665156-c84f643fcb37", alt: "Булка с воал се подготвя" },
     { src: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937", alt: "Четки за грим" },
     { src: "https://images.unsplash.com/photo-1757990939518-61d786ea1684", alt: "Четка с коралова пудра" },
     { src: "https://images.unsplash.com/photo-1704621354138-e124277356f2", alt: "Четка за грим на тъмен фон" },
-    { src: "https://images.unsplash.com/photo-1764333746348-1df13b3a4aae", alt: "Палитри и продукти за грим на маса" }
+    { src: "https://images.unsplash.com/photo-1521543832500-49e69fb2bea2", alt: "Булка държи букет" }
   ],
 
   faq: [
