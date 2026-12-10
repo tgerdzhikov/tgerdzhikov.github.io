@@ -1,0 +1,92 @@
+/* Anri Makeup | Art & Wine — демо. Цветове: винено, пудрово розово, крем, златисто. */
+:root {
+  --wine: #6e1a2c;
+  --wine-dark: #4a0f1d;
+  --powder: #f2d4d7;
+  --cream: #fbf6ef;
+  --gold: #b8924a;
+  --ink: #2a1a1f;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  padding: .75rem 1rem;
+  background: var(--wine);
+  color: #fff;
+  z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+.demo-banner {
+  margin: 0;
+  padding: .6rem 1rem;
+  background: var(--wine-dark);
+  color: var(--cream);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+}
+.brand {
+  color: var(--wine);
+  font-weight: 700;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.brand small { color: var(--gold); font-weight: 600; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.primary { background: var(--wine); color: #fff; }
+
+.hero { padding: 3rem 1rem; text-align: center; }
+.hero h1 { color: var(--wine); margin: 0 0 .5rem; }
+
+.site-footer { padding: 2rem 1rem; background: var(--powder); }
+.contact-list { list-style: none; padding: 0; }
+.contact-list a {
+  color: var(--wine-dark);
+  display: inline-block;
+  min-height: 44px;
+  padding-block: .6rem;
+}
+.photo-note { font-size: .8rem; opacity: .8; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
