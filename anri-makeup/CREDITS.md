@@ -18,6 +18,11 @@
 | Портфолио 3 | Denisa Rama | https://unsplash.com/photos/a-makeup-brush-with-scattered-coral-powder-BuPHrr4rbR0 |
 | Портфолио 4 | Kate Laine | https://unsplash.com/photos/a-close-up-of-a-makeup-brush-on-a-black-background-6ZXJFyTCZ_w |
 | Портфолио 5 | Ranmali Kirinde | https://unsplash.com/photos/assortment-of-makeup-palettes-and-products-on-a-table-5JvL0u4gjko |
+| Денят на една булка: Подготовка (само на компютър) | Nina Mercado | https://unsplash.com/photos/a-bride-getting-ready-for-her-wedding-day-2CpMzlIBuN4 (добавена на 10.12.2026, безплатна, Unsplash License) |
+| Денят на една булка: Церемония (само на компютър) | Thomas AE | https://unsplash.com/photos/bride-holding-flower-bouquet-295NLwGdrKM (добавена на 10.12.2026, безплатна, Unsplash License) |
+| Колаж при курсовете (само на компютър) | Kelly Sikkema | https://unsplash.com/photos/person-holding-brown-and-white-makeup-brush-KJ-us7cIsl0 (добавена на 10.12.2026, безплатна, Unsplash License) |
+
+Повторно използвани само на компютър: в „Денят на една булка“ — Пробен грим, Булчински грим и Грим & вино; в колажа при курсовете — Портфолио 5 и 3; в „За Франческа“ — Грим за повод.
 
 ## Шрифтове
 

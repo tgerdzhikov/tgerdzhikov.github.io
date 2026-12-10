@@ -15,7 +15,14 @@ window.ANRI = {
   // timeline: примерни стъпки [{ when, what, apart }] — apart = в друг ден (пунктир). Показват се с „(примерно)“.
   services: [
     { id: "bridal", photo: { src: "https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3", alt: "Гримьорка нанася естествен грим на булка", focus: "50% 30%" },
-      timeline: [{ when: "Седмици преди", what: "Пробен грим", apart: true }, { when: "08:00", what: "Подготовка" }, { when: "09:00", what: "Грим" }, { when: "13:00", what: "Церемония" }, { when: "Вечерта", what: "Празненство" }],
+      // photo: примерна снимка над стъпката — показва се само на компютър (≥1024px)
+      timeline: [
+        { when: "Седмици преди", what: "Пробен грим", apart: true, photo: { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348", alt: "Розови четки за грим" } },
+        { when: "08:00", what: "Подготовка", photo: { src: "https://images.unsplash.com/photo-1632920665156-c84f643fcb37", alt: "Булка с воал се подготвя" } },
+        { when: "09:00", what: "Грим", photo: { src: "https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3", alt: "Гримьорка нанася грим на булка", focus: "50% 30%" } },
+        { when: "13:00", what: "Церемония", photo: { src: "https://images.unsplash.com/photo-1521543832500-49e69fb2bea2", alt: "Булка държи букет" } },
+        { when: "Вечерта", what: "Празненство", photo: { src: "https://images.unsplash.com/photo-1474722883778-792e7990302f", alt: "Чаша червено вино и грозде" } }
+      ],
         name: "Булчински грим", duration: "[да се уточни]", price: "[да се уточни]", includes: "[да се уточни]" },
     { id: "evening", photo: { src: "https://images.unsplash.com/photo-1594465919760-441fe5908ab0", alt: "Жена с червено червило и златни обеци" },
       timeline: [{ when: "Ден преди", what: "избор на визия", apart: true }, { when: "[да се уточни] преди събитието", what: "грим" }, { what: "Събитието" }],

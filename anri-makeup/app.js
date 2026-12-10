@@ -43,7 +43,8 @@ function timelineHtml(list, compact = true) {
     const when = !t.when ? "" : /^\d{1,2}:\d{2}$/.test(t.when)
       ? `<time class="when">${esc(t.when)}</time>` : `<span class="when">${valIn(t.when)}</span>`;
     const sep = when ? (compact ? " — " : " ") : "";
-    return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${when}${sep}${valIn(t.what)}</li>`;
+    const pic = !compact && t.photo ? photo(t.photo, 300, 360) : ""; // снимката се вижда само на компютър
+    return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${pic}${when}${sep}${valIn(t.what)}</li>`;
   }).join("");
   return compact
     ? `<p class="tl-title">Как протича <small>(примерно)</small></p><ol class="timeline compact">${items}</ol>`
@@ -611,14 +612,15 @@ function initBrushes() {
     canvas.width = Math.round(c.width * dpr); canvas.height = Math.round(c.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     box.classList.remove("is-waiting");
-    const from = head.getBoundingClientRect().right - box.getBoundingClientRect().left + 40;
+    const k = matchMedia("(min-width: 1024px)").matches ? 2 : 1; // на компютър — по-широк полет
+    const from = head.getBoundingClientRect().right - box.getBoundingClientRect().left + 40 * k;
     brushes.forEach((brush, i) => {
       // долита → замах назад (-20°) → въртене → спира; в момента на спирането — блясък и затихващо махало
       brush.style.transformOrigin = "";
       brush.animate([
         { translate: `${from}px -10px`, rotate: "0deg", easing: "cubic-bezier(.2,.7,.3,1)" },
-        { translate: "60px 0", rotate: "0deg", offset: .3, easing: "ease-in-out" },
-        { translate: "68px 2px", rotate: "-20deg", offset: .42, easing: "cubic-bezier(.2,.75,.25,1)" },
+        { translate: `${60 * k}px 0`, rotate: "0deg", offset: .3, easing: "ease-in-out" },
+        { translate: `${68 * k}px 2px`, rotate: "-20deg", offset: .42, easing: "cubic-bezier(.2,.75,.25,1)" },
         { translate: "0 0", rotate: "360deg" }
       ], { duration: 1500, delay: i * 160, easing: "linear", fill: "backwards" }).finished.then(() => {
         burst(brush);
@@ -636,8 +638,36 @@ function initBrushes() {
   io.observe(head.querySelector("h2"));
 }
 
+// Ширина на лентата за превъртане → --sbw, за да са полетата на компютър точно равни (CSS: --edge)
+function initScrollbarWidth() {
+  const set = () => document.documentElement.style.setProperty("--sbw", `${innerWidth - document.documentElement.clientWidth}px`);
+  set();
+  addEventListener("resize", set, { passive: true });
+}
+
+// Компютър с мишка: леки златни частици и капки вино по празните полета; движат се с различна скорост (CSS view()).
+function initEdgeDecor() {
+  if (reduceMotion.matches || !matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
+  const box = document.createElement("div");
+  box.className = "edge-decor";
+  box.setAttribute("aria-hidden", "true");
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // едно и също разпределение при всяко зареждане
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement("span");
+    s.className = i % 4 === 3 ? "deco-drop" : "deco-spark";
+    s.dataset.side = i % 2 ? "r" : "l";
+    s.style.cssText = `--x:${(.15 + rnd() * .7).toFixed(2)};--y:${(1 + i * 2.45 + rnd() * 1.5).toFixed(1)}%;`
+      + `--d:${Math.round(30 + rnd() * 110)}px;--s:${(4 + rnd() * 4).toFixed(1)}px`;
+    box.append(s);
+  }
+  document.body.append(box);
+}
+
 if (window.ANRI) {
   render(window.ANRI);
+  initScrollbarWidth();
+  initEdgeDecor();
   initBooking();
   initGroupForm();
   initFlipCards();
