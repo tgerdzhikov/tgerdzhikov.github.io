@@ -37,13 +37,13 @@ function valIn(s) {
 }
 
 // Хронология: линия с точки. compact — малката в картите („кога — какво“), иначе като „Денят на една булка“.
-function timelineHtml(list, compact = true) {
+function timelineHtml(list, compact = true, photos = false) {
   if (!Array.isArray(list) || !list.length) return "";
   const items = list.map((t, i) => {
     const when = !t.when ? "" : /^\d{1,2}:\d{2}$/.test(t.when)
       ? `<time class="when">${esc(t.when)}</time>` : `<span class="when">${valIn(t.when)}</span>`;
     const sep = when ? (compact ? " — " : " ") : "";
-    const pic = !compact && t.photo ? photo(t.photo, 300, 360) : ""; // снимката се вижда само на компютър
+    const pic = !compact && photos && t.photo ? photo(t.photo, 300, 360) : "";
     return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${pic}${when}${sep}${valIn(t.what)}</li>`;
   }).join("");
   return compact
@@ -188,6 +188,8 @@ function renderFaq(list) {
 }
 
 function render(data) {
+  const brideDay = document.getElementById("bride-day-list");
+  if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
@@ -298,6 +300,7 @@ function openBooking(serviceId) {
 
 function initBooking() {
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-open-booking]")) return openBooking();
     const btn = e.target.closest("a.book[data-service]");
     if (!btn) return;
     e.preventDefault();
@@ -322,6 +325,22 @@ function initBooking() {
 }
 
 /* ---------- Анимации и подписни моменти ---------- */
+
+// Видео в началото: само ако в data.js има heroVideo, без намалено движение и без Save-Data.
+// Снимката (плакатът) е винаги отдолу; видеото се показва чак когато започне да върви и спира, щом началото излезе от екрана.
+function initHeroVideo() {
+  const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
+  if (!poster || !ANRI.heroVideo || reduceMotion.matches || navigator.connection?.saveData) return;
+  const video = Object.assign(document.createElement("video"), { className: "hero-video", src: ANRI.heroVideo, poster: poster.currentSrc || poster.src,
+    muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata" });
+  video.setAttribute("aria-hidden", "true");
+  video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
+  video.addEventListener("error", () => video.remove(), { once: true });
+  poster.after(video);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
+  }
+}
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const isPhone = matchMedia("(max-width: 767px)");
@@ -385,38 +404,6 @@ function initCounters() {
     });
   }, { threshold: 0.6 });
   document.querySelectorAll(".count[data-from]").forEach(el => io.observe(el));
-}
-
-// Голямата чаша: пада на място, полюшва се леко (затихващо махало); при натискане или посочване с мишка — отново.
-function initWineSway() {
-  const bob = document.querySelector(".hero-glass .glass-bob"), glass = bob?.querySelector("img");
-  if (!bob || !glass || !bob.animate || reduceMotion.matches) return;
-  let running = null;
-  function shake() {
-    if (running) return;
-    running = bob.animate([0, 3.5, -2.8, 1.8, -1, .4, 0].map(d => ({ rotate: `${d}deg` })), { duration: 2600, easing: "ease-in-out", composite: "add" })
-      .finished.catch(() => {}).finally(() => { running = null; });
-  }
-  // Пада на място с леко сплескване и отскок (обвивката .glass-bob, за да не пречи на полета)
-  bob.animate([
-    { translate: "0 -70px", scale: "1 1", opacity: 0, easing: "cubic-bezier(.55,0,.9,.45)" },
-    { translate: "0 0", scale: "1.03 .96", opacity: 1, offset: .45, easing: "cubic-bezier(.2,.7,.4,1)" },
-    { translate: "0 -10px", scale: ".99 1.015", offset: .7, easing: "cubic-bezier(.6,0,.8,.4)" },
-    { translate: "0 0", scale: "1.01 .985", offset: .88, easing: "ease-out" },
-    { translate: "0 0", scale: "1 1" }
-  ], { duration: 1100, fill: "backwards" }).finished.then(shake, () => {});
-  glass.addEventListener("pointerdown", shake);
-  glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
-
-}
-
-// Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
-// Първото превъртане: виното в долния край на началото се разлива и капе (веднъж)
-function initSpill() {
-  const hero = document.querySelector(".hero");
-  if (!hero || reduceMotion.matches) return;
-  const go = () => { if (scrollY < 30) return; removeEventListener("scroll", go); hero.classList.add("is-spilling"); };
-  addEventListener("scroll", go, { passive: true });
 }
 
 // Подписът в „За Франческа“ се изписва веднъж, щом секцията влезе в екрана
@@ -542,14 +529,13 @@ if (window.ANRI) {
   initScrollbarWidth();
   initEdgeDecor();
   initBooking();
+  initHeroVideo();
   initGroupForm();
   initFlipCards();
   initGifts();
   initCounters();
-  initWineSway();
   initBrushes();
   initSignature();
-  initSpill();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }

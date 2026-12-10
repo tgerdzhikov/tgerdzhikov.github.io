@@ -107,72 +107,45 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif; line-height: 1.2; text-wrap: balance; }
 
+/* --- Начало: снимка (или видео) на цял екран, винен слой, заглавие --- */
 .hero {
-  position: relative; z-index: 1; isolation: isolate; /* над следващата секция, за да се вижда отлитащата чаша */
-  overflow-x: clip; /* огромният надпис ANRI не прави хоризонтално превъртане */
-  display: grid; align-content: center; gap: .5rem;
-  padding: .5rem 1rem 2.5rem; text-align: center; color: var(--cream);
-  background: linear-gradient(170deg, var(--wine-dark) 0%, #6e1a2c 55%, #8c2a42 100%);
+  position: relative; isolation: isolate; overflow: clip;
+  display: grid; align-content: end; justify-items: start; gap: .75rem;
+  min-height: calc(100svh - 7.5rem); padding: 5rem 1rem 6.5rem; color: var(--cream);
+  background: var(--wine-dark);
 }
-/* Повърхност на вино в долния край на началото */
-.hero-surface { position: absolute; inset: auto 0 -1px; height: 2.25rem; pointer-events: none; }
-.wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; transform-origin: 50% 100%; }
-.wave-back path { fill: rgb(251 246 239 / .4); }
-.wave-front path { fill: var(--cream); }
-.wave-front .wave-edge { fill: none; stroke: rgb(255 190 200 / .35); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.drop { display: none; }
-.hero-text { position: relative; z-index: 1; } /* текстът е над чашата и докато тя отлита */
-.hero h1 { color: var(--cream); margin: 0 0 .5rem; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.1; }
+.hero-media, .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-video { opacity: 0; transition: opacity .8s; }
+.hero-video.is-playing { opacity: 1; }
+.hero::before { /* винен слой: текстът се чете и върху най-светлия кадър */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgb(74 15 29 / .72) 0%, rgb(74 15 29 / .78) 45%, rgb(46 8 18 / .92) 100%);
+}
+.hero h1 { margin: 0; max-width: 12ch; color: var(--cream); font-size: clamp(2.75rem, 13vw, 5.5rem); line-height: 1.05; }
+.hero .lead { margin: 0; max-width: 30rem; font-size: 1.15rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: .5rem; }
+.hero .button.primary { min-height: 52px; padding-inline: 2rem; background: var(--powder); color: var(--wine-dark); }
+.quiet-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); font-weight: 600; text-underline-offset: .25em; }
+.voucher-tag {
+  position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem;
+  border: 1px solid rgb(236 208 143 / .8); border-radius: 999px; background: rgb(46 8 18 / .55);
+  color: #ecd08f; font-weight: 600; text-decoration: none;
+}
+
 .amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold-ink); margin-inline-start: -.08em; padding-inline: 0 .12em; } /* курсивното & се накланя надясно — място до „Wine“ */
-.hero h1 .amp, .section-wine h2 .amp { color: #ecd08f; } /* светло злато върху винено */
+.section-wine h2 .amp { color: #ecd08f; } /* светло злато върху винено */
 .brand .amp { color: inherit; }
 
 /* Подпис в „За Франческа“ */
 .signature { display: block; width: min(16rem, 70%); height: auto; margin: 1rem 0 0; overflow: visible; }
 .signature path { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.hero h1 > span { display: block; color: #ecd08f; font-size: .55em; } /* светло злато: ≥ 4.5:1 и върху по-светлото винено */
-.hero .lead { font-size: 1.15rem; margin: 0 0 1rem; }
-.hero-question { font-weight: 600; margin: 0 0 .75rem; }
-
-/* --- Чашата-герой: над текста на телефон, в дясна колона на компютър --- */
-.hero-visual { /* на телефон и двата бутона се виждат над долната лента */
-  position: relative; display: grid; grid-template-rows: 100%; place-items: center; height: 36svh; min-height: 170px;
-}
-.hero-glass { position: relative; height: 100%; pointer-events: none; }
-.glass-bob picture { display: contents; } /* картинката заема цялата височина */
-.glass-bob { height: 100%; transform-origin: 50% 100%; } /* пада на място и се сплесква леко */
-.hero-glass img {
-  display: block; height: 100%; width: auto; transform-origin: 50% 50%; pointer-events: auto; cursor: pointer;
-  filter: drop-shadow(0 12px 24px rgb(20 0 6 / .45));
-}
-@media (min-width: 768px) {
-  .hero {
-    grid-template-columns: 1.1fr .9fr; grid-template-areas: "text visual"; align-items: center;
-    min-height: min(80svh, 42rem); padding: 3rem max(1.5rem, (100% - 70rem) / 2); text-align: left; gap: 2rem;
-  }
-  .hero-text { grid-area: text; }
-  .hero-visual { grid-area: visual; height: min(66svh, 32rem); }
-  .hero .paths { margin-inline: 0; }
-}
-.paths { display: grid; gap: .75rem; max-width: 40rem; margin-inline: auto; }
-@media (min-width: 600px) { .paths { grid-template-columns: 1fr 1fr; } }
-.path {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 64px; padding: 1rem; border-radius: var(--radius);
-  font-weight: 700; text-decoration: none; text-align: center;
-}
-.path-beauty { background: var(--powder); color: var(--wine-dark); }
-.path-evening { background: var(--wine); color: var(--cream); border: 2px solid rgb(251 246 239 / .6); }
-@media (max-width: 359px) { /* 320 px: по-плътен банер, меню и лента, за да се виждат и двата бутона в началото */
-  .hero-visual { height: 26svh; min-height: 150px; }
+@media (max-width: 359px) { /* 320 px: по-плътен банер, меню и лента */
   .demo-banner { font-size: .8rem; padding: .4rem .75rem; }
   .site-header { padding: .5rem .75rem; gap: .5rem; }
   .brand { white-space: nowrap; font-size: .95rem; }
   .brand small { display: none; }
   .site-header .button, .sticky-bar .button { padding-inline: .8rem; }
-  .paths { gap: .5rem; }
-  .path { padding-block: .6rem; min-height: 52px; }
 }
 
 .section { padding: 3rem 1rem; max-width: 72rem; margin-inline: auto; }
@@ -299,11 +272,10 @@ dialog:modal { overscroll-behavior: contain; }
 /* Закачена лента долу само на телефон. */
 .sticky-bar {
   position: fixed; inset: auto 0 0 0; z-index: 50;
-  display: grid; grid-template-columns: 1fr 2.5rem 1fr; gap: .5rem; /* в средата е чашата */
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
   padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom));
   background: rgb(251 246 239 / .96); box-shadow: 0 -2px 12px rgb(0 0 0 / .1);
 }
-.sticky-bar > :last-child { grid-column: 3; }
 body { padding-bottom: 72px; }
 @media (min-width: 768px) {
   .sticky-bar { display: none; }
@@ -467,16 +439,6 @@ body { padding-bottom: 72px; }
 
 /* --- Движение само без намалено движение; без поддръжка всичко е видимо и статично --- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Вълната се люлее бавно (2 слоя, различна скорост); при първото превъртане се разлива и капе */
-  .wave-back { animation: sway 11s ease-in-out infinite alternate; }
-  .wave-front { animation: sway 8s ease-in-out -3s infinite alternate; }
-  .hero.is-spilling .wave-front { animation: sway 8s ease-in-out -3s infinite alternate, spill 1.6s ease-in-out; }
-  .drop {
-    display: block; position: absolute; left: var(--x); top: 40%; width: 11px; height: 14px; opacity: 0;
-    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #8c2a42;
-  }
-  .hero.is-spilling .drop { animation: drip 2.2s cubic-bezier(.5,0,.7,1) calc(.3s + var(--i) * .35s) both; }
-
   /* Подписът се изписва (JS добавя класа веднъж; без JS/при reduce е показан веднага) */
   .signature.is-waiting path { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .signature.is-signing path { stroke-dasharray: 1; animation: sign 2.5s cubic-bezier(.45,.05,.35,1) both; }
@@ -496,29 +458,19 @@ body { padding-bottom: 72px; }
 
 @keyframes fan-open { from { rotate: 0deg; } }
 @keyframes draw { from { scale: 1 0; } }
-@keyframes sway { from { translate: 0 0; } to { translate: -25% 0; } }
-@keyframes spill { 0%, 100% { scale: 1 1; } 45% { scale: 1 .45; } } /* виното слиза малко надолу */
-@keyframes drip {
-  0% { translate: 0 -8px; scale: .3; opacity: 0; }
-  12% { translate: 0 0; scale: 1 .85; opacity: 1; }
-  28% { translate: 0 8px; scale: .85 1.35; } /* проточва се */
-  75% { translate: 0 30px; scale: .8 1.5; background: #8c2a42; opacity: 1; }
-  100% { translate: 0 44px; scale: 1.8 .3; background: var(--cream); opacity: 0; } /* слива се с кремавия фон */
-}
 @keyframes sign { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes draw-v { from { scale: 1 0; } }
 @media (min-width: 768px) { @keyframes draw { from { scale: 0 1; } } }
 
 /* ================= Компютър (≥1024px): по-широко съдържание и асиметрични оформления ================= */
 /* Под 1024px нищо от това не се вижда — телефонът и таблетът остават същите. */
-.course-collage, .about-photo, .faq-aside, .edge-decor { display: none; }
+.course-collage, .faq-aside, .edge-decor { display: none; }
 
 @media (min-width: 1024px) {
   /* Съдържанието е до 76rem (~1220px) + полета; --sbw е ширината на лентата за превъртане (от JS) */
   :root { --edge: max(2rem, (100vw - var(--sbw, 0px) - 76rem) / 2); --band: #f6e3e1; }
   .site-header, .hero, .section, .section-wine { padding-inline: var(--edge); }
   .section { max-width: none; padding-block: 4.5rem; }
-  .hero { grid-template-columns: 1.15fr .85fr; }
   .section h2 { font-size: 2.6rem; }
 
   /* Четките: по-големи (полетът е по-широк в JS) */
@@ -625,3 +577,35 @@ body { padding-bottom: 72px; }
   }
 }
 @property --untie { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+
+/* --- Нови секции (план v2, задача 2) --- */
+.about-photo { width: min(100%, 22rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); margin: 0 0 1rem; }
+.zapisvane { text-align: center; }
+.zapisvane .intro { max-width: 36rem; margin-inline: auto; }
+.zapisvane .button { min-height: 56px; padding-inline: 2.5rem; }
+.zapisvane .or { margin: 1rem 0 0; }
+.section-wine { position: relative; overflow: clip; padding-block: 4rem; background: linear-gradient(180deg, #2e0812 0%, var(--wine-dark) 100%); }
+.wine-accent { width: 7rem; height: auto; margin: 0 0 1rem auto; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .5)); }
+.vouchers { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgb(236 208 143 / .35); }
+.vouchers h3 { color: #ecd08f; margin: 0 0 .5rem; font-size: clamp(1.4rem, 5vw, 2rem); }
+.final {
+  display: grid; justify-items: center; align-content: center; gap: 1.5rem; text-align: center;
+  min-height: 70svh; padding: 4rem 1rem; color: var(--cream);
+  background: linear-gradient(170deg, var(--wine-dark), #6e1a2c 60%, #8c2a42);
+}
+.final h2 { margin: 0; font-size: clamp(2.5rem, 11vw, 5rem); color: var(--cream); }
+.final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.final .button { min-height: 56px; padding-inline: 2rem; }
+.final .button.primary { background: var(--powder); color: var(--wine-dark); }
+.final .button.secondary { color: var(--cream); border-color: var(--cream); }
+@media (min-width: 1024px) {
+  .wine-accent { position: absolute; top: 3rem; right: var(--edge); width: 9rem; margin: 0; }
+  #vecheri > .vouchers { grid-column: 1 / -1; }
+  .hero { min-height: calc(100svh - 4.5rem); padding: 6rem var(--edge) 7rem; }
+}
+
+/* Заглавието се разкрива веднъж като мазка с четка; без движение се вижда веднага */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: brush-reveal 1.6s cubic-bezier(.3,.6,.2,1) .2s backwards; }
+  @keyframes brush-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2% 0 0); } }
+}

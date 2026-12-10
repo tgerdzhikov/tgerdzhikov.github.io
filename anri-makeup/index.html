@@ -49,9 +49,9 @@
     <a href="#nachalo" class="brand">Anri Makeup <small>Art <span class="amp">&amp;</span> Wine</small></a>
     <nav aria-label="Основна навигация">
       <ul>
-        <li><a href="#grim">Грим</a></li>
+        <li><a href="#grim">Услуги</a></li>
         <li><a href="#kursove">Курсове</a></li>
-        <li><a href="#vecheri">Вечери</a></li>
+        <li><a href="#vecheri">Art &amp; Wine</a></li>
         <li><a href="#chzv">Въпроси</a></li>
         <li><a href="#kontakti">Контакти</a></li>
       </ul>
@@ -61,34 +61,28 @@
 
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <!-- Чаша вино (собствен 3D рендер от Blender, украса; скриптът е в _blender/anri-glass). При натискане/посочване се полюшва. -->
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-glass"><div class="glass-bob">
-          <picture>
-            <source type="image/webp" srcset="images/glass-render-600.webp 600w, images/glass-render.webp 1200w" sizes="(min-width: 768px) 24rem, 28svh">
-            <img src="images/glass-render.png" width="1200" height="1600" alt="" fetchpriority="high">
-          </picture></div>
-        </div>
-      </div>
-      <div class="hero-text">
-        <h1 id="hero-title">Anri Makeup <span>Art <span class="amp">&amp;</span> Wine</span></h1>
-        <p class="lead">Грим, курсове и вечери с вино в Димитровград.</p>
-        <p class="hero-question">Какво искаш днес?</p>
-        <div class="paths">
-          <a class="path path-beauty" href="#grim">Искам да изглеждам красиво</a>
-          <a class="path path-evening" href="#vecheri">Искам незабравима вечер</a>
-        </div>
-      </div>
-      <!-- Долният край е повърхност на вино: 2 вълни с различна скорост + капки, които се стичат веднъж -->
-      <div class="hero-surface" aria-hidden="true">
-        <svg class="wave wave-back" viewBox="0 0 2880 64" preserveAspectRatio="none"><path d="M0 30 q160.0 -14 320.0 0 t320.0 0 t320.0 0 t320.0 0 t320.0 0 t320.0 0 t320.0 0 t320.0 0 t320.0 0 V64 H0 Z"/></svg>
-        <svg class="wave wave-front" viewBox="0 0 2880 64" preserveAspectRatio="none"><path d="M0 34 q120.0 -10 240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 V64 H0 Z"/><path class="wave-edge" d="M0 34 q120.0 -10 240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0 t240.0 0"/></svg>
-        <span class="drop" style="--x: 21%; --i: 0"></span>
-        <span class="drop" style="--x: 57%; --i: 1"></span>
-        <span class="drop" style="--x: 82%; --i: 2"></span>
+      <!-- Начало: снимка на цял екран (плакат). Когато в data.js има heroVideo, app.js добавя видеото над нея (без reduced-motion и Save-Data).
+           Снимка: „Булчински грим“ — виж CREDITS.md (Unsplash License). Видео: Pexels — да се добави в images/ + запис в CREDITS.md. -->
+      <img class="hero-media" src="https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=1600&amp;q=70&amp;auto=format&amp;fit=crop"
+        srcset="https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3?w=1600&amp;q=70&amp;auto=format&amp;fit=crop 1600w"
+        sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high">
+      <a class="voucher-tag" href="#vaucheri"><span aria-hidden="true">🎁</span> Коледни ваучери</a>
+      <h1 id="hero-title">Красива по твоя начин.</h1>
+      <p class="lead">Грим за сватби, балове и всеки специален повод · Димитровград</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#zapisvane">Запиши час</a>
+        <a class="quiet-link" href="#vecheri">Вечери с вино <span aria-hidden="true">→</span></a>
       </div>
     </section>
-
+    <section id="za-franceska" class="section" aria-labelledby="franceska-title">
+      <h2 id="franceska-title">Здравей, аз съм Франческа</h2>
+      <img class="about-photo" src="https://images.unsplash.com/photo-1773688189414-7637b9b138e1?w=960&amp;q=70&amp;auto=format&amp;fit=crop" alt="Примерна снимка: гримьорка нанася руж с четка" width="480" height="600" loading="lazy" decoding="async"> <!-- само на компютър -->
+      <p><span class="tbd">[да се уточни]</span></p>
+      <!-- Декоративен ръкописен надпис (собствен path), не е истинският подпис на Франческа -->
+      <svg class="signature" viewBox="16 8 376 98" width="376" height="98" role="img" aria-label="Francheska">
+        <path pathLength="1" transform="skewX(-12) translate(18 0)" d="M34 34 C46 22 78 14 104 18 C88 16 70 18 66 26 C62 48 56 76 44 92 C38 100 24 98 26 88 C40 70 64 62 82 62 C86 60 88 56 90 50 C91 56 95 58 102 55 C100 63 98 72 100 80 C104 76 114 62 124 60 C116 56 104 66 106 76 C108 84 118 82 124 72 C126 66 126 60 126 58 C126 70 124 78 134 80 C138 72 140 64 142 58 C142 66 142 74 142 80 C144 66 152 56 158 60 C162 64 160 76 166 80 C172 76 180 64 190 60 C182 56 172 66 174 74 C176 82 186 82 194 76 C202 64 212 36 208 24 C204 16 196 24 198 40 C200 56 200 70 200 80 C202 66 210 58 216 60 C222 62 218 76 224 80 C232 80 242 72 240 64 C238 58 228 60 228 70 C228 80 238 82 246 76 C250 70 252 62 254 58 C258 66 264 72 260 78 C256 84 248 80 248 76 C252 80 260 80 266 78 C274 64 282 36 278 24 C274 16 266 24 268 40 C270 56 270 70 270 80 C272 70 280 58 288 60 C292 62 288 70 276 70 C284 72 286 80 294 80 C300 76 310 62 320 60 C312 56 300 66 302 76 C304 84 314 82 320 72 C322 66 322 60 322 58 C322 70 320 78 330 80 C348 82 366 70 380 60"/>
+      </svg>
+    </section>
     <section id="grim" class="section" aria-labelledby="grim-title">
       <div class="grim-head">
         <h2 id="grim-title">Услуги за грим</h2>
@@ -125,7 +119,26 @@
       <ul id="services-list" class="cards"></ul>
 
     </section>
-
+    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Портфолио</h2>
+      <ul id="portfolio-list" class="fan"></ul>
+      <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
+    </section>
+    <section id="bulka" class="section" aria-labelledby="bulka-title">
+      <h2 id="bulka-title">Денят на булката</h2>
+      <p class="intro">Примерен ден — от пробата до вечерта.</p>
+      <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
+    </section>
+    <section id="zapisvane" class="section zapisvane" aria-labelledby="zapisvane-title">
+      <h2 id="zapisvane-title">Запиши час</h2>
+      <p class="intro">Избери услуга, ден и час — отнема минута. Записването тук е само пример: нищо не се изпраща.</p>
+      <button type="button" class="button primary" data-open-booking>Избери час</button>
+      <p class="or">или се обади: <a href="tel:+359894737073">0894737073</a></p>
+    </section>
+    <section id="otzivi" class="section" aria-labelledby="otzivi-title">
+      <h2 id="otzivi-title">Отзиви</h2>
+      <p class="empty-note">Тук ще са вашите отзиви.</p>
+    </section>
     <section id="kursove" class="section" aria-labelledby="kursove-title">
       <h2 id="kursove-title">Курсове</h2>
       <ul id="courses-list" class="cards"></ul>
@@ -136,8 +149,9 @@
         <img src="https://images.unsplash.com/photo-1757990939518-61d786ea1684?w=640&amp;q=70&amp;auto=format&amp;fit=crop" alt="" width="320" height="400" loading="lazy" decoding="async">
       </div>
     </section>
-
     <section id="vecheri" class="section section-wine" aria-labelledby="vecheri-title">
+      <!-- Чаша вино: собствен 3D рендер от Blender (украса, статична) -->
+      <img class="wine-accent" src="images/glass-render-600.webp" alt="" width="600" height="800" loading="lazy" decoding="async">
       <h2 id="vecheri-title">Грим <span class="amp">&amp;</span> вино · Рисуване <span class="amp">&amp;</span> вино</h2>
       <p class="intro">Вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
       <ul id="events-list" class="cards"></ul>
@@ -162,10 +176,9 @@
           <p class="form-status" role="status"></p>
         </form>
       </div>
-    </section>
 
-    <section id="vaucheri" class="section" aria-labelledby="vaucheri-title">
-      <h2 id="vaucheri-title">Коледни ваучери</h2>
+          <section id="vaucheri" class="vouchers" aria-labelledby="vaucheri-title">
+      <h3 id="vaucheri-title">Коледни ваучери</h3>
       <p class="intro">Подари грим, курс или вечер „Грим &amp; вино“. Натисни картичка, за да я отвориш.</p>
       <ul class="gifts" aria-label="Ваучери">
         <li class="gift">
@@ -206,28 +219,7 @@
         </li>
       </ul>
     </section>
-
-    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
-      <h2 id="portfolio-title">Портфолио</h2>
-      <ul id="portfolio-list" class="fan"></ul>
-      <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
     </section>
-
-    <section id="otzivi" class="section" aria-labelledby="otzivi-title">
-      <h2 id="otzivi-title">Отзиви</h2>
-      <p class="empty-note">Тук ще са вашите отзиви.</p>
-    </section>
-
-    <section id="za-franceska" class="section" aria-labelledby="franceska-title">
-      <h2 id="franceska-title">За Франческа</h2>
-      <img class="about-photo" src="https://images.unsplash.com/photo-1773688189414-7637b9b138e1?w=960&amp;q=70&amp;auto=format&amp;fit=crop" alt="Примерна снимка: гримьорка нанася руж с четка" width="480" height="600" loading="lazy" decoding="async"> <!-- само на компютър -->
-      <p><span class="tbd">[да се уточни]</span></p>
-      <!-- Декоративен ръкописен надпис (собствен path), не е истинският подпис на Франческа -->
-      <svg class="signature" viewBox="16 8 376 98" width="376" height="98" role="img" aria-label="Francheska">
-        <path pathLength="1" transform="skewX(-12) translate(18 0)" d="M34 34 C46 22 78 14 104 18 C88 16 70 18 66 26 C62 48 56 76 44 92 C38 100 24 98 26 88 C40 70 64 62 82 62 C86 60 88 56 90 50 C91 56 95 58 102 55 C100 63 98 72 100 80 C104 76 114 62 124 60 C116 56 104 66 106 76 C108 84 118 82 124 72 C126 66 126 60 126 58 C126 70 124 78 134 80 C138 72 140 64 142 58 C142 66 142 74 142 80 C144 66 152 56 158 60 C162 64 160 76 166 80 C172 76 180 64 190 60 C182 56 172 66 174 74 C176 82 186 82 194 76 C202 64 212 36 208 24 C204 16 196 24 198 40 C200 56 200 70 200 80 C202 66 210 58 216 60 C222 62 218 76 224 80 C232 80 242 72 240 64 C238 58 228 60 228 70 C228 80 238 82 246 76 C250 70 252 62 254 58 C258 66 264 72 260 78 C256 84 248 80 248 76 C252 80 260 80 266 78 C274 64 282 36 278 24 C274 16 266 24 268 40 C270 56 270 70 270 80 C272 70 280 58 288 60 C292 62 288 70 276 70 C284 72 286 80 294 80 C300 76 310 62 320 60 C312 56 300 66 302 76 C304 84 314 82 320 72 C322 66 322 60 322 58 C322 70 320 78 330 80 C348 82 366 70 380 60"/>
-      </svg>
-    </section>
-
     <section id="chzv" class="section" aria-labelledby="chzv-title">
       <h2 id="chzv-title">Често задавани въпроси</h2>
       <div id="faq-list" class="faq"></div>
@@ -241,13 +233,11 @@
         </div>
       </aside>
     </section>
-
     <section id="za-brandove" class="section" aria-labelledby="brandove-title">
       <h2 id="brandove-title">За брандове</h2>
       <p>Сътрудничества, реклами и събития за марки: <span class="tbd">[да се уточни]</span>.</p>
       <a class="button secondary" href="mailto:anri.makeup@gmail.com">Пиши ни</a>
     </section>
-
     <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
       <h2 id="kontakti-title">Контакти</h2>
       <ul class="contact-list">
@@ -263,6 +253,23 @@
         loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4">Отвори в Google Maps</a>
     </section>
+    <section id="final" class="final" aria-labelledby="final-title">
+      <h2 id="final-title">Ще се видим ли?</h2>
+      <div class="final-actions">
+        <a class="button primary" href="#zapisvane">Запиши час</a>
+        <a class="button secondary" href="tel:+359894737073">Обади се</a>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
   </main>
 
   <footer class="site-footer">
@@ -281,7 +288,7 @@
 
 
   <nav class="sticky-bar" aria-label="Бързи действия">
-    <a class="button primary" href="#grim">Запиши час</a>
+    <a class="button primary" href="#zapisvane">Запиши час</a>
     <a class="button secondary" href="tel:+359894737073">Обади се</a>
   </nav>
 </body>
