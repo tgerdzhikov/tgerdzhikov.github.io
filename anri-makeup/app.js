@@ -69,33 +69,48 @@ function photo(p, w = 400, h = 300) {
 const SOON = '<p class="soon">✦ Цена и подробности — скоро</p>';
 const allTbd = (...v) => v.every(x => x === TBD);
 
-// Обръщаща се карта: отпред снимка и име, отзад цена, продължителност и „Запиши час“.
+// Услуга: голяма снимка с име, като страница от списание. Натискането отваря лист с подробности.
 function renderServices(list) {
-  return list.map(s => { const soon = allTbd(s.price, s.duration, s.includes); return `
-    <li class="flip service" id="usluga-${esc(s.id)}">
-      <div class="flip-inner">
-        <div class="face flip-front">
-          ${photo(s.photo)}
-          <h3>${title(s.name)}</h3>
-          ${soon ? SOON : `<p class="price price-front">${val(formatPrice(s.price))}</p>`}
-          <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Детайли <span aria-hidden="true">↻</span></button>
-        </div>
-        <div class="face flip-back" id="back-${esc(s.id)}" inert>
-          <h3>${title(s.name)}</h3>
-          ${soon ? SOON : `<dl class="facts">
-            <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
-            <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
-          </dl>`}
-          ${timelineHtml(s.timeline)}
-          <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
-          <button type="button" class="flip-btn flip-back-btn"><span aria-hidden="true">←</span> Обратно</button>
-        </div>
-      </div>
-    </li>`; }).join("");
+  return list.map(s => `
+    <li class="service" id="usluga-${esc(s.id)}">
+      <button type="button" class="svc-card" data-service="${esc(s.id)}" aria-haspopup="dialog">
+        ${photo(s.photo, 600, 750)}
+        <span class="svc-name"><span>${title(s.name)}</span><span class="svc-more">Подробности <span aria-hidden="true">↑</span></span></span>
+      </button>
+    </li>`).join("");
+}
+
+function sheetHtml(s) {
+  const soon = allTbd(s.price, s.duration, s.includes);
+  return `
+    <h3 id="sheet-title">${title(s.name)}</h3>
+    ${soon ? SOON : `<dl class="facts">
+      <div><dt>Цена</dt><dd>${val(formatPrice(s.price))}</dd></div>
+      <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
+      <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
+    </dl>`}
+    ${timelineHtml(s.timeline)}
+    <div class="sheet-actions">
+      <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
+      <button type="button" class="button secondary" data-close-sheet>Затвори</button>
+    </div>`;
+}
+
+// Преди/след: плъзгач с истински <input type="range"> — работи с пръст и клавиатура.
+function renderCompare(c) {
+  if (!c) return "";
+  const img = (cls, alt) => photo({ src: c.src, alt, focus: c.focus }, 800, 600).replace("<img ", `<img class="${cls}" `);
+  return `<div class="compare" style="--pos: 50%">
+      ${img("after", c.alt)}${img("before", "")}
+      <span class="tag tag-before" aria-hidden="true">Преди</span><span class="tag tag-after" aria-hidden="true">След</span>
+      <span class="compare-line" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Преди и след: колко от снимката е „преди“">
+    </div>
+    <p class="photo-note">Примерно: в истинския сайт тук ще са снимки преди и след на Франческа.</p>`;
 }
 
 function renderPortfolio(list = []) {
-  return list.map((p, i) => `<li style="--i: ${i - (list.length - 1) / 2}">${photo(p, 300, 400)}</li>`).join("");
+  return list.map(p => `<li>${photo(p, 600, 800)}</li>`).join("");
 }
 
 // Брояч на местата: число, което отброява плавно от капацитета до истинското число.
@@ -196,6 +211,7 @@ function render(data) {
   fill("#events-list", renderEvents(data.events));
   fill("#faq-list", renderFaq(data.faq));
   fill("#portfolio-list", renderPortfolio(data.portfolio));
+  fill("#compare", renderCompare(data.compare));
 
   // Секции, които Франческа може да изключи.
   if (!data.showVouchers) document.getElementById("vaucheri")?.remove();
@@ -343,29 +359,37 @@ function initHeroVideo() {
 }
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const isPhone = matchMedia("(max-width: 767px)");
 
-// Обръщащи се карти. На телефон е отворена само една карта наведнъж.
-function setFlipped(card, on) {
-  card.classList.toggle("is-flipped", on);
-  card.querySelector(".flip-front").inert = on;
-  card.querySelector(".flip-back").inert = !on;
-  card.querySelector(".flip-front .flip-btn").setAttribute("aria-expanded", String(on));
+// Лист с подробности за услуга.
+function initSheet() {
+  const sheet = document.getElementById("sheet"), body = document.getElementById("sheet-body");
+  document.getElementById("services-list")?.addEventListener("click", e => {
+    const s = ANRI.services.find(x => x.id === e.target.closest(".svc-card")?.dataset.service);
+    if (!s) return;
+    body.innerHTML = sheetHtml(s);
+    sheet.style.translate = "";
+    sheet.showModal();
+  });
+  // Затваряне с бутона; „Запиши час“ затваря листа, а записването се отваря от initBooking.
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-close-sheet], a.book")) sheet.close(); });
+  // Плъзгане надолу по горната част затваря листа.
+  let y0 = null;
+  const head = e => e.target.closest(".sheet-grip, #sheet-title");
+  sheet.addEventListener("pointerdown", e => { if (head(e)) { y0 = e.clientY; sheet.setPointerCapture(e.pointerId); } });
+  sheet.addEventListener("pointermove", e => { if (y0 !== null) sheet.style.translate = `0 ${Math.max(0, e.clientY - y0)}px`; });
+  const end = e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0; y0 = null;
+    if (dy > 90) sheet.close(); else sheet.style.translate = "";
+  };
+  sheet.addEventListener("pointerup", end);
+  sheet.addEventListener("pointercancel", end);
 }
 
-function initFlipCards() {
-  document.getElementById("services-list")?.addEventListener("click", e => {
-    const btn = e.target.closest(".flip-btn");
-    if (!btn) return;
-    const card = btn.closest(".flip");
-    const open = !card.classList.contains("is-flipped");
-    if (open && isPhone.matches) {
-      document.querySelectorAll("#services-list .flip.is-flipped").forEach(c => c !== card && setFlipped(c, false));
-    }
-    setFlipped(card, open);
-    // Фокусът отива на видимата страна.
-    card.querySelector(open ? ".flip-back .book" : ".flip-front .flip-btn").focus({ preventScroll: true });
-  });
+// Преди/след: стойността на плъзгача става CSS променлива.
+function initCompare() {
+  const c = document.querySelector(".compare"), r = c?.querySelector("input");
+  r?.addEventListener("input", () => c.style.setProperty("--pos", r.value + "%"));
 }
 
 // Подаръчни картички (ваучери), които се отварят при натискане.
@@ -531,7 +555,8 @@ if (window.ANRI) {
   initBooking();
   initHeroVideo();
   initGroupForm();
-  initFlipCards();
+  initSheet();
+  initCompare();
   initGifts();
   initCounters();
   initBrushes();

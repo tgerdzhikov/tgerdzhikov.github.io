@@ -51,6 +51,8 @@ window.ANRI = {
   ],
 
   // Примерни снимки (Unsplash License). Автори и линкове: CREDITS.md.
+  // Преди/след: примерна снимка; „преди“ е същата снимка, обезцветена с CSS. В истинския сайт — две снимки на Франческа.
+  compare: { src: "https://images.unsplash.com/photo-1774814304885-bb5cc796a6c3", alt: "Булка с грим — примерна снимка", focus: "50% 30%" },
   portfolio: [
     { src: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796", alt: "Червила и козметика отблизо" },
     { src: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937", alt: "Четки за грим" },

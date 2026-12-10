@@ -121,7 +121,8 @@
     </section>
     <section id="portfolio" class="section" aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Портфолио</h2>
-      <ul id="portfolio-list" class="fan"></ul>
+      <div id="compare" class="compare-wrap"></div>
+      <ul id="portfolio-list" class="gallery" tabindex="0" aria-label="Снимки — плъзни настрани"></ul>
       <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
     </section>
     <section id="bulka" class="section" aria-labelledby="bulka-title">
@@ -276,6 +277,12 @@
     <p>Anri Makeup | Art &amp; Wine · Димитровград</p>
     <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
   </footer>
+
+  <!-- Лист с подробности за услуга: плъзга се отдолу; Esc, натискане отвън и плъзгане надолу го затварят -->
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title" closedby="any">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </dialog>
 
   <dialog id="booking" class="booking" aria-labelledby="booking-title" closedby="any">
     <div class="booking-head">

@@ -296,36 +296,55 @@ body { padding-bottom: 72px; }
 
 /* ================= Задача 5: анимации, 3D и подписни моменти ================= */
 
-/* --- Обръщащи се карти (rotateY) --- */
-.flip { perspective: 1200px; }
-.flip-inner {
-  display: grid; height: 100%;
-  transform-style: preserve-3d;
-  transition: transform .7s cubic-bezier(.3, .7, .2, 1);
-}
-@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
-.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
-.face {
-  grid-area: 1 / 1; display: flex; flex-direction: column; gap: .5rem;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: var(--radius); overflow: hidden;
-  background: #fff; color: var(--ink); box-shadow: 0 2px 12px rgb(74 15 29 / .08);
-}
-.flip-front img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; flex: 1 0 auto; } /* ако гърбът е по-дълъг, снимката отпред расте вместо празно място */
-.flip-front h3 { margin: .5rem 1.25rem 0; color: var(--wine); }
-.flip-front .price-front { margin: 0 1.25rem; font-weight: 700; font-size: 1.1rem; }
 /* Един тих ред вместо няколко „[да се уточни]“ */
 .soon { margin: 0 0 .5rem; color: var(--wine); font-weight: 600; font-size: .95rem; }
-.flip-front .soon { margin: 0 1.25rem; }
-@media (max-width: 599px) { .flip-front img { aspect-ratio: 16 / 9; } }
-.flip-back { transform: rotateY(180deg); padding: 1.25rem; background: var(--cream); border: 1px solid rgb(184 146 74 / .5); }
-.flip-back h3 { margin: 0; color: var(--wine); }
-.flip-back .book { margin-top: auto; align-self: flex-start; }
-.flip-btn {
-  min-height: 44px; margin-top: auto; padding: .5rem 1.25rem 1rem; border: 0; background: none;
-  font: inherit; font-weight: 700; color: var(--wine); text-align: left; cursor: pointer;
+
+/* --- Услуги: голяма снимка с име; натискането отваря лист с подробности --- */
+.service { list-style: none; }
+.svc-card {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden;
+  font: inherit; color: #fff; text-align: left; cursor: pointer; background: var(--wine-dark);
 }
-.flip-back-btn { padding: .5rem 0 0; margin-top: 0; }
+.svc-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: scale .8s cubic-bezier(.3,.7,.2,1); }
+.svc-card:hover img { scale: 1.04; }
+.svc-name {
+  position: absolute; inset: auto 0 0; display: grid; gap: .25rem; padding: 4rem 1.25rem 1.25rem;
+  background: linear-gradient(180deg, transparent, rgb(46 8 18 / .9));
+  font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 600; line-height: 1.15;
+}
+.svc-more { font-family: Manrope, system-ui, sans-serif; font-size: .95rem; font-weight: 600; color: #ecd08f; }
+@media (prefers-reduced-motion: reduce) { .svc-card img { transition: none; } }
+
+.sheet {
+  width: min(100%, 40rem); max-width: none; max-height: 88svh; margin: auto auto 0; padding: .5rem 1.25rem 1.5rem;
+  border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--cream); color: var(--ink);
+  overscroll-behavior: contain; transition: translate .25s ease-out;
+}
+.sheet::backdrop { background: rgb(46 8 18 / .6); }
+.sheet[open] { animation: sheet-up .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes sheet-up { from { translate: 0 100%; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } .sheet { transition: none; } }
+.sheet-grip { width: 3rem; height: .3rem; margin: .25rem auto .75rem; border-radius: 9px; background: rgb(74 15 29 / .3); touch-action: none; cursor: grab; }
+#sheet-title { margin: 0 0 .75rem; color: var(--wine); font-size: 1.6rem; touch-action: none; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+
+/* --- Портфолио: преди/след и широка галерия --- */
+.compare-wrap { margin-top: 1.5rem; }
+.compare { position: relative; max-width: 44rem; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--wine-dark); --pos: 50%; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .before { filter: grayscale(1) contrast(.75) brightness(.95); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / .4); pointer-events: none; }
+.compare-line::after { content: "↔"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--wine); font-weight: 700; box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
+.tag { position: absolute; top: .75rem; padding: .25rem .75rem; border-radius: 99px; background: rgb(46 8 18 / .75); color: #fff; font-size: .85rem; font-weight: 600; pointer-events: none; }
+.tag-before { left: .75rem; } .tag-after { right: .75rem; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
+.gallery {
+  display: flex; gap: 1rem; margin: 1.5rem calc(-1 * var(--edge, 1rem)) 0; padding: 0 var(--edge, 1rem) .5rem; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge, 1rem);
+}
+.gallery li { flex: 0 0 78vw; max-width: 24rem; scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; }
+.gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
 /* --- Снимка на събитие и 3D наклон на „Следващо събитие“ --- */
 .event > img {
@@ -377,22 +396,6 @@ body { padding-bottom: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { .gift-cover, .gift.is-open .gift-cover { transition: none; } }
 
-/* --- Портфолио: ветрило от снимки --- */
-#portfolio { overflow: clip; }
-.fan {
-  list-style: none; margin: 2rem auto 0; padding: 0;
-  display: grid; place-items: end center; height: clamp(18rem, 60vw, 26rem);
-  padding-bottom: clamp(2.5rem, 9vw, 4rem); /* крайните снимки се спускат при завъртането */
-}
-.fan li {
-  grid-area: 1 / 1; width: clamp(8.5rem, 36vw, 13rem); aspect-ratio: 3 / 4;
-  border: 6px solid #fff; border-radius: 10px; overflow: hidden; background: var(--powder);
-  box-shadow: 0 8px 24px rgb(74 15 29 / .25);
-  transform-origin: 50% 125%;
-  rotate: calc(var(--i) * 13deg);
-}
-.fan img { width: 100%; height: 100%; object-fit: cover; }
-
 /* --- „Денят на една булка“ --- */
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; display: grid; gap: 1rem; }
 .timeline li { position: relative; }
@@ -443,20 +446,16 @@ body { padding-bottom: 72px; }
   .signature.is-waiting path { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .signature.is-signing path { stroke-dasharray: 1; animation: sign 2.5s cubic-bezier(.45,.05,.35,1) both; }
 
-  /* Хронологията на гърба на картата се рисува, когато картата се обърне */
-  .flip.is-flipped .timeline.compact li:not(:last-child)::after { animation: draw-v .45s ease-out both; animation-delay: calc(.35s + var(--i) * .15s); }
-
   @supports (animation-timeline: view()) {
-    /* Ветрилото се разтваря при превъртане */
-    .fan li { animation: fan-open linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
-
+    /* „Денят на булката“: всяка стъпка се показва, щом влезе в екрана */
+    .timeline:not(.compact) li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     /* Хронологията се рисува */
     .timeline li:not(:last-child)::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
     .timeline.compact li:not(:last-child)::after { animation: draw-v linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
   }
 }
 
-@keyframes fan-open { from { rotate: 0deg; } }
+@keyframes rise { from { opacity: 0; translate: 0 1.5rem; } }
 @keyframes draw { from { scale: 1 0; } }
 @keyframes sign { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes draw-v { from { scale: 1 0; } }
@@ -500,10 +499,6 @@ body { padding-bottom: 72px; }
   /* Ваучери: трите в един ред */
   .gifts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 
-  /* Портфолио: ветрилото се разтваря по цялата ширина */
-  .fan { height: 37rem; margin-top: 1rem; padding-bottom: 12rem; }
-  .fan li { width: 16rem; transform-origin: 50% 300%; rotate: calc(var(--i) * 11deg); }
-
   /* За Франческа: снимка вляво, текст и подпис вдясно */
   #za-franceska { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 5rem; }
   #za-franceska > :not(.about-photo) { grid-column: 2; }
@@ -529,7 +524,6 @@ body { padding-bottom: 72px; }
   .contacts > :not(.map) { grid-column: 2; justify-self: start; }
   .contacts .map { grid-column: 1; grid-row: 1 / -1; height: 100%; min-height: 28rem; }
 }
-@media (min-width: 1280px) { .fan li { width: 17rem; rotate: calc(var(--i) * 16deg); } }
 
 /* Украса по полетата: само на компютър с мишка; не стига до текста (--edge е полето) */
 @media (min-width: 1024px) and (pointer: fine) {
@@ -546,9 +540,6 @@ body { padding-bottom: 72px; }
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .course-collage img { animation: drift linear both; animation-timeline: --collage; }
     .edge-decor span { animation: drift linear both; animation-timeline: view(); }
-    /* Ветрилото се разтваря още докато секцията влиза; напълно отворено, щом заглавието стигне горе */
-    #portfolio { view-timeline: --portfolio; }
-    .fan li { animation-timeline: --portfolio; animation-range: entry 0% entry 85%; }
   }
 }
 @keyframes drift { from { translate: 0 var(--d); } to { translate: 0 calc(var(--d) * -1); } }
