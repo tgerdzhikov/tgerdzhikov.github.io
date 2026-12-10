@@ -65,6 +65,27 @@
       <h2 id="vecheri-title">Грим &amp; вино · Рисуване &amp; вино</h2>
       <p class="intro">Вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
       <ul id="events-list" class="cards"></ul>
+
+      <div class="card group-card">
+        <h3 id="group-title">Организирай за твоята компания</h3>
+        <p>Рожден ден, моминско парти или фирмено събиране — вечер само за вас.</p>
+        <form id="group-form" class="group-form" aria-labelledby="group-title">
+          <div class="field">
+            <label for="g-occasion">Повод</label>
+            <input id="g-occasion" name="occasion" type="text" required>
+          </div>
+          <div class="field">
+            <label for="g-people">Брой хора</label>
+            <input id="g-people" name="people" type="text" inputmode="numeric" pattern="\d{1,3}" required>
+          </div>
+          <div class="field">
+            <label for="g-date">Желана дата</label>
+            <input id="g-date" name="date" type="date" required>
+          </div>
+          <button class="button primary" type="submit">Изпрати запитване</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
     </section>
 
     <section id="vaucheri" class="section" aria-labelledby="vaucheri-title">

@@ -55,16 +55,44 @@ function renderCourses(list) {
         <div><dt>Следваща дата</dt><dd>${val(formatDate(c.nextDate))}</dd></div>
         <div><dt>Места</dt><dd>${val(spotsText(c.spotsLeft, c.capacity))}</dd></div>
       </dl>
-      <a class="button secondary" href="tel:+359${esc(ANRI.phone.slice(1))}">Попитай за курса</a>
+      ${signup(eventState({ date: c.nextDate, spotsLeft: c.spotsLeft }), "Попитай за курса", "secondary")}
     </li>`).join("");
 }
 
 const KIND = { "makeup-wine": "Грим & вино", "paint-wine": "Рисуване & вино" };
 
-function renderEvents(list) {
-  return list.map(e => `
-    <li class="card event" data-kind="${esc(e.kind)}">
-      <p class="kind">${esc(KIND[e.kind] || e.kind)}</p>
+// Състояние на събитие/курс спрямо днешната дата ("YYYY-MM-DD").
+// Изминалото е "past"; 0 места → "full"; 1–3 места → "last"; иначе "open".
+function eventState(ev, today = isoDay(new Date())) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") && ev.date < today) return "past";
+  if (ev.spotsLeft === 0) return "full";
+  if (typeof ev.spotsLeft === "number" && ev.spotsLeft <= 3) return "last";
+  return "open";
+}
+
+// Бутон за записване според състоянието. При "full" няма бутон за записване, а списък за следващото.
+function signup(state, label = "Запиши се", kind = "primary") {
+  const tel = `tel:+359${esc(ANRI.phone.slice(1))}`;
+  if (state === "full") {
+    return `<p class="state state-full">Няма места<span class="visually-hidden"> · </span></p>
+      <a class="button secondary" href="${tel}">Запиши се в списъка за следващото</a>`;
+  }
+  const badge = state === "last" ? `<p class="state state-last">Последни места</p>` : "";
+  return `${badge}<a class="button ${kind}" href="${tel}">${label}</a>`;
+}
+
+function renderEvents(list, today = isoDay(new Date())) {
+  // Изминалите събития не се показват; най-ранното предстоящо е „Следващо събитие“.
+  const upcoming = list
+    .map(e => ({ e, state: eventState(e, today) }))
+    .filter(x => x.state !== "past")
+    .sort((a, b) => a.e.date.localeCompare(b.e.date));
+  if (!upcoming.length) {
+    return `<li class="card event"><p>Скоро ще обявим следващата вечер. Следи <a href="${esc(ANRI.instagram)}">Instagram</a>.</p></li>`;
+  }
+  return upcoming.map(({ e, state }, i) => `
+    <li class="card event${i === 0 ? " next" : ""}" data-kind="${esc(e.kind)}" data-state="${state}">
+      <p class="kind">${i === 0 ? "Следващо събитие · " : ""}${esc(KIND[e.kind] || e.kind)}</p>
       <h3>${esc(e.title)}</h3>
       <dl class="facts">
         <div><dt>Кога</dt><dd>${val(formatDate(e.date))}, ${val(e.time)}</dd></div>
@@ -72,8 +100,20 @@ function renderEvents(list) {
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(e.price))}</dd></div>
       </dl>
       <p class="spots">${val(spotsText(e.spotsLeft, e.capacity))}</p>
-      <a class="button primary" href="tel:+359${esc(ANRI.phone.slice(1))}">Запиши се</a>
+      ${signup(state)}
     </li>`).join("");
+}
+
+// Форма „Организирай за твоята компания“: демо, нищо не се изпраща.
+function initGroupForm() {
+  const form = document.getElementById("group-form");
+  if (!form) return;
+  form.querySelector("[name=date]").min = isoDay(new Date());
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    form.querySelector(".form-status").textContent =
+      "Това е пример. В истинския сайт запитването ще стигне до Франческа. Нищо не е изпратено.";
+  });
 }
 
 function renderFaq(list) {
@@ -208,6 +248,7 @@ function initBooking() {
 if (window.ANRI) {
   render(window.ANRI);
   initBooking();
+  initGroupForm();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
 }

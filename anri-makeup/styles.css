@@ -70,9 +70,12 @@ body {
   min-height: 44px;
   min-width: 44px;
   padding: .6rem 1.2rem;
+  border: 0;
   border-radius: 999px;
+  font: inherit;
   font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
 }
 .button.primary { background: var(--wine); color: #fff; }
 
@@ -124,6 +127,29 @@ body {
 .card .button { margin-top: auto; align-self: flex-start; }
 .card .kind { margin: 0; color: var(--gold); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
 .card .spots { margin: 0; font-weight: 600; }
+
+.card.next { outline: 3px solid var(--gold); }
+.state { margin: 0; font-weight: 700; }
+.state-last { color: var(--wine); }
+.state-full { color: #5a4a4e; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.group-card { margin-top: 1.5rem; }
+.group-form { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .group-form { grid-template-columns: repeat(3, 1fr); align-items: end; } }
+.field { display: flex; flex-direction: column; gap: .25rem; }
+.field label { font-weight: 600; }
+.field input {
+  font: inherit; font-size: max(1rem, 1em); min-height: 48px; padding: .6rem .75rem;
+  border: 1px solid #767676; border-radius: 8px; background: #fff; color: var(--ink);
+}
+.field input:user-invalid { border-color: #b00020; }
+.group-form .button { justify-self: start; }
+.form-status { margin: 0; font-weight: 600; grid-column: 1 / -1; }
+.form-status:empty { display: none; }
 
 .facts { margin: 0 0 .5rem; display: grid; gap: .35rem; }
 .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
