@@ -457,7 +457,7 @@ function initHeroGlass() {
   const wrap = document.querySelector(".hero-glass"), hero = document.querySelector(".hero");
   const smallBox = document.querySelector(".wine-glass"), small = smallBox?.querySelector("svg");
   if (!wrap || !hero || !small || reduceMotion.matches) return;
-  const big = wrap.querySelector("svg"), root = document.documentElement.style;
+  const big = wrap.querySelector("img"), root = document.documentElement.style;
   const native = CSS.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
   let end = 1, fx = 0, fy = 0, fs = 1, fx1 = 0, fy1 = 0, dim = 1, queued = false;
 
@@ -505,30 +505,26 @@ function initHeroGlass() {
   }
 }
 
-// Виното в голямата чаша: люлее се ~5 s и се успокоява; при натискане или посочване с мишка — отново.
+// Голямата чаша: пада на място, полюшва се леко (затихващо махало); при натискане или посочване с мишка — отново.
 function initWineSway() {
-  const sway = document.querySelector(".hero-glass .wine-sway"), wave = document.querySelector(".hero-glass .wine-wave");
-  const glass = document.querySelector(".hero-glass svg");
-  if (!sway || !wave || !glass || !sway.animate || reduceMotion.matches) return;
+  const bob = document.querySelector(".hero-glass .glass-bob"), glass = bob?.querySelector("img");
+  if (!bob || !glass || !bob.animate || reduceMotion.matches) return;
   let running = null;
   function shake() {
     if (running) return;
-    const opts = { duration: 5000, easing: "linear" };
-    running = Promise.all([
-      sway.animate([-7, 6, -5, 4, -3, 2, -1, 0].map(d => ({ rotate: `${d}deg` })), { ...opts, easing: "ease-in-out" }).finished,
-      wave.animate([{ translate: "0 0" }, { translate: "-200px 0" }], { ...opts, easing: "cubic-bezier(.2,.6,.35,1)" }).finished
-    ]).catch(() => {}).finally(() => { running = null; });
+    running = bob.animate([0, 3.5, -2.8, 1.8, -1, .4, 0].map(d => ({ rotate: `${d}deg` })), { duration: 2600, easing: "ease-in-out", composite: "add" })
+      .finished.catch(() => {}).finally(() => { running = null; });
   }
   // Пада на място с леко сплескване и отскок (обвивката .glass-bob, за да не пречи на полета)
-  glass.parentElement.animate([
+  bob.animate([
     { translate: "0 -70px", scale: "1 1", opacity: 0, easing: "cubic-bezier(.55,0,.9,.45)" },
     { translate: "0 0", scale: "1.03 .96", opacity: 1, offset: .45, easing: "cubic-bezier(.2,.7,.4,1)" },
     { translate: "0 -10px", scale: ".99 1.015", offset: .7, easing: "cubic-bezier(.6,0,.8,.4)" },
     { translate: "0 0", scale: "1.01 .985", offset: .88, easing: "ease-out" },
     { translate: "0 0", scale: "1 1" }
-  ], { duration: 1100, fill: "backwards" });
-  shake();
+  ], { duration: 1100, fill: "backwards" }).finished.then(shake, () => {});
   glass.addEventListener("pointerdown", shake);
+  glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
 
   // Кацане: щом началото излезе нагоре, малката чаша в лентата се люшва (2 затихващи махания)
   const hero = document.querySelector(".hero"), small = document.querySelector(".wine-glass svg");
@@ -538,7 +534,6 @@ function initWineSway() {
       small.animate([0, 11, -8, 5, -2, 0].map(d => ({ rotate: `${d}deg` })), { duration: 1100, easing: "ease-in-out" });
     }).observe(hero);
   }
-  glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
 }
 
 // Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).

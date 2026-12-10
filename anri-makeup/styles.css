@@ -123,7 +123,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .drop { display: none; }
 .hero-text { position: relative; z-index: 1; } /* текстът е над чашата и докато тя отлита */
 .hero h1 { color: var(--cream); margin: 0 0 .5rem; font-size: clamp(2.25rem, 9vw, 4rem); line-height: 1.1; }
-.amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold-ink); padding-inline: .04em; }
+.amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold-ink); margin-inline-start: -.08em; padding-inline: 0 .12em; } /* курсивното & се накланя надясно — място до „Wine“ */
 .hero h1 .amp, .section-wine h2 .amp { color: #ecd08f; } /* светло злато върху винено */
 .brand .amp { color: inherit; }
 
@@ -148,12 +148,12 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   .hero-word { color: transparent; -webkit-text-stroke: 1.2px rgb(236 208 143 / .75); } /* само фин златист контур */
 }
 .hero-glass { position: relative; height: 100%; pointer-events: none; }
+.glass-bob picture { display: contents; } /* картинката заема цялата височина */
 .glass-bob { height: 100%; transform-origin: 50% 100%; } /* пада на място и се сплесква леко */
-.hero-glass svg {
+.hero-glass img {
   display: block; height: 100%; width: auto; transform-origin: 50% 50%; pointer-events: auto; cursor: pointer;
   filter: drop-shadow(0 12px 24px rgb(20 0 6 / .45));
 }
-.wine-sway { transform-box: view-box; transform-origin: 100px 100px; }
 @media (min-width: 768px) {
   .hero {
     grid-template-columns: 1.1fr .9fr; grid-template-areas: "text visual"; align-items: center;
@@ -539,7 +539,7 @@ body { padding-bottom: 72px; }
 
   /* Чашата отлита към малката чаша долу; JS задава --fly-* и .is-ready */
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    .hero-glass.is-ready svg { animation: glass-fly linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
+    .hero-glass.is-ready :is(svg, img) { animation: glass-fly linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
     .wine-glass.is-ready { animation: glass-take linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
   }
 

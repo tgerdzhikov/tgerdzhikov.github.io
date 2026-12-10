@@ -56,51 +56,14 @@
 
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен SVG, украса). При превъртане отлита към малката чаша долу; при натискане/посочване виното се разклаща. -->
+      <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен 3D рендер от Blender, украса; скриптът е в _blender/anri-glass). При превъртане отлита към малката чаша долу; при натискане/посочване чашата се полюшва. -->
       <div class="hero-visual" aria-hidden="true">
         <span class="hero-word">ANRI</span>
         <div class="hero-glass"><div class="glass-bob">
-          <svg viewBox="0 0 200 320" width="200" height="320">
-            <defs>
-              <clipPath id="hero-bowl"><path d="M33 24 C33 112 62 158 100 158 C138 158 167 112 167 24 Z"/></clipPath>
-              <linearGradient id="hg-glass" x1="0" x2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
-                <stop offset=".45" stop-color="#fff" stop-opacity=".05"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
-              </linearGradient>
-              <radialGradient id="hg-shadow"><stop offset="0" stop-color="#14000a" stop-opacity=".6"/><stop offset="1" stop-color="#14000a" stop-opacity="0"/></radialGradient>
-            <linearGradient id="hg-wine" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c42a48"/>
-              <stop offset=".4" stop-color="#9c1b36"/>
-                <stop offset="1" stop-color="#3d0612"/>
-              </linearGradient>
-              <linearGradient id="hg-stem" x1="0" x2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".25"/>
-                <stop offset=".5" stop-color="#fff" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".25"/>
-              </linearGradient>
-            </defs>
-            <ellipse cx="100" cy="305" rx="78" ry="10" fill="url(#hg-shadow)"/>
-            <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20 Z" fill="url(#hg-glass)"/>
-            <g clip-path="url(#hero-bowl)">
-              <g class="wine-sway">
-                <g class="wine-wave">
-                  <path fill="url(#hg-wine)" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V280 H-200 Z"/>
-                  <path fill="none" stroke="#ff9fb2" stroke-opacity=".6" stroke-width="2.5" d="M-200 78 q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
-                  <g fill="#fff" fill-opacity=".45"><ellipse cx="-140" cy="84" rx="18" ry="2.2"/><ellipse cx="-40" cy="84" rx="18" ry="2.2"/><ellipse cx="60" cy="84" rx="18" ry="2.2"/><ellipse cx="160" cy="84" rx="18" ry="2.2"/><ellipse cx="260" cy="84" rx="18" ry="2.2"/><ellipse cx="360" cy="84" rx="18" ry="2.2"/></g>
-                </g>
-              </g>
-            </g>
-            <path d="M164 34 C162 100 142 146 110 156" fill="none" stroke="#2a0510" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-            <path d="M30 20 C30 112 60 162 100 162 C140 162 170 112 170 20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.25"/>
-            <ellipse cx="100" cy="20" rx="70" ry="9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.25"/>
-            <path d="M48 40 C48 92 62 122 80 138" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
-            <path d="M152 46 C150 76 144 98 134 114" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-            <path d="M64 36 C63 58 67 74 74 86" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
-            <path d="M98 160 C98.6 200 98.2 250 96.6 284 H103.4 C101.8 250 101.4 200 102 160 Z" fill="url(#hg-stem)"/>
-            <ellipse cx="100" cy="290" rx="54" ry="11" fill="url(#hg-stem)" stroke="#fff" stroke-opacity=".4" stroke-width="1"/>
-            <path d="M99.6 166 C100.2 210 99.8 250 98.8 282" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>
-          </svg></div>
+          <picture>
+            <source type="image/webp" srcset="images/glass-render-600.webp 600w, images/glass-render.webp 1200w" sizes="(min-width: 768px) 24rem, 28svh">
+            <img src="images/glass-render.png" width="1200" height="1600" alt="" fetchpriority="high">
+          </picture></div>
         </div>
       </div>
       <div class="hero-text">
