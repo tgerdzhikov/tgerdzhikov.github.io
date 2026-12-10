@@ -16,6 +16,7 @@
     - Град, телефон 0894737073, имейл anri.makeup@gmail.com, Instagram @anri_makeupandwine — публични данни,
       дадени в одобрения план. В Gmail няма върнато писмо до anri.makeup@gmail.com.
     - Услуги, цени, продължителност, събития, ЧЗВ — "[да се уточни]" или ясно отбелязани като пример (data.js).
+    - Точен адрес няма → карта на града.
     - Снимки: виж CREDITS.md.
   -->
   <a href="#content" class="skip-link">Към съдържанието</a>
@@ -26,25 +27,109 @@
 
   <header class="site-header">
     <a href="#nachalo" class="brand">Anri Makeup <small>Art &amp; Wine</small></a>
+    <nav aria-label="Основна навигация">
+      <ul>
+        <li><a href="#grim">Грим</a></li>
+        <li><a href="#kursove">Курсове</a></li>
+        <li><a href="#vecheri">Вечери</a></li>
+        <li><a href="#chzv">Въпроси</a></li>
+        <li><a href="#kontakti">Контакти</a></li>
+      </ul>
+    </nav>
     <a class="button primary header-call" href="tel:+359894737073">Обади се</a>
   </header>
 
   <main id="content">
-    <section id="nachalo" class="hero">
-      <h1>Anri Makeup | Art &amp; Wine</h1>
-      <p>Грим, курсове и вечери с вино в Димитровград.</p>
+    <section id="nachalo" class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Anri Makeup <span>Art &amp; Wine</span></h1>
+      <p class="lead">Грим, курсове и вечери с вино в Димитровград.</p>
+      <p class="hero-question">Какво искаш днес?</p>
+      <div class="paths">
+        <a class="path path-beauty" href="#grim">Искам да изглеждам красиво</a>
+        <a class="path path-evening" href="#vecheri">Искам незабравима вечер</a>
+      </div>
+    </section>
+
+    <section id="grim" class="section" aria-labelledby="grim-title">
+      <h2 id="grim-title">Грим услуги</h2>
+      <p class="intro">Избери услуга и запиши час.</p>
+      <ul id="services-list" class="cards"></ul>
+    </section>
+
+    <section id="kursove" class="section" aria-labelledby="kursove-title">
+      <h2 id="kursove-title">Курсове</h2>
+      <ul id="courses-list" class="cards"></ul>
+    </section>
+
+    <section id="vecheri" class="section section-wine" aria-labelledby="vecheri-title">
+      <h2 id="vecheri-title">Грим &amp; вино · Рисуване &amp; вино</h2>
+      <p class="intro">Вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
+      <ul id="events-list" class="cards"></ul>
+    </section>
+
+    <section id="vaucheri" class="section" aria-labelledby="vaucheri-title">
+      <h2 id="vaucheri-title">Коледни ваучери</h2>
+      <p>Подари грим, курс или вечер „Грим &amp; вино“. Стойност и срок на ваучерите: <span class="tbd">[да се уточни]</span>.</p>
+      <a class="button primary" href="tel:+359894737073">Поръчай ваучер</a>
+    </section>
+
+    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+      <h2 id="portfolio-title">Портфолио</h2>
+      <ul class="portfolio-grid">
+        <li><span class="tbd">[снимка — да се уточни]</span></li>
+        <li><span class="tbd">[снимка — да се уточни]</span></li>
+        <li><span class="tbd">[снимка — да се уточни]</span></li>
+        <li><span class="tbd">[снимка — да се уточни]</span></li>
+      </ul>
+      <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
+    </section>
+
+    <section id="otzivi" class="section" aria-labelledby="otzivi-title">
+      <h2 id="otzivi-title">Отзиви</h2>
+      <p class="empty-note">Тук ще са вашите отзиви.</p>
+    </section>
+
+    <section id="za-franceska" class="section" aria-labelledby="franceska-title">
+      <h2 id="franceska-title">За Франческа</h2>
+      <p><span class="tbd">[да се уточни]</span></p>
+    </section>
+
+    <section id="chzv" class="section" aria-labelledby="chzv-title">
+      <h2 id="chzv-title">Често задавани въпроси</h2>
+      <div id="faq-list" class="faq"></div>
+    </section>
+
+    <section id="za-brandove" class="section" aria-labelledby="brandove-title">
+      <h2 id="brandove-title">За брандове</h2>
+      <p>Сътрудничества, реклами и събития за марки: <span class="tbd">[да се уточни]</span>.</p>
+      <a class="button secondary" href="mailto:anri.makeup@gmail.com">Пиши ни</a>
+    </section>
+
+    <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
+      <h2 id="kontakti-title">Контакти</h2>
+      <ul class="contact-list">
+        <li>Адрес: Димитровград, <span class="tbd">[да се уточни]</span></li>
+        <li>Телефон: <a href="tel:+359894737073">0894737073</a></li>
+        <li>Имейл: <a href="mailto:anri.makeup@gmail.com">anri.makeup@gmail.com</a></li>
+        <li>Instagram: <a href="https://www.instagram.com/anri_makeupandwine/">@anri_makeupandwine</a></li>
+        <li>Работно време: <span class="tbd">[да се уточни]</span></li>
+      </ul>
+      <a class="button primary" href="tel:+359894737073">Обади се</a>
+      <iframe class="map" title="Карта на Димитровград"
+        src="https://www.google.com/maps?q=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4&amp;output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D0%B3%D1%80%D0%B0%D0%B4">Отвори в Google Maps</a>
     </section>
   </main>
 
-  <footer id="kontakti" class="site-footer">
-    <h2>Контакти</h2>
-    <ul class="contact-list">
-      <li>Град: Димитровград</li>
-      <li>Телефон: <a href="tel:+359894737073">0894737073</a></li>
-      <li>Имейл: <a href="mailto:anri.makeup@gmail.com">anri.makeup@gmail.com</a></li>
-      <li>Instagram: <a href="https://www.instagram.com/anri_makeupandwine/">@anri_makeupandwine</a></li>
-    </ul>
+  <footer class="site-footer">
+    <p>Anri Makeup | Art &amp; Wine · Димитровград</p>
     <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
   </footer>
+
+  <nav class="sticky-bar" aria-label="Бързи действия">
+    <a class="button primary" href="#grim">Запиши час</a>
+    <a class="button secondary" href="tel:+359894737073">Обади се</a>
+  </nav>
 </body>
 </html>

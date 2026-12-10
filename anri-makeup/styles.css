@@ -76,10 +76,97 @@ body {
 }
 .button.primary { background: var(--wine); color: #fff; }
 
-.hero { padding: 3rem 1rem; text-align: center; }
-.hero h1 { color: var(--wine); margin: 0 0 .5rem; }
+.button.secondary { background: transparent; color: var(--wine); border: 2px solid var(--wine); }
 
-.site-footer { padding: 2rem 1rem; background: var(--powder); }
+/* Навигация: на телефон е скрита (има долна лента), от таблет нагоре се вижда. */
+.site-header nav { display: none; }
+.site-header nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.site-header nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem;
+  color: var(--ink); text-decoration: none;
+}
+@media (min-width: 768px) { .site-header nav { display: block; } }
+
+.hero { padding: 3rem 1rem 4rem; text-align: center; }
+.hero h1 { color: var(--wine); margin: 0 0 .5rem; font-size: clamp(2rem, 8vw, 3.5rem); line-height: 1.1; }
+.hero h1 span { display: block; color: var(--gold); font-size: .55em; }
+.hero .lead { font-size: 1.15rem; margin: 0 0 2rem; }
+.hero-question { font-weight: 600; margin: 0 0 .75rem; }
+.paths { display: grid; gap: .75rem; max-width: 40rem; margin-inline: auto; }
+@media (min-width: 600px) { .paths { grid-template-columns: 1fr 1fr; } }
+.path {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 64px; padding: 1rem; border-radius: var(--radius);
+  font-weight: 700; text-decoration: none; text-align: center;
+}
+.path-beauty { background: var(--powder); color: var(--wine-dark); }
+.path-evening { background: var(--wine); color: var(--cream); }
+
+.section { padding: 3rem 1rem; max-width: 72rem; margin-inline: auto; }
+.section h2 { color: var(--wine); margin: 0 0 .5rem; font-size: clamp(1.5rem, 5vw, 2.25rem); }
+.section .intro { margin-top: 0; }
+.section-wine { max-width: none; background: var(--wine-dark); color: var(--cream); }
+.section-wine > * { max-width: 70rem; margin-inline: auto; }
+.section-wine h2 { color: var(--powder); }
+
+.cards {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.card {
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.25rem; border-radius: var(--radius);
+  background: #fff; color: var(--ink);
+  box-shadow: 0 2px 12px rgb(74 15 29 / .08);
+}
+.card h3 { margin: 0; color: var(--wine); }
+.card .button { margin-top: auto; align-self: flex-start; }
+.card .kind { margin: 0; color: var(--gold); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.card .spots { margin: 0; font-weight: 600; }
+
+.facts { margin: 0 0 .5rem; display: grid; gap: .35rem; }
+.facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
+.facts dt { color: rgb(42 26 31 / .7); }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.price { white-space: nowrap; }
+
+.tbd { color: #8a5a00; background: #fff4d6; padding: 0 .25em; border-radius: 4px; white-space: normal; }
+
+.portfolio-grid {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+.portfolio-grid li {
+  aspect-ratio: 3 / 4; display: grid; place-items: center; padding: .5rem; text-align: center;
+  border-radius: var(--radius); background: linear-gradient(160deg, var(--powder), var(--cream));
+}
+.empty-note { font-style: italic; }
+
+.faq details { border-bottom: 1px solid rgb(110 26 44 / .2); }
+.faq summary { min-height: 44px; display: flex; align-items: center; padding: .75rem 0; font-weight: 600; cursor: pointer; }
+.faq summary::before { content: "+"; margin-right: .6rem; color: var(--gold); font-weight: 700; }
+.faq details[open] summary::before { content: "−"; }
+.faq details p { margin: 0 0 1rem; }
+
+.contacts .button { margin-block: .5rem 1.5rem; }
+.map { display: block; width: 100%; height: 280px; border: 0; border-radius: var(--radius); }
+.map-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine-dark); }
+
+/* Закачена лента долу само на телефон. */
+.sticky-bar {
+  position: fixed; inset: auto 0 0 0; z-index: 50;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+  padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom));
+  background: rgb(251 246 239 / .96); box-shadow: 0 -2px 12px rgb(0 0 0 / .1);
+}
+body { padding-bottom: 72px; }
+@media (min-width: 768px) {
+  .sticky-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+
+.site-footer { padding: 2rem 1rem; background: var(--powder); text-align: center; }
 .contact-list { list-style: none; padding: 0; }
 .contact-list a {
   color: var(--wine-dark);
