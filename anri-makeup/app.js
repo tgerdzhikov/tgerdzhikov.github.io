@@ -65,29 +65,33 @@ function photo(p, w = 400, h = 300) {
     alt="${esc(p.alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
 }
 
+// Когато всички данни в карта още са „[да се уточни]“, вместо няколко жълти реда се показва един тих ред.
+const SOON = '<p class="soon">✦ Цена и подробности — скоро</p>';
+const allTbd = (...v) => v.every(x => x === TBD);
+
 // Обръщаща се карта: отпред снимка и име, отзад цена, продължителност и „Запиши час“.
 function renderServices(list) {
-  return list.map(s => `
+  return list.map(s => { const soon = allTbd(s.price, s.duration, s.includes); return `
     <li class="flip service" id="usluga-${esc(s.id)}">
       <div class="flip-inner">
         <div class="face flip-front">
           ${photo(s.photo)}
           <h3>${title(s.name)}</h3>
-          <p class="price price-front">${val(formatPrice(s.price))}</p>
+          ${soon ? SOON : `<p class="price price-front">${val(formatPrice(s.price))}</p>`}
           <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Детайли <span aria-hidden="true">↻</span></button>
         </div>
         <div class="face flip-back" id="back-${esc(s.id)}" inert>
           <h3>${title(s.name)}</h3>
-          <dl class="facts">
+          ${soon ? SOON : `<dl class="facts">
             <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
             <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
-          </dl>
+          </dl>`}
           ${timelineHtml(s.timeline)}
-          <a class="button primary book shine" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
+          <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
           <button type="button" class="flip-btn flip-back-btn"><span aria-hidden="true">←</span> Обратно</button>
         </div>
       </div>
-    </li>`).join("");
+    </li>`; }).join("");
 }
 
 function renderPortfolio(list = []) {
@@ -105,12 +109,12 @@ function renderCourses(list) {
   return list.map(c => `
     <li class="card course">
       <h3>${title(c.name)}</h3>
-      <dl class="facts">
+      ${allTbd(c.price, c.duration, c.nextDate) && typeof c.spotsLeft !== "number" ? SOON : `<dl class="facts">
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(c.price))}</dd></div>
         <div><dt>Продължителност</dt><dd>${val(c.duration)}</dd></div>
         <div><dt>Следваща дата</dt><dd>${val(formatDate(c.nextDate))}</dd></div>
         <div><dt>Места</dt><dd>${val(spotsText(c.spotsLeft, c.capacity))}</dd></div>
-      </dl>
+      </dl>`}
       ${timelineHtml(c.timeline)}
       ${signup(eventState({ date: c.nextDate, spotsLeft: c.spotsLeft }), "Попитай за курса", "secondary")}
     </li>`).join("");
@@ -184,8 +188,6 @@ function renderFaq(list) {
 }
 
 function render(data) {
-  const brideDay = document.getElementById("bride-day-list");
-  if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
@@ -365,125 +367,6 @@ function initGifts() {
   });
 }
 
-// „Двата пътя“: завеса се разделя (около 600 ms), после страницата е на секцията.
-function initCurtain() {
-  const curtain = document.querySelector(".curtain");
-  document.querySelectorAll(".paths a").forEach(link => {
-    link.addEventListener("click", e => {
-      if (reduceMotion.matches || !curtain?.animate) return; // обикновен преход към котвата
-      e.preventDefault();
-      const target = document.querySelector(link.hash);
-      const [left, right] = curtain.children;
-      const opts = { duration: 300, easing: "cubic-bezier(.6,0,.4,1)", fill: "forwards" };
-      curtain.classList.add("is-active");
-      left.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(0)" }], opts);
-      right.animate([{ transform: "translateX(100%)" }, { transform: "translateX(0)" }], opts).finished.then(() => {
-        const root = document.documentElement;
-        root.style.scrollBehavior = "auto";
-        target.scrollIntoView();
-        history.pushState(null, "", link.hash);
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        root.style.scrollBehavior = "";
-        left.animate([{ transform: "translateX(0)" }, { transform: "translateX(-100%)" }], opts);
-        return right.animate([{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], opts).finished;
-      }).then(() => curtain.classList.remove("is-active"));
-    });
-  });
-}
-
-// 3D наклон на „Следващо събитие“ след мишката или жироскопа (до 8°).
-function initTilt() {
-  const card = document.querySelector(".event.next");
-  if (!card) return;
-  const MAX = 8;
-  const set = (x, y) => { // x, y от -1 до 1
-    if (reduceMotion.matches) return;
-    card.style.setProperty("--rx", `${(-y * MAX).toFixed(2)}deg`);
-    card.style.setProperty("--ry", `${(x * MAX).toFixed(2)}deg`);
-  };
-  if (matchMedia("(pointer: fine)").matches) {
-    card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect();
-      set((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
-    });
-    card.addEventListener("pointerleave", () => set(0, 0));
-  } else if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
-    // Жироскоп без искане на разрешение (Android). На iPhone картата остава права.
-    const clamp = v => Math.max(-1, Math.min(1, v));
-    addEventListener("deviceorientation", e => {
-      if (e.gamma == null) return;
-      set(clamp(e.gamma / 30), clamp((e.beta - 45) / 30));
-    });
-  }
-}
-
-const desk3d = matchMedia("(min-width: 1024px) and (pointer: fine)");
-
-// Картите на услугите (само компютър с мишка): наклон към мишката до 8° и отблясък на мястото ѝ.
-function initServiceTilt() {
-  const list = document.getElementById("services-list");
-  if (!list || reduceMotion.matches || !desk3d.matches) return;
-  const MAX = 8;
-  let card = null, ev = null, queued = false;
-  const draw = () => {
-    queued = false;
-    if (!card || !ev) return;
-    const r = card.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-    card.style.setProperty("--rx", `${((.5 - y) * 2 * MAX).toFixed(2)}deg`);
-    card.style.setProperty("--ry", `${((x - .5) * 2 * MAX).toFixed(2)}deg`);
-    card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-    card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
-  };
-  const leave = c => { c.classList.remove("is-tilting"); ["--rx", "--ry"].forEach(p => c.style.removeProperty(p)); };
-  list.addEventListener("pointermove", e => {
-    const c = e.target.closest(".flip");
-    if (c !== card) { card && leave(card); card = c; card?.classList.add("is-tilting"); }
-    ev = e;
-    if (!queued) { queued = true; requestAnimationFrame(draw); }
-  });
-  list.addEventListener("pointerleave", () => { card && leave(card); card = null; });
-}
-
-// Секциите като слоеве — резервен вариант за браузъри без scroll-driven animations (същото като CSS „recede“).
-function initRecedeFallback() {
-  if (CSS.supports?.("(animation-timeline: view()) and (animation-range: entry)") || reduceMotion.matches || !desk3d.matches) return;
-  const secs = [...document.querySelectorAll("main > .section")];
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const vh = innerHeight;
-    for (const s of secs) {
-      const b = s.getBoundingClientRect().bottom, p = Math.min(1, Math.max(0, (vh - b) / vh)); // 0: долният ръб е долу на екрана, 1: горе
-      s.style.transform = p ? `perspective(1000px) translateZ(${(-64 * p).toFixed(1)}px)` : "";
-      s.style.filter = p ? `brightness(${(1 - .14 * p).toFixed(3)})` : "";
-    }
-  };
-  update();
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-}
-
-// Въртящата се 3D чаша (само компютър с мишка): 19 кадъра (0–180°) от Blender се сменят, докато началото излиза от екрана.
-// На телефон и при намалено движение остава статичният рендер — кадрите изобщо не се свалят.
-function initGlassSpin() {
-  const img = document.querySelector(".hero-glass img"), hero = document.querySelector(".hero");
-  if (!img || !hero || reduceMotion.matches || !desk3d.matches || navigator.connection?.saveData) return;
-  const N = 19, urls = Array.from({ length: N }, (_, i) => `images/glass-spin/glass-${String(i).padStart(2, "0")}.webp`);
-  const frames = urls.map(u => Object.assign(new Image(), { src: u }));
-  Promise.all(frames.map(f => f.decode())).then(() => {
-    img.closest("picture")?.querySelector("source")?.remove();
-    let cur = -1, queued = false;
-    const show = () => {
-      queued = false;
-      const end = hero.getBoundingClientRect().bottom + scrollY, p = Math.min(1, Math.max(0, scrollY / end));
-      const i = Math.round(p * (N - 1));
-      if (i !== cur) { cur = i; img.src = urls[i]; }
-    };
-    show();
-    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(show); } }, { passive: true });
-  }).catch(() => {}); // без кадри остава статичната чаша
-}
-
 // Броячът на местата отброява плавно до истинското число, когато картата се покаже.
 function initCounters() {
   if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
@@ -502,77 +385,6 @@ function initCounters() {
     });
   }, { threshold: 0.6 });
   document.querySelectorAll(".count[data-from]").forEach(el => io.observe(el));
-}
-
-// Златиста следа след курсора — само с мишка и без намалено движение.
-function initTrail() {
-  if (reduceMotion.matches || !matchMedia("(pointer: fine)").matches) return;
-  let last = 0;
-  addEventListener("pointermove", e => {
-    if (e.timeStamp - last < 40) return;
-    last = e.timeStamp;
-    const dot = document.createElement("span");
-    dot.className = "trail";
-    dot.setAttribute("aria-hidden", "true");
-    dot.style.translate = `${e.clientX}px ${e.clientY}px`;
-    document.body.append(dot);
-    dot.animate([{ opacity: .8, scale: 1 }, { opacity: 0, scale: .2 }], { duration: 700, easing: "ease-out" })
-      .finished.then(() => dot.remove());
-  }, { passive: true });
-}
-
-// Чашата-герой: отлита към малката чаша в лентата, докато началото излиза от екрана.
-// Движението е в CSS (scroll-timeline); тук само се мери накъде. Без поддръжка — резервен вариант със scroll събитие.
-function initHeroGlass() {
-  const wrap = document.querySelector(".hero-glass"), hero = document.querySelector(".hero");
-  const smallBox = document.querySelector(".wine-glass"), small = smallBox?.querySelector("svg");
-  if (!wrap || !hero || !small || reduceMotion.matches) return;
-  const big = wrap.querySelector("img"), root = document.documentElement.style;
-  const native = CSS.supports?.("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
-  let end = 1, fx = 0, fy = 0, fs = 1, fx1 = 0, fy1 = 0, dim = 1, queued = false;
-
-  function measure() {
-    const r = wrap.getBoundingClientRect(), t = small.getBoundingClientRect(), h = hero.getBoundingClientRect();
-    end = Math.max(1, Math.round(h.bottom + scrollY));
-    fx = t.left + t.width / 2 - (r.left + r.width / 2);
-    fy = t.top + t.height / 2 - (r.top + scrollY + r.height / 2 - end);
-    fs = t.height / r.height;
-    // 75%: още вътре в началото — най-ниско до долния му ръб, вече смалена до 35%
-    fx1 = fx * .6;
-    fy1 = Math.max(0, end - (r.top + scrollY + r.height / 2) - 24 - .35 * r.height / 2);
-    root.setProperty("--fly-x1", `${fx1.toFixed(1)}px`);
-    root.setProperty("--fly-y1", `${fy1.toFixed(1)}px`);
-    dim = isPhone.matches ? .15 : 1; // на телефон чашата минава под текста
-    root.setProperty("--fly-dim", String(dim));
-    root.setProperty("--fly-end", `${end}px`);
-    root.setProperty("--fly-x", `${fx.toFixed(1)}px`);
-    root.setProperty("--fly-y", `${fy.toFixed(1)}px`);
-    root.setProperty("--fly-s", fs.toFixed(3));
-    if (!native) update();
-  }
-  function update() {
-    queued = false;
-    const p = Math.min(1, Math.max(0, scrollY / end)), lerp = (a, b, t) => a + (b - a) * t;
-    let x, y, sc, rot;
-    if (p < .06) { x = 0; y = -18 * p / .06; sc = 1; rot = 12 * p / .4; } // кратък замах нагоре
-    else if (p < .75) { const t = (p - .06) / .69; x = fx1 * t; y = lerp(-18, fy1, t); sc = lerp(1, .35, (p) / .75); rot = p < .4 ? 12 * p / .4 : lerp(12, 6, (p - .4) / .35); }
-    else { const t = (p - .75) / .25; x = lerp(fx1, fx, t); y = lerp(fy1, fy, t); sc = lerp(.35, fs, t); rot = lerp(6, 0, t); }
-    big.style.translate = `${x}px ${y}px`;
-    big.style.rotate = `${rot}deg`;
-    big.style.scale = String(sc);
-    const op = p < .15 ? lerp(1, dim, p / .15) : p < .7 ? dim : p < .82 ? lerp(dim, 1, (p - .7) / .12) : p < .9 ? 1 : 1 - (p - .9) / .1;
-    big.style.opacity = String(op);
-    smallBox.style.opacity = String(p < .9 ? 0 : (p - .9) / .1);
-  }
-  measure();
-  document.fonts?.ready.then(measure);
-  addEventListener("resize", measure, { passive: true });
-  if (native) {
-    wrap.classList.add("is-ready");
-    smallBox.classList.add("is-ready");
-  } else {
-    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  }
 }
 
 // Голямата чаша: пада на място, полюшва се леко (затихващо махало); при натискане или посочване с мишка — отново.
@@ -596,14 +408,6 @@ function initWineSway() {
   glass.addEventListener("pointerdown", shake);
   glass.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") shake(); });
 
-  // Кацане: щом началото излезе нагоре, малката чаша в лентата се люшва (2 затихващи махания)
-  const hero = document.querySelector(".hero"), small = document.querySelector(".wine-glass svg");
-  if (hero && small && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting || e.boundingClientRect.bottom > 0) return;
-      small.animate([0, 11, -8, 5, -2, 0].map(d => ({ rotate: `${d}deg` })), { duration: 1100, easing: "ease-in-out" });
-    }).observe(hero);
-  }
 }
 
 // Четките до „Услуги за грим“: долитат веднъж, а после от всяка излита блясък (canvas, ~1.5 s, после спира).
@@ -741,14 +545,7 @@ if (window.ANRI) {
   initGroupForm();
   initFlipCards();
   initGifts();
-  initCurtain();
-  initTilt();
   initCounters();
-  initTrail();
-  initHeroGlass();
-  initGlassSpin();
-  initServiceTilt();
-  initRecedeFallback();
   initWineSway();
   initBrushes();
   initSignature();

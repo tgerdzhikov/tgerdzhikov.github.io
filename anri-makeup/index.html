@@ -61,9 +61,8 @@
 
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <!-- Чашата-герой: голям надпис ANRI и чаша вино (собствен 3D рендер от Blender, украса; скриптът е в _blender/anri-glass). При превъртане отлита към малката чаша долу; при натискане/посочване чашата се полюшва. -->
+      <!-- Чаша вино (собствен 3D рендер от Blender, украса; скриптът е в _blender/anri-glass). При натискане/посочване се полюшва. -->
       <div class="hero-visual" aria-hidden="true">
-        <span class="hero-word">ANRI</span>
         <div class="hero-glass"><div class="glass-bob">
           <picture>
             <source type="image/webp" srcset="images/glass-render-600.webp 600w, images/glass-render.webp 1200w" sizes="(min-width: 768px) 24rem, 28svh">
@@ -125,10 +124,6 @@
       </div>
       <ul id="services-list" class="cards"></ul>
 
-      <div class="bride-day">
-        <h3>Денят на една булка <small>(примерен ден)</small></h3>
-        <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
-      </div>
     </section>
 
     <section id="kursove" class="section" aria-labelledby="kursove-title">
@@ -283,20 +278,10 @@
     <div id="booking-body"></div>
   </dialog>
 
-  <!-- Чаша вино: пълни се според превъртането (украса) -->
-  <div class="wine-glass" aria-hidden="true">
-    <svg viewBox="0 0 40 64" width="40" height="64">
-      <defs><clipPath id="bowl"><path d="M6 4 H34 C34 22 28 30 20 30 C12 30 6 22 6 4 Z"/></clipPath></defs>
-      <g clip-path="url(#bowl)"><rect class="wine-fill" x="0" y="4" width="40" height="26"/></g>
-      <path d="M6 4 H34 C34 22 28 30 20 30 C12 30 6 22 6 4 Z M20 30 V54 M11 58 H29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </div>
 
-  <!-- Завеса при избор на път в началото -->
-  <div class="curtain" aria-hidden="true"><span></span><span></span></div>
 
   <nav class="sticky-bar" aria-label="Бързи действия">
-    <a class="button primary shine" href="#grim">Запиши час</a>
+    <a class="button primary" href="#grim">Запиши час</a>
     <a class="button secondary" href="tel:+359894737073">Обади се</a>
   </nav>
 </body>

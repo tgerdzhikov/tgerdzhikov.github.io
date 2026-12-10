@@ -139,14 +139,6 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .hero-visual { /* на телефон и двата бутона се виждат над долната лента */
   position: relative; display: grid; grid-template-rows: 100%; place-items: center; height: 36svh; min-height: 170px;
 }
-.hero-word {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-  font: 700 40vw/1 "Playfair Display", Georgia, serif; letter-spacing: -.02em; white-space: nowrap;
-  color: rgb(242 150 172 / .3); /* резервен вариант без text-stroke */
-}
-@supports (-webkit-text-stroke: 1px) {
-  .hero-word { color: transparent; -webkit-text-stroke: 1.2px rgb(236 208 143 / .75); } /* само фин златист контур */
-}
 .hero-glass { position: relative; height: 100%; pointer-events: none; }
 .glass-bob picture { display: contents; } /* картинката заема цялата височина */
 .glass-bob { height: 100%; transform-origin: 50% 100%; } /* пада на място и се сплесква леко */
@@ -161,7 +153,6 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   }
   .hero-text { grid-area: text; }
   .hero-visual { grid-area: visual; height: min(66svh, 32rem); }
-  .hero-word { font-size: min(22vw, 13rem); }
   .hero .paths { margin-inline: 0; }
 }
 .paths { display: grid; gap: .75rem; max-width: 40rem; margin-inline: auto; }
@@ -192,7 +183,6 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .grim-head {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 1rem;
   overflow-x: clip; /* четките долитат отстрани без хоризонтално превъртане */
-  perspective: 800px; /* за „изплуването“ на заглавието */
 }
 .grim-head .intro { grid-column: 1 / -1; }
 .brushes { display: flex; align-items: flex-end; gap: .4rem; }
@@ -352,6 +342,9 @@ body { padding-bottom: 72px; }
 .flip-front img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; flex: 1 0 auto; } /* ако гърбът е по-дълъг, снимката отпред расте вместо празно място */
 .flip-front h3 { margin: .5rem 1.25rem 0; color: var(--wine); }
 .flip-front .price-front { margin: 0 1.25rem; font-weight: 700; font-size: 1.1rem; }
+/* Един тих ред вместо няколко „[да се уточни]“ */
+.soon { margin: 0 0 .5rem; color: var(--wine); font-weight: 600; font-size: .95rem; }
+.flip-front .soon { margin: 0 1.25rem; }
 @media (max-width: 599px) { .flip-front img { aspect-ratio: 16 / 9; } }
 .flip-back { transform: rotateY(180deg); padding: 1.25rem; background: var(--cream); border: 1px solid rgb(184 146 74 / .5); }
 .flip-back h3 { margin: 0; color: var(--wine); }
@@ -366,12 +359,6 @@ body { padding-bottom: 72px; }
 .event > img {
   width: calc(100% + 2.5rem); max-width: none; margin: -1.25rem -1.25rem .25rem;
   aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .event.next {
-    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .2s ease-out;
-  }
 }
 
 /* --- Ваучери: подаръчни картички, които се отварят --- */
@@ -435,9 +422,6 @@ body { padding-bottom: 72px; }
 .fan img { width: 100%; height: 100%; object-fit: cover; }
 
 /* --- „Денят на една булка“ --- */
-.bride-day { margin-top: 2.5rem; }
-.bride-day h3 { color: var(--wine); margin: 0 0 1rem; }
-.bride-day small { font: 400 .9rem "Manrope", system-ui, sans-serif; color: rgb(42 26 31 / .7); }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; display: grid; gap: 1rem; }
 .timeline li { position: relative; }
 .timeline li::before { /* точка */
@@ -481,44 +465,8 @@ body { padding-bottom: 72px; }
 .timeline.compact li.before::after { bottom: -1.05rem; background: none; border-top: 0; border-left: 2px dashed var(--gold); height: auto; width: 0; }
 .timeline.compact .when { display: inline; min-width: 0; }
 
-/* --- Чаша вино-индикатор --- */
-.wine-glass {
-  position: fixed; z-index: 51; pointer-events: none; color: var(--gold);
-  left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); translate: -50% 0;
-}
-.wine-glass svg { width: 28px; height: 45px; transform-origin: 50% 100%; } /* люшка се на крачето */
-@media (min-width: 768px) {
-  .wine-glass { left: auto; right: 1.25rem; bottom: auto; top: 50%; translate: 0 -50%; }
-  .wine-glass svg { width: 40px; height: 64px; }
-}
-.wine-fill { fill: var(--wine); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.6); }
-
-/* --- Завеса --- */
-.curtain { position: fixed; inset: 0; z-index: 200; pointer-events: none; display: none; }
-.curtain.is-active { display: block; }
-.curtain span { position: absolute; top: 0; bottom: 0; width: 50.5%; }
-.curtain span:first-child { left: 0; background: var(--wine-dark); transform: translateX(-100%); }
-.curtain span:last-child { right: 0; background: var(--powder); transform: translateX(100%); }
-
-/* --- Блясък по „Запиши час“ веднъж на около 6 s --- */
-.shine { position: relative; overflow: hidden; isolation: isolate; }
-.shine::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%);
-  translate: -120% 0;
-}
-
-/* --- Златиста следа след курсора --- */
-.trail {
-  position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none;
-  width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
-  background: radial-gradient(circle, #f3d48a, var(--gold));
-}
-
 /* --- Движение само без намалено движение; без поддръжка всичко е видимо и статично --- */
 @media (prefers-reduced-motion: no-preference) {
-  .shine::after { animation: shine 6s ease-in-out 2s 10; }
-
   /* Вълната се люлее бавно (2 слоя, различна скорост); при първото превъртане се разлива и капе */
   .wave-back { animation: sway 11s ease-in-out infinite alternate; }
   .wave-front { animation: sway 8s ease-in-out -3s infinite alternate; }
@@ -536,29 +484,7 @@ body { padding-bottom: 72px; }
   /* Хронологията на гърба на картата се рисува, когато картата се обърне */
   .flip.is-flipped .timeline.compact li:not(:last-child)::after { animation: draw-v .45s ease-out both; animation-delay: calc(.35s + var(--i) * .15s); }
 
-  /* Чашата отлита към малката чаша долу; JS задава --fly-* и .is-ready */
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    .hero-glass.is-ready img { animation: glass-fly linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
-    .wine-glass.is-ready { animation: glass-take linear both; animation-timeline: scroll(root); animation-range: 0px var(--fly-end); }
-  }
-
   @supports (animation-timeline: view()) {
-    /* Чашата се пълни според превъртането */
-    .wine-fill { animation: fill-glass linear both; animation-timeline: scroll(root); }
-
-    /* „Влез вътре“: снимката се приближава като камера */
-
-    /* Мазка с четка: само Услуги за грим, Вечерите, Ваучерите и За Франческа */
-    :is(#grim, #vecheri, #vaucheri, #za-franceska) {
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 28C25 12 52 26 80 14s62-10 88 2c12 5 22 2 32-4v80c-18 8-40-2-62 6s-58 8-84-2C30 92 14 88 0 76Z'/%3E%3C/svg%3E"), linear-gradient(#000 0 0);
-      mask-repeat: no-repeat; mask-position: left center, center;
-      animation: brush linear both; animation-timeline: view(); animation-range: cover 0% cover 55vh;
-    }
-
-    /* Дълбочина на главите: изплуват към посетителя */
-    .section { perspective: 800px; }
-    .section h2 { animation: rise ease-out both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-
     /* Ветрилото се разтваря при превъртане */
     .fan li { animation: fan-open linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
 
@@ -568,26 +494,6 @@ body { padding-bottom: 72px; }
   }
 }
 
-@keyframes shine { 0%, 85% { translate: -120% 0; } 100% { translate: 120% 0; } }
-/* До 75% чашата остава в началото (смалява се и се накланя), после малка отлита до лентата */
-@keyframes glass-fly {
-  0% { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
-  15% { opacity: var(--fly-dim); } /* на телефон минава под текста — по-прозрачна, за да не пречи */
-  40% { rotate: 12deg; }
-  70% { opacity: var(--fly-dim); }
-  6% { translate: 0 -18px; } /* кратък замах нагоре преди тръгване */
-  75% { translate: var(--fly-x1) var(--fly-y1); rotate: 6deg; scale: .35; }
-  82%, 90% { opacity: 1; }
-  100% { translate: var(--fly-x) var(--fly-y); rotate: 0deg; scale: var(--fly-s); opacity: 0; }
-}
-@keyframes glass-take { 0%, 90% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes fill-glass { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes brush {
-  from { mask-size: 0% 130%, 0% 0%; }
-  70% { mask-size: 260% 190%, 0% 0%; }
-  to { mask-size: 260% 190%, 100% 100%; }
-}
-@keyframes rise { from { transform: translateZ(-240px) rotateX(30deg); opacity: .2; } to { transform: none; opacity: 1; } }
 @keyframes fan-open { from { rotate: 0deg; } }
 @keyframes draw { from { scale: 1 0; } }
 @keyframes sway { from { translate: 0 0; } to { translate: -25% 0; } }
@@ -605,7 +511,7 @@ body { padding-bottom: 72px; }
 
 /* ================= Компютър (≥1024px): по-широко съдържание и асиметрични оформления ================= */
 /* Под 1024px нищо от това не се вижда — телефонът и таблетът остават същите. */
-.course-collage, .about-photo, .faq-aside, .edge-decor, .bride-day .timeline img { display: none; }
+.course-collage, .about-photo, .faq-aside, .edge-decor { display: none; }
 
 @media (min-width: 1024px) {
   /* Съдържанието е до 76rem (~1220px) + полета; --sbw е ширината на лентата за превъртане (от JS) */
@@ -618,17 +524,6 @@ body { padding-bottom: 72px; }
   /* Четките: по-големи (полетът е по-широк в JS) */
   .brush { height: 88px; }
   .brushes { gap: .6rem; }
-
-  /* „Денят на една булка“: лента през цялата ширина, снимка над всяка стъпка */
-  .bride-day { margin: 4rem calc(-1 * var(--edge)) 0; padding: 3rem var(--edge) 3.5rem; background: var(--band); }
-  .bride-day h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
-  .bride-day .timeline { padding-top: 0; }
-  .bride-day .timeline img {
-    display: block; width: 100%; height: 15rem; object-fit: cover; margin-bottom: 2.75rem;
-    border-radius: 12px; box-shadow: 0 10px 24px rgb(74 15 29 / .18);
-  }
-  .bride-day .timeline li::before { top: 16rem; box-shadow: 0 0 0 3px var(--band); }
-  .bride-day .timeline li:not(:last-child)::after { top: calc(16.4rem - 1px); }
 
   /* Курсове: картата вляво, колаж вдясно */
   #kursove { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; column-gap: 5rem; }
@@ -699,17 +594,10 @@ body { padding-bottom: 72px; }
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .course-collage img { animation: drift linear both; animation-timeline: --collage; }
     .edge-decor span { animation: drift linear both; animation-timeline: view(); }
-    /* Винената секция: мазката е по-широка от екрана от самото начало — вълната и фонът стигат до двата края */
-    #vecheri { animation-name: brush-wide; mask-position: center, center; }
     /* Ветрилото се разтваря още докато секцията влиза; напълно отворено, щом заглавието стигне горе */
     #portfolio { view-timeline: --portfolio; }
     .fan li { animation-timeline: --portfolio; animation-range: entry 0% entry 85%; }
   }
-}
-@keyframes brush-wide {
-  from { mask-size: 160% 110%, 0% 0%; } /* горният ръб е вълна през цялата ширина */
-  70% { mask-size: 260% 190%, 0% 0%; }
-  to { mask-size: 260% 190%, 100% 100%; }
 }
 @keyframes drift { from { translate: 0 var(--d); } to { translate: 0 calc(var(--d) * -1); } }
 
@@ -717,31 +605,6 @@ body { padding-bottom: 72px; }
    Повече 3D на компютър с мишка (≥1024px, pointer: fine). Телефонът и таблетът не се променят.
    ========================================================= */
 @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  /* Секциите като слоеве: щом следващата влиза отдолу, предишната се отдалечава назад и леко потъмнява */
-  main > .section { transform-origin: 50% 100%; }
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    main > .section { animation: recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-    :is(#grim, #vaucheri, #za-franceska) {
-      animation-name: brush, recede; animation-timeline: view(), view(); animation-range: cover 0% cover 55vh, exit 0% exit 100%;
-    }
-    #vecheri { animation-name: brush-wide, recede; animation-timeline: view(), view(); animation-range: cover 0% cover 55vh, exit 0% exit 100%; }
-  }
-
-  /* Картите на услугите: наклон към мишката (до 8°) и отблясък, който я следва */
-  #services-list .flip {
-    position: relative;
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform .25s ease-out;
-  }
-  #services-list .flip::after {
-    content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); pointer-events: none;
-    transform: translateZ(1px); /* над обръщащите се страни (3D) */
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .7), rgb(255 255 255 / .25) 22%, rgb(255 255 255 / 0) 50%);
-    opacity: 0; transition: opacity .3s;
-  }
-  #services-list .flip.is-tilting { transition: transform .08s linear; }
-  #services-list .flip.is-tilting::after { opacity: 1; }
-
   /* Ваучерите: при посочване панделката се развързва от възела навън, а капакът се повдига в 3D */
   .gift-ribbon {
     mask-image: radial-gradient(circle at 50% 50%, transparent var(--untie), #000 calc(var(--untie) + 1px));
@@ -762,4 +625,3 @@ body { padding-bottom: 72px; }
   }
 }
 @property --untie { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
-@keyframes recede { to { transform: perspective(1000px) translateZ(-64px); filter: brightness(.86); } }

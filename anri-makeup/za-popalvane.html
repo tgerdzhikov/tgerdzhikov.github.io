@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>За попълване — Anri Makeup | Art & Wine (демо)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js"></script>
+  <style>
+    .todo { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    .todo h1 { margin: 0 0 .5rem; color: var(--wine); }
+    .todo h2 { margin: 2rem 0 .75rem; color: var(--wine); font-size: 1.4rem; }
+    .todo ul { margin: 0; padding-left: 1.25rem; display: grid; gap: .5rem; }
+    .todo li > strong { display: block; }
+    .todo li ul { margin-top: .25rem; gap: .15rem; font-size: .95rem; }
+    .todo .total { font-weight: 700; }
+    .todo .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <p class="demo-banner">
+    Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на Anri Makeup | Art &amp; Wine.
+  </p>
+  <main class="todo">
+    <a class="back" href="index.html">← Към сайта</a>
+    <h1>Какво остава да се попълни</h1>
+    <p>Тази страница е за Франческа. Тя събира автоматично всичко, което в сайта още е „[да се уточни]“. Когато я отвориш пак, виждаш само онова, което още липсва.</p>
+    <p class="total" id="total"></p>
+    <div id="list"></div>
+  </main>
+  <script>
+    "use strict";
+    const T = "[да се уточни]";
+    const FIELD = { price: "Цена", duration: "Продължителност", includes: "Включва", nextDate: "Следваща дата", date: "Дата", time: "Час",
+      place: "Място", a: "Отговор", when: "Кога", what: "Какво", capacity: "Брой места", spotsLeft: "Свободни места" };
+    // Секциите са в реда на сайта; name е полето със заглавието на елемента.
+    const SECTIONS = [
+      ["services", "Услуги", "name"],
+      ["courses", "Курсове", "name"],
+      ["events", "Вечери Art & Wine", "title"],
+      ["faq", "Въпроси и отговори", "q"]
+    ];
+
+    // Връща списък от думи „какво липсва“ за един елемент (рекурсивно, и в „Как протича“).
+    function missing(item, prefix = "") {
+      const out = [];
+      for (const [key, v] of Object.entries(item)) {
+        if (key === "photo") continue;
+        if (Array.isArray(v)) {
+          v.forEach(t => out.push(...missing(t, `Как протича — „${t.what || t.when}“: `)));
+        } else if (typeof v === "string" && v.includes(T)) {
+          out.push(prefix + (FIELD[key] || key) + (v === T ? "" : ` (${v})`));
+        } else if (v === null && (key === "capacity" || key === "spotsLeft")) {
+          out.push(prefix + FIELD[key]);
+        }
+      }
+      return out;
+    }
+
+    const list = document.getElementById("list");
+    let total = 0;
+    for (const [key, label, nameKey] of SECTIONS) {
+      const rows = (window.ANRI[key] || []).map(item => [item[nameKey], missing(item)]).filter(([, m]) => m.length);
+      if (!rows.length) continue;
+      const h2 = document.createElement("h2"), ul = document.createElement("ul");
+      h2.textContent = label;
+      for (const [name, m] of rows) {
+        total += m.length;
+        const li = document.createElement("li"), strong = document.createElement("strong"), inner = document.createElement("ul");
+        strong.textContent = name;
+        m.forEach(text => inner.append(Object.assign(document.createElement("li"), { textContent: text })));
+        li.append(strong, inner);
+        ul.append(li);
+      }
+      list.append(h2, ul);
+    }
+    document.getElementById("total").textContent = total ? `Общо за попълване: ${total}` : "Всичко от данните е попълнено. 🎉";
+  </script>
+</body>
+</html>
