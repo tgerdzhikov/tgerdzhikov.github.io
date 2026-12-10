@@ -48,12 +48,12 @@ function renderServices(list) {
         <div class="face flip-front">
           ${photo(s.photo)}
           <h3>${esc(s.name)}</h3>
-          <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Цена и детайли <span aria-hidden="true">↻</span></button>
+          <p class="price price-front">${val(formatPrice(s.price))}</p>
+          <button type="button" class="flip-btn" aria-expanded="false" aria-controls="back-${esc(s.id)}">Детайли <span aria-hidden="true">↻</span></button>
         </div>
         <div class="face flip-back" id="back-${esc(s.id)}" inert>
           <h3>${esc(s.name)}</h3>
           <dl class="facts">
-            <div><dt>Цена</dt><dd class="price">${val(formatPrice(s.price))}</dd></div>
             <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
             <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
           </dl>
@@ -271,6 +271,18 @@ function initBooking() {
     e.preventDefault();
     openBooking(btn.dataset.service);
   });
+  // Затваряне при клик върху фона и там, където няма closedby (Safari):
+  // натискането и пускането трябва да са извън прозореца, за да не се затваря при влачене.
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const dialog = document.getElementById("booking");
+    const outside = e => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e); });
+    dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e)) dialog.close(); pressedOutside = false; });
+  }
   // Резервен вариант за браузъри без command/commandfor.
   if (!("commandForElement" in HTMLButtonElement.prototype)) {
     document.querySelector("#booking .close")?.addEventListener("click", () => document.getElementById("booking").close());

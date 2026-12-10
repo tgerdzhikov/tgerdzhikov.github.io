@@ -19,3 +19,12 @@
 | Портфолио 3 | Denisa Rama | https://unsplash.com/photos/a-makeup-brush-with-scattered-coral-powder-BuPHrr4rbR0 |
 | Портфолио 4 | Kate Laine | https://unsplash.com/photos/a-close-up-of-a-makeup-brush-on-a-black-background-6ZXJFyTCZ_w |
 | Портфолио 5 | Ranmali Kirinde | https://unsplash.com/photos/assortment-of-makeup-palettes-and-products-on-a-table-5JvL0u4gjko |
+
+## Шрифтове
+
+Локални копии в `fonts/` (woff2, variable), свалени от Google Fonts на 10.12.2026. Не се зарежда нищо от fonts.googleapis.com.
+
+| Файл | Шрифт | Лиценз |
+|------|-------|--------|
+| manrope-cyrillic.woff2, manrope-latin.woff2 | Manrope (Mikhail Sharanda) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Manrope/license |
+| playfair-display-cyrillic.woff2, playfair-display-latin.woff2 | Playfair Display (Claus Eggers Sørensen) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Playfair+Display/license |
