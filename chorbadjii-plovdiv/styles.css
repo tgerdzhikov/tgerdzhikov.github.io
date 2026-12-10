@@ -462,10 +462,20 @@ small, .small { font-size: 0.875rem; }
   .back, .flipped .front { position: absolute; inset: 0 0 auto; visibility: hidden; }
   .flipped .back { position: static; visibility: visible; }
   @media (prefers-reduced-motion: no-preference) {
-    /* Плоско „обръщане“ (без 3D): картата се свива до линия и се разгъва от другата страна */
-    .face { transition: scale 0.18s ease-in, visibility 0s 0.18s; }
-    .back, .flipped .front { scale: 0 1; }
-    .flipped .back, .flip:not(.flipped) .front { scale: 1; transition: scale 0.18s ease-out 0.18s, visibility 0s; }
+    /* Истинско 3D обръщане около вертикалната ос, като физическа карта.
+       Двете лица се въртят заедно; гърбът на всяко е невидим. */
+    /* Перспективата е на всяко лице поотделно (от неговия център), а не на цялата карта */
+    .face {
+      backface-visibility: hidden;
+      /* Гледаме от горната част на картата: дългият списък не се изкривява там, където се чете */
+      transform-origin: 50% 8rem;
+      transform: perspective(60rem) rotateY(0deg);
+      transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s 0.6s;
+    }
+    .back { transform: perspective(60rem) rotateY(180deg); }
+    .flipped .front { transform: perspective(60rem) rotateY(-180deg); }
+    .flipped .back { transform: perspective(60rem) rotateY(0deg); }
+    .flipped .back, .flip:not(.flipped) .front { transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), visibility 0s; }
   }
 }
 
@@ -678,10 +688,12 @@ details[open] > summary::before { rotate: 45deg; }
       &::before { content: counter(yrs) / ""; }
       .n { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
-    .chapter-card {
-      animation: rise-in linear both;
+    /* Главите идват отдалеч, наклонени назад, и „лягат“ на място (3D, само transform и opacity) */
+    :is(.chapter-card, .atmo-text, .menu > :is(.eyebrow, h2, p), .finale > :is(.eyebrow, h2, p)) {
+      transform-origin: 50% 100%;
+      animation: depth-in linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 40%;
+      animation-range: entry 5% cover 35%;
     }
 
     /* Атмосферата: снимките се плъзгат, афишът изскача */
@@ -722,6 +734,10 @@ details[open] > summary::before { rotate: 45deg; }
 @keyframes skewer-fill { from { translate: 0 -100%; } }
 @keyframes plx { from { translate: 0 -10%; } to { translate: 0 10%; } }
 @keyframes count-up { from { --yrs: 0; } to { --yrs: 15; } }
+@keyframes depth-in {
+  from { opacity: 0; transform: perspective(50rem) translate3d(0, 2rem, -12rem) rotateX(35deg); }
+  to { opacity: 1; transform: perspective(50rem) translate3d(0, 0, 0) rotateX(0deg); }
+}
 @keyframes rise-in { from { opacity: 0; translate: 0 3rem; } }
 @keyframes from-left { from { opacity: 0; translate: -40% 0; } }
 @keyframes from-right { from { opacity: 0; translate: 40% 0; } }
