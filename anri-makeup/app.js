@@ -433,6 +433,21 @@ function initStickyBar() {
   new IntersectionObserver(([e]) => bar.classList.toggle("is-hidden", e.isIntersecting)).observe(hero);
 }
 
+// Менюто в хедъра подчертава секцията, която е на екрана.
+function initNavSpy() {
+  if (!("IntersectionObserver" in window)) return;
+  const links = new Map();
+  document.querySelectorAll('.site-header nav a[href^="#"]').forEach(a => links.set(a.getAttribute("href").slice(1), a));
+  if (!links.size) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    const a = links.get(e.target.id);
+    if (!a) return;
+    if (e.isIntersecting) { links.forEach(l => l.removeAttribute("aria-current")); a.setAttribute("aria-current", "true"); }
+    else if (a.getAttribute("aria-current")) a.removeAttribute("aria-current");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+}
+
 function initHeroVideo() {
   const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
   const v = ANRI.media?.nachalo;
@@ -572,6 +587,7 @@ if (window.ANRI) {
   initDialogs();
   initHeroVideo();
   initStickyBar();
+  initNavSpy();
   initGroupForm();
   initSheet();
   initCompare();

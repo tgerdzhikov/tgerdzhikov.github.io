@@ -712,12 +712,12 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
 .hero-me .script { display: block; width: fit-content; margin: .15rem auto 0; rotate: -3deg; white-space: nowrap; font-size: 1.6rem; }
 .script-note { margin: 0 0 -.5rem; font: 2.25rem/1.2 "Marck Script", cursive; color: #ecd08f; rotate: -3deg; }
 
-/* --- Само на компютър (≥1024px): фино вертикално меню отстрани; хоризонталното остава за таблет --- */
+/* --- Компютър (≥1024px): хоризонтално меню в хедъра, ясно като бутони, но по-тихо от „Обади се“ --- */
 @media (min-width: 1024px) {
-  .site-header nav { position: fixed; right: var(--menu-gap); width: var(--menu-w); top: 50%; translate: 0 -50%; z-index: 20; padding: .5rem 0; border-radius: 999px; background: rgb(251 246 239 / .88); box-shadow: 0 2px 12px rgb(74 15 29 / .12); }
-  .site-header nav ul { flex-direction: column; gap: 0; }
-  .site-header nav a { writing-mode: vertical-rl; min-width: 44px; min-height: 5.5rem; justify-content: center; padding: .6rem 0; font-variant-caps: all-small-caps; letter-spacing: .25em; font-size: 1rem; color: var(--wine); }
-  .site-header nav a:hover, .site-header nav a:focus-visible { color: var(--gold-ink); }
+  .site-header nav ul { gap: .25rem; }
+  .site-header nav a { min-height: 44px; padding: 0 1rem; border-radius: 999px; font-size: 1rem; font-weight: 600; color: var(--wine); transition: background-color .2s, color .2s; }
+  .site-header nav a:hover, .site-header nav a:focus-visible { background: rgb(110 26 44 / .1); }
+  .site-header nav a:is([aria-current="true"], [aria-current="page"]) { background: rgb(184 146 74 / .22); box-shadow: inset 0 -3px 0 var(--gold); }
 }
 
 /* --- „Как протича“ на телефон/таблет: плъзгане встрани (scroll-snap), следващата стъпка се подава --- */
@@ -729,7 +729,5 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
   .step h3 { margin-top: .35rem; }
 }
 
-/* Етикетът „Коледни ваучери“ не се застъпва с вертикалното меню (≥1024px) */
-@media (min-width: 1024px) { :root { --menu-w: 44px; --menu-gap: .75rem; } .voucher-tag { right: calc(var(--menu-gap) + var(--menu-w) + 24px); } }
 /* Двуредови заглавия на телефон: повече въздух между редовете */
 @media (max-width: 767.98px) { h2.ed .ed-b, h1.ed .ed-b { margin-top: 0; } }
