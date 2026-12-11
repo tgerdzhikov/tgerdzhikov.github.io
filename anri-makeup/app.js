@@ -1,6 +1,13 @@
 // Рисува секциите от window.ANRI (data.js).
 "use strict";
 
+// Винаги започва от началото; при нарочна котва (#grim …) отива там. Браузърът иначе помни позицията на превъртане.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (!location.hash) {
+  window.scrollTo({ top: 0, behavior: "instant" });
+  addEventListener("load", () => { if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" }); }, { once: true });
+}
+
 const TBD = "[да се уточни]";
 
 // Цена: число → "85 €"; текст (напр. "[да се уточни]") остава както е, без "€".
