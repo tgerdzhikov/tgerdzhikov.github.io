@@ -448,6 +448,15 @@ function initNavSpy() {
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
+// Закрепеният хедър (≥1024px) се смалява, щом страницата се превърти.
+function initHeaderShrink() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 function initHeroVideo() {
   const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
   const v = ANRI.media?.nachalo;
@@ -588,6 +597,7 @@ if (window.ANRI) {
   initHeroVideo();
   initStickyBar();
   initNavSpy();
+  initHeaderShrink();
   initGroupForm();
   initSheet();
   initCompare();

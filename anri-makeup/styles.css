@@ -731,3 +731,15 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
 
 /* Двуредови заглавия на телефон: повече въздух между редовете */
 @media (max-width: 767.98px) { h2.ed .ed-b, h1.ed .ed-b { margin-top: 0; } }
+
+/* --- Компютър (≥1024px): закрепен хедър, който се смалява при превъртане; банерът отгоре не е закрепен --- */
+@media (min-width: 1024px) {
+  .site-header { position: sticky; top: 0; z-index: 30; transition: padding .25s ease, background-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease; }
+  .site-header .logo { transition: width .25s ease, height .25s ease; }
+  .site-header.is-scrolled { padding-block: .25rem; background: rgb(251 246 239 / .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 2px 14px rgb(74 15 29 / .12); }
+  .site-header.is-scrolled .logo { width: 1.75rem; height: 1.75rem; }
+  main section[id], main [id].section { scroll-margin-top: 5rem; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .site-header, .site-header .logo { transition: none; }
+}
