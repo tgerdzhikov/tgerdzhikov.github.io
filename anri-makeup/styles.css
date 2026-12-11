@@ -563,7 +563,6 @@ body { padding-bottom: 72px; }
 @property --untie { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 
 /* --- Нови секции (план v2, задача 2) --- */
-.about-photo { width: min(100%, 22rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); margin: 0 0 1rem; }
 .zapisvane { text-align: center; }
 .zapisvane .intro { max-width: 36rem; margin-inline: auto; }
 .zapisvane .button { min-height: 56px; padding-inline: 2.5rem; }
@@ -601,3 +600,21 @@ body { padding-bottom: 72px; }
   .signature.is-signing span { animation: sign 2.2s cubic-bezier(.45,.05,.35,1) both; }
   @keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
 }
+
+/* --- Начало: малък кръгъл портрет над заглавието --- */
+.hero-me { display: flex; align-items: center; gap: .75rem; margin: 0; max-width: 20rem; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+.hero-me-img { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 2px solid #ecd08f; }
+
+/* --- Здравей, аз съм Франческа: карта „човекът зад марката“ --- */
+@media (max-width: 1023px) {
+  #za-franceska { display: grid; gap: .5rem; overflow: clip; }
+  .about-photo { order: -1; width: calc(100% + 2rem); max-width: none; aspect-ratio: 4 / 5; margin: -3rem -1rem .75rem; border-radius: 0; object-position: 50% 25%; } /* на телефон — портрет отгоре, на цяла ширина */
+  #za-franceska h2 { margin-top: .5rem; }
+}
+
+/* --- Лист с подробности: описание и „Резултати“ --- */
+.svc-about { margin: 0 0 .75rem; }
+.results-title { margin: 1rem 0 .5rem; font-size: 1.1rem; color: var(--wine); }
+.results { display: flex; gap: .5rem; margin: 0; padding: 0 0 .5rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+.results li { flex: 0 0 9rem; scroll-snap-align: start; border-radius: .75rem; overflow: hidden; }
+.results img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }

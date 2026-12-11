@@ -92,11 +92,14 @@ function sheetHtml(s) {
   const soon = allTbd(s.price, s.duration, s.includes);
   return `
     <h3 id="sheet-title">${title(s.name)}</h3>
+    ${s.about ? `<p class="svc-about">${esc(s.about)}</p>` : ""}
     ${soon ? SOON : `<dl class="facts">
       <div><dt>Цена</dt><dd>${val(formatPrice(s.price))}</dd></div>
       <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
       <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
     </dl>`}
+    ${s.results?.length ? `<h4 class="results-title">Резултати</h4>
+    <ul class="results" tabindex="0" aria-label="Резултати — плъзни настрани">${s.results.map(p => `<li>${pic(p, 240, 320, { sizes: "9rem" })}</li>`).join("")}</ul>` : ""}
     ${timelineHtml(s.timeline)}
     <div class="sheet-actions">
       <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>

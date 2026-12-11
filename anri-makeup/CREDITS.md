@@ -42,3 +42,13 @@
 ## Собствени 3D рендери (без чужди снимки)
 
 - `images/glass-render*.{webp,png}` и `images/glass-spin/glass-00…35.webp` — чаша вино, моделирана и рендерирана в Blender (Cycles) от скрипта в `_blender/anri-glass/`. Златното „A“ на въртящите се кадри е изписано с шрифта Playfair Display (SIL Open Font License 1.1, вж. по-горе).
+
+## Нови примерни снимки (12.2026) — „Резултати“ и портрет
+
+Временно са копия на вече кредитираните снимки по-горе (същите автори и лиценз), за да работи оформлението:
+
+- `franceska.jpg` — временно същата снимка като `vecheren.jpg` (Unsplash). **Трябва да се замени с усмихнат портрет на Франческа** (виж README-smqna-snimki.md).
+- `bulchinski-1…3` — `bulchinski`, `portfolio-1`, `portfolio-5`.
+- `vecheren-1…3` — `vecheren`, `portfolio-4`, `portfolio-3`.
+- `povod-1…3` — `povod`, `grim-i-vino`, `risuvane-i-vino`.
+- `proben-1…3` — `proben`, `kurs`, `portfolio-2`.
