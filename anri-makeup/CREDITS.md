@@ -45,13 +45,14 @@
 
 ## Портрет и „Резултати“ (11.12.2026, подбрани от Тихомир)
 
-Свалени от images.unsplash.com, лиценз Unsplash (безплатен). Авторите са на страниците. `bulchinski-3` е пропуснат (поглед отзад, не показва грима).
+Свалени от images.unsplash.com, лиценз Unsplash (безплатен). Авторите са на страниците. Черно-белите снимки са заменени с цветни; `proben-3` (черно-бяла) е пропусната.
 
 | Файл | Страница |
 |---|---|
 | `images/media/franceska.jpg` | https://unsplash.com/photos/smiling-woman-at-wooden-table-Ll9YOG20UFI |
-| `images/media/bulchinski-1.jpg` | https://unsplash.com/photos/smiling-woman-in-a-beautiful-lace-veil-SjedYoLGMIQ |
-| `images/media/bulchinski-2.jpg` | https://unsplash.com/photos/smiling-bride-in-a-veil-holding-a-bouquet-outdoors-DyaIiFHttH4 |
+| `images/media/bulchinski-1.jpg` | https://unsplash.com/photos/woman-holding-glower-kZ6KJLSKGDQ |
+| `images/media/bulchinski-2.jpg` | https://unsplash.com/photos/bride-holding-red-and-white-bouquet-V9OSJfg2MjE |
+| `images/media/bulchinski-3.jpg` | https://unsplash.com/photos/a-bride-smiles-while-wearing-a-veil-and-jewelry-JtCGJ_YMWGo |
 | `images/media/bulchinski-4.jpg` | https://unsplash.com/photos/woman-wearing-white-wedding-veil-__kW-2LA1cM |
 | `images/media/vecheren-1.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-vsWy6nchcOs |
 | `images/media/vecheren-2.jpg` | https://unsplash.com/photos/woman-with-pink-lipstick-and-black-mascara-LZ0wreHld90 |
@@ -63,5 +64,4 @@
 | `images/media/povod-4.jpg` | https://unsplash.com/photos/woman-with-brown-eyes-and-brown-hair-IU-qCwVJuR4 |
 | `images/media/proben-1.jpg` | https://unsplash.com/photos/woman-getting-lips-applied-with-lipstick-YGmk9UZMdZg |
 | `images/media/proben-2.jpg` | https://unsplash.com/photos/woman-smiling-while-applying-eyelashes-with-a-brush-24x4t3pFvUk |
-| `images/media/proben-3.jpg` | https://unsplash.com/photos/a-woman-is-putting-makeup-on-her-face-xwaQ6FFqmLQ |
 | `images/media/proben-4.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-7tz7I7naQ8c |
