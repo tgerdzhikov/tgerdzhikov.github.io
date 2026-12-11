@@ -43,12 +43,25 @@
 
 - `images/glass-render*.{webp,png}` и `images/glass-spin/glass-00…35.webp` — чаша вино, моделирана и рендерирана в Blender (Cycles) от скрипта в `_blender/anri-glass/`. Златното „A“ на въртящите се кадри е изписано с шрифта Playfair Display (SIL Open Font License 1.1, вж. по-горе).
 
-## Нови примерни снимки (12.2026) — „Резултати“ и портрет
+## Портрет и „Резултати“ (11.12.2026, подбрани от Тихомир)
 
-Временно са копия на вече кредитираните снимки по-горе (същите автори и лиценз), за да работи оформлението:
+Свалени от images.unsplash.com, лиценз Unsplash (безплатен). Авторите са на страниците. `bulchinski-3` е пропуснат (поглед отзад, не показва грима).
 
-- `franceska.jpg` — временно същата снимка като `vecheren.jpg` (Unsplash). **Трябва да се замени с усмихнат портрет на Франческа** (виж README-smqna-snimki.md).
-- `bulchinski-1…3` — `bulchinski`, `portfolio-1`, `portfolio-5`.
-- `vecheren-1…3` — `vecheren`, `portfolio-4`, `portfolio-3`.
-- `povod-1…3` — `povod`, `grim-i-vino`, `risuvane-i-vino`.
-- `proben-1…3` — `proben`, `kurs`, `portfolio-2`.
+| Файл | Страница |
+|---|---|
+| `images/media/franceska.jpg` | https://unsplash.com/photos/smiling-woman-at-wooden-table-Ll9YOG20UFI |
+| `images/media/bulchinski-1.jpg` | https://unsplash.com/photos/smiling-woman-in-a-beautiful-lace-veil-SjedYoLGMIQ |
+| `images/media/bulchinski-2.jpg` | https://unsplash.com/photos/smiling-bride-in-a-veil-holding-a-bouquet-outdoors-DyaIiFHttH4 |
+| `images/media/bulchinski-4.jpg` | https://unsplash.com/photos/woman-wearing-white-wedding-veil-__kW-2LA1cM |
+| `images/media/vecheren-1.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-vsWy6nchcOs |
+| `images/media/vecheren-2.jpg` | https://unsplash.com/photos/woman-with-pink-lipstick-and-black-mascara-LZ0wreHld90 |
+| `images/media/vecheren-3.jpg` | https://unsplash.com/photos/a-woman-poses-showing-her-makeup-K5Pikveu4ds |
+| `images/media/vecheren-4.jpg` | https://unsplash.com/photos/woman-in-silver-and-diamond-studded-earring-mYgdvfL9uDo |
+| `images/media/povod-1.jpg` | https://unsplash.com/photos/a-beautiful-young-woman-posing-for-a-picture-Zscl2b_wrCU |
+| `images/media/povod-2.jpg` | https://unsplash.com/photos/a-woman-with-a-pink-make-up-posing-for-a-picture-NNScqi_QYYU |
+| `images/media/povod-3.jpg` | https://unsplash.com/photos/a-close-up-of-a-womans-face-with-makeup-KIBfEAXNT6k |
+| `images/media/povod-4.jpg` | https://unsplash.com/photos/woman-with-brown-eyes-and-brown-hair-IU-qCwVJuR4 |
+| `images/media/proben-1.jpg` | https://unsplash.com/photos/woman-getting-lips-applied-with-lipstick-YGmk9UZMdZg |
+| `images/media/proben-2.jpg` | https://unsplash.com/photos/woman-smiling-while-applying-eyelashes-with-a-brush-24x4t3pFvUk |
+| `images/media/proben-3.jpg` | https://unsplash.com/photos/a-woman-is-putting-makeup-on-her-face-xwaQ6FFqmLQ |
+| `images/media/proben-4.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-7tz7I7naQ8c |
