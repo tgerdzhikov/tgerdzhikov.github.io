@@ -709,7 +709,7 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
 
 /* --- Ръкописни акценти (Marck Script, златисти) --- */
 .script { font-family: "Marck Script", cursive; font-weight: 400; font-size: 1.5em; line-height: 1; color: #ecd08f; }
-.hero-me .script { display: inline-block; rotate: -4deg; margin-inline: .1em; }
+.hero-me .script { display: block; width: fit-content; margin: .15rem auto 0; rotate: -3deg; white-space: nowrap; font-size: 1.6rem; }
 .script-note { margin: 0 0 -.5rem; font: 2.25rem/1.2 "Marck Script", cursive; color: #ecd08f; rotate: -3deg; }
 
 /* --- Само на компютър (≥1024px): фино вертикално меню отстрани; хоризонталното остава за таблет --- */
@@ -728,3 +728,8 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
   .step img { aspect-ratio: 16 / 10; }
   .step h3 { margin-top: .35rem; }
 }
+
+/* Етикетът „Коледни ваучери“ не се застъпва с вертикалното меню (≥1024px) */
+@media (min-width: 1024px) { .voucher-tag { right: 5rem; } }
+/* Двуредови заглавия на телефон: повече въздух между редовете */
+@media (max-width: 767.98px) { h2.ed .ed-b, h1.ed .ed-b { margin-top: 0; } }
