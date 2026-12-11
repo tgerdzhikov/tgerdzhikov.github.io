@@ -27,7 +27,7 @@
     Демо от Тихомир Герджиков · Не е официалният сайт
   </p>
   <header class="site-header">
-    <a href="#nachalo" class="brand">Anri Makeup <small>Art <span class="amp">&amp;</span> Wine</small></a>
+    <a href="#nachalo" class="brand"><img class="logo" src="logo.svg" alt="" width="36" height="36"><span>Anri Makeup</span> <small>Art <span class="amp">&amp;</span> Wine</small></a>
     <nav aria-label="Основна навигация">
       <ul>
         <li><a href="#grim">Услуги</a></li>
@@ -45,7 +45,7 @@
       <picture data-photo="nachalo.poster" data-class="hero-media" data-w="1280" data-h="720" data-sizes="100vw" data-eager="1"></picture>
       <a class="voucher-tag" href="#vaucheri"><span aria-hidden="true">🎁</span> Коледни ваучери</a>
       <p class="hero-me"><picture data-photo="franceska" data-class="hero-me-img" data-w="112" data-h="112" data-sizes="56px"></picture><span>Аз съм Франческа · гримьор в Димитровград</span></p>
-      <h1 id="hero-title">Красива по твоя начин.</h1>
+      <h1 id="hero-title"><span class="w" style="--i:0"><span>Красива</span></span> <span class="w" style="--i:1"><span>по</span></span> <span class="w" style="--i:2"><span>твоя</span></span> <span class="w" style="--i:3"><span>начин.</span></span></h1>
       <p class="lead">Грим за сватби, балове и всеки специален повод · Димитровград</p>
       <div class="hero-actions">
         <a class="button primary" href="#zapisvane" data-open-booking>Запиши час</a>
@@ -93,6 +93,10 @@
       </div>
       <ul id="services-list" class="cards"></ul>
     </section>
+    <section id="kak-protica" class="section" aria-labelledby="kak-title">
+      <h2 id="kak-title">Как протича</h2>
+      <ol id="steps-list" class="steps"></ol>
+    </section>
     <!-- Портфолио с плъзгач „преди/след“ е скрито засега. Кодът е запазен: върни този блок тук, когато има истински снимки (render и initCompare в app.js работят, щом има #compare и #portfolio-list).
     <section id="portfolio" class="section" aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Портфолио</h2>
@@ -106,6 +110,10 @@
       <p class="intro">Примерен ден — от пробата до вечерта.</p>
       <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
     </section>
+    <section class="quote" aria-label="Мото">
+      <picture data-photo="tsitat" data-class="quote-bg" data-w="1600" data-h="1067" data-sizes="100vw"></picture>
+      <p>Гримът не те променя. Той те показва.</p>
+    </section>
     <section id="zapisvane" class="section zapisvane" aria-labelledby="zapisvane-title">
       <h2 id="zapisvane-title">Запиши час</h2>
       <p class="intro">Избери услуга, ден и час — отнема минута. Записването тук е само пример: нищо не се изпраща.</p>
@@ -114,7 +122,8 @@
     </section>
     <section id="otzivi" class="section" aria-labelledby="otzivi-title">
       <h2 id="otzivi-title">Отзиви</h2>
-      <p class="empty-note">Тук ще са вашите отзиви.</p>
+      <ul id="reviews-list" class="reviews"></ul>
+      <a class="button secondary" id="reviews-link" href="https://www.instagram.com/anri_makeupandwine/">Виж отзивите в Instagram <span aria-hidden="true">→</span></a>
     </section>
     <section id="kursove" class="section" aria-labelledby="kursove-title">
       <h2 id="kursove-title">Курсове</h2>
@@ -153,6 +162,11 @@
       <p>Сътрудничества, реклами и събития за марки: <span id="brands-text"></span>.</p>
       <a class="button secondary" href="mailto:anri.makeup@gmail.com">Пиши ни</a>
     </section>
+    <section id="instagram" class="section" aria-labelledby="ig-title">
+      <h2 id="ig-title">Последвай ме</h2>
+      <p class="ig-handle"><a href="https://www.instagram.com/anri_makeupandwine/">@anri_makeupandwine</a></p>
+      <a class="ig-grid" id="ig-grid" href="https://www.instagram.com/anri_makeupandwine/" aria-label="Виж всички снимки в Instagram — @anri_makeupandwine"></a>
+    </section>
     <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
       <h2 id="kontakti-title">Контакти</h2>
       <ul class="contact-list">
@@ -189,7 +203,7 @@
     </div>
     <div id="booking-body"></div>
   </dialog>
-  <nav class="sticky-bar" aria-label="Бързи действия">
+  <nav class="sticky-bar is-hidden" aria-label="Бързи действия">
     <a class="button primary" href="#zapisvane" data-open-booking>Запиши час</a>
     <a class="button secondary" href="tel:+359894737073">Обади се</a>
   </nav>

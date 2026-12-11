@@ -124,6 +124,32 @@ function renderPortfolio(list = []) {
   return list.map(p => `<li>${pic(p, 600, 800, { sizes: "(min-width: 768px) 24rem, 78vw" })}</li>`).join("");
 }
 
+// „Как протича“: три стъпки с голям номер, снимка и едно изречение.
+function renderSteps(list = []) {
+  return list.map((s, i) => `
+    <li class="step">
+      <span class="step-no" aria-hidden="true">${i + 1}</span>
+      ${pic(s.photo, 600, 450, { sizes: "(min-width: 1024px) 24rem, 100vw" })}
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.text)}</p>
+    </li>`).join("");
+}
+
+// Отзиви: до три карти. Без отзиви в data.js (reviews: []) се показват три празни рамки.
+function renderReviews(list = []) {
+  const items = list.length ? list.slice(0, 3) : Array.from({ length: 3 }, () => null);
+  return items.map(r => {
+    const n = r ? Math.max(1, Math.min(5, Math.round(r.stars ?? 5))) : 5;
+    const stars = "★".repeat(n) + "☆".repeat(5 - n);
+    return `<li class="review${r ? "" : " is-empty"}">
+      <span class="q-mark" aria-hidden="true">“</span>
+      <p class="r-text">${r ? esc(r.text) : "Тук ще е отзив от клиентка."}</p>
+      <p class="r-by">${r ? `<span class="stars" role="img" aria-label="${n} от 5 звезди">${stars}</span>` : `<span class="stars" aria-hidden="true">${stars}</span>`}
+        <span class="r-name">${r ? esc(r.name) : "Име на клиентка"}</span></p>
+    </li>`;
+  }).join("");
+}
+
 // Ваучери: от data.js; „[да се уточни]“ се събира във въпросите към Франческа.
 function renderVouchers(list = []) {
   return list.map((v, i) => `
@@ -253,6 +279,10 @@ function render(data) {
   fill("#gifts-list", renderVouchers(data.vouchers));
   fill("#compare", renderCompare(data.compare));
   fill(".course-collage", (data.collage || []).map(p => pic(p, 320, 400, { sizes: "20rem" })).join(""));
+  fill("#steps-list", renderSteps(data.steps));
+  fill("#reviews-list", renderReviews(data.reviews));
+  fill("#ig-grid", (data.igPhotos || []).slice(0, 6).map(p => pic(p, 300, 300, { sizes: "(min-width: 1024px) 13rem, 33vw" })).join(""));
+  document.querySelectorAll("#reviews-link, #ig-grid, .ig-handle a").forEach(a => { a.href = data.instagram; });
   fillPhotos(data);
   const glass = document.querySelector("[data-glass]"); if (glass) glass.src = data.media.glass;
 
@@ -390,8 +420,9 @@ function initBooking() {
 // Долната лента „Запиши час / Обади се“ се показва чак след като началото излезе от екрана.
 function initStickyBar() {
   const bar = document.querySelector(".sticky-bar"), hero = document.querySelector(".hero");
-  if (!bar || !hero || !("IntersectionObserver" in window)) return;
-  bar.classList.add("is-hidden");
+  if (!bar) return;
+  // В HTML лентата е скрита от самото начало (клас is-hidden), за да не „примигва“ при първото зареждане.
+  if (!hero || !("IntersectionObserver" in window)) { bar.classList.remove("is-hidden"); return; }
   new IntersectionObserver(([e]) => bar.classList.toggle("is-hidden", e.isIntersecting)).observe(hero);
 }
 
@@ -415,14 +446,6 @@ function initHeroVideo() {
 }
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
-// Заглавието в началото се появява дума по дума (CSS анимира; при намалено движение остава цяло).
-function initHeroTitle() {
-  const h1 = document.getElementById("hero-title");
-  if (!h1 || reduceMotion.matches) return;
-  h1.setAttribute("aria-label", h1.textContent);
-  h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${esc(w)}</span></span>`).join(" ");
-}
 
 // Лист с подробности за услуга.
 function initSheet() {
@@ -540,7 +563,6 @@ if (window.ANRI) {
   initEdgeDecor();
   initBooking();
   initDialogs();
-  initHeroTitle();
   initHeroVideo();
   initStickyBar();
   initGroupForm();

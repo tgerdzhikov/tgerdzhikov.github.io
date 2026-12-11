@@ -147,12 +147,17 @@
       M.nachalo.videoHint + " Ако имаш и вертикално видео за телефон — прати и него.", "nachalo.mp4 · nachalo-telefon.mp4 · nachalo-poster.jpg");
     Object.entries(M).forEach(([k, v]) => { if (v.file && k !== "nachalo" && !START.includes(k) && !HIDDEN.test(k)) photoRow(laterList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
 
+    // По-късно: отзиви (в същата група като снимките; влизат в отговорите)
+    const rv = el("section", { className: "q-sec" }, el("h2", { textContent: "Отзиви" }), el("p", { textContent: "Когато имаш отзиви от клиентки — само с тяхно съгласие — прати ми до три. Дотогава на сайта има празни рамки." }));
+    for (let i = 1; i <= 3; i++) ask(rv, `Отзив ${i}: текст и име на клиентката`, "Можеш да ги пратиш и по Viber.", 3);
+    laterList.before(rv, el("h3", { textContent: "Снимки — вкл. тези от Instagram лентата" }));
+
     document.getElementById("total").textContent = `Въпроси: ${n + 2}`;
 
     // Отговорите, подредени по секции.
     function collect() {
       const out = [];
-      box.querySelectorAll(".q-sec").forEach(s => {
+      document.querySelectorAll(".q-sec").forEach(s => {
         const parts = [];
         let head = "";
         s.querySelectorAll("h3, .q").forEach(e => {
