@@ -719,3 +719,12 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
   .site-header nav a { writing-mode: vertical-rl; min-width: 44px; min-height: 5.5rem; justify-content: center; padding: .6rem 0; font-variant-caps: all-small-caps; letter-spacing: .25em; font-size: 1rem; color: var(--wine); }
   .site-header nav a:hover, .site-header nav a:focus-visible { color: var(--gold-ink); }
 }
+
+/* --- „Как протича“ на телефон/таблет: плъзгане встрани (scroll-snap), следващата стъпка се подава --- */
+@media (max-width: 1023.98px) {
+  .steps { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: -1rem; padding: .25rem 1rem 1rem; scroll-padding-inline: 1rem; }
+  .step { flex: 0 0 85%; scroll-snap-align: start; gap: .25rem; }
+  .step-no { font-size: 3rem; }
+  .step img { aspect-ratio: 16 / 10; }
+  .step h3 { margin-top: .35rem; }
+}
