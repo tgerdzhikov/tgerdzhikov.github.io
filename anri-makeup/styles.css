@@ -473,7 +473,7 @@ body { padding-bottom: 72px; }
   /* Съдържанието е до 76rem (~1220px) + полета; --sbw е ширината на лентата за превъртане (от JS) */
   :root { --edge: max(2rem, (100vw - var(--sbw, 0px) - 76rem) / 2); --band: #f6e3e1; }
   .site-header, .hero, .section, .section-wine { padding-inline: var(--edge); }
-  .section { max-width: none; padding-block: 4.5rem; }
+  .section { max-width: none; padding-block: 5.85rem; }
   .section h2 { font-size: 2.6rem; }
 
   /* Четките: по-големи (полетът е по-широк в JS) */
