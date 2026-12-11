@@ -53,7 +53,7 @@
       </div>
     </section>
     <section id="za-franceska" class="section" aria-labelledby="franceska-title">
-      <h2 id="franceska-title">Здравей, аз съм Франческа</h2>
+      <h2 id="franceska-title" class="ed" aria-label="Здравей, аз съм Франческа"><span class="ed-a" aria-hidden="true">Здравей,</span><span class="ed-b" aria-hidden="true">аз съм Франческа</span></h2>
       <picture data-photo="franceska" data-class="about-photo" data-w="480" data-h="600" data-sizes="(min-width: 1024px) 30vw, 22rem"></picture> <!-- само на компютър -->
       <p id="about-text"></p>
       <!-- Ръкописен надпис с шрифт Marck Script (fonts/), не е истинският подпис на Франческа -->
@@ -61,7 +61,7 @@
     </section>
     <section id="grim" class="section" aria-labelledby="grim-title">
       <div class="grim-head">
-        <h2 id="grim-title">Услуги за грим</h2>
+        <h2 id="grim-title" class="ed" aria-label="Услуги за грим"><span class="ed-a" aria-hidden="true">Услуги</span><span class="ed-b" aria-hidden="true">за грим</span></h2>
         <!-- Три четки за грим (собствен SVG, украса): долитат и пускат блясък веднъж -->
         <div class="brushes" aria-hidden="true">
           <svg class="brush" viewBox="0 0 32 96" width="24" height="72">
@@ -94,7 +94,7 @@
       <ul id="services-list" class="cards"></ul>
     </section>
     <section id="kak-protica" class="section" aria-labelledby="kak-title">
-      <h2 id="kak-title">Как протича</h2>
+      <h2 id="kak-title" class="ed" aria-label="Как протича"><span class="ed-a" aria-hidden="true">Как</span><span class="ed-b" aria-hidden="true">протича</span></h2>
       <ol id="steps-list" class="steps"></ol>
     </section>
     <!-- Портфолио с плъзгач „преди/след“ е скрито засега. Кодът е запазен: върни този блок тук, когато има истински снимки (render и initCompare в app.js работят, щом има #compare и #portfolio-list).
@@ -106,7 +106,7 @@
     </section>
     -->
     <section id="bulka" class="section" aria-labelledby="bulka-title">
-      <h2 id="bulka-title">Денят на булката</h2>
+      <h2 id="bulka-title" class="ed" aria-label="Денят на булката"><span class="ed-a" aria-hidden="true">Денят</span><span class="ed-b" aria-hidden="true">на булката</span></h2>
       <p class="intro">Примерен ден — от пробата до вечерта.</p>
       <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
     </section>
@@ -115,18 +115,18 @@
       <p>Гримът не те променя. Той те показва.</p>
     </section>
     <section id="zapisvane" class="section zapisvane" aria-labelledby="zapisvane-title">
-      <h2 id="zapisvane-title">Запиши час</h2>
+      <h2 id="zapisvane-title" class="ed" aria-label="Запиши час"><span class="ed-a" aria-hidden="true">Запиши</span><span class="ed-b" aria-hidden="true">час</span></h2>
       <p class="intro">Избери услуга, ден и час — отнема минута. Записването тук е само пример: нищо не се изпраща.</p>
       <button type="button" class="button primary" data-open-booking>Избери час</button>
       <p class="or">или се обади: <a href="tel:+359894737073">0894737073</a></p>
     </section>
     <section id="otzivi" class="section" aria-labelledby="otzivi-title">
-      <h2 id="otzivi-title">Отзиви</h2>
+      <h2 id="otzivi-title" class="ed" aria-label="Отзиви от клиентки"><span class="ed-a" aria-hidden="true">Отзиви</span><span class="ed-b" aria-hidden="true">от клиентки</span></h2>
       <ul id="reviews-list" class="reviews"></ul>
       <a class="button secondary" id="reviews-link" href="https://www.instagram.com/anri_makeupandwine/">Виж отзивите в Instagram <span aria-hidden="true">→</span></a>
     </section>
     <section id="kursove" class="section" aria-labelledby="kursove-title">
-      <h2 id="kursove-title">Курсове</h2>
+      <h2 id="kursove-title" class="ed" aria-label="Курсове по грим"><span class="ed-a" aria-hidden="true">Курсове</span><span class="ed-b" aria-hidden="true">по грим</span></h2>
       <ul id="courses-list" class="cards"></ul>
       <!-- Колаж от 3 примерни снимки с лек паралакс — само на компютър (≥1024px) -->
       <div class="course-collage" aria-hidden="true"></div>
@@ -145,7 +145,7 @@
       </section>
     </section>
     <section id="chzv" class="section" aria-labelledby="chzv-title">
-      <h2 id="chzv-title">Често задавани въпроси</h2>
+      <h2 id="chzv-title" class="ed" aria-label="Въпроси &amp; отговори"><span class="ed-a" aria-hidden="true">Въпроси</span><span class="ed-b" aria-hidden="true">&amp; отговори</span></h2>
       <div id="faq-list" class="faq"></div>
       <!-- Само на компютър: закачена карта до въпросите -->
       <aside class="card faq-aside" aria-labelledby="faq-aside-title">
@@ -163,12 +163,12 @@
       <a class="button secondary" href="mailto:anri.makeup@gmail.com">Пиши ни</a>
     </section>
     <section id="instagram" class="section" aria-labelledby="ig-title">
-      <h2 id="ig-title">Последвай ме</h2>
+      <h2 id="ig-title" class="ed" aria-label="Последвай ме"><span class="ed-a" aria-hidden="true">Последвай</span><span class="ed-b" aria-hidden="true">ме</span></h2>
       <p class="ig-handle"><a href="https://www.instagram.com/anri_makeupandwine/">@anri_makeupandwine</a></p>
       <a class="ig-grid" id="ig-grid" href="https://www.instagram.com/anri_makeupandwine/" aria-label="Виж всички снимки в Instagram — @anri_makeupandwine"></a>
     </section>
     <section id="kontakti" class="section contacts" aria-labelledby="kontakti-title">
-      <h2 id="kontakti-title">Контакти</h2>
+      <h2 id="kontakti-title" class="ed" aria-label="Пиши ми"><span class="ed-a" aria-hidden="true">Пиши</span><span class="ed-b" aria-hidden="true">ми</span></h2>
       <ul class="contact-list">
         <li>Адрес: Димитровград, <span id="address"></span></li>
         <li>Телефон: <a href="tel:+359894737073">0894737073</a></li>
