@@ -211,8 +211,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .price { white-space: nowrap; }
 
-.tbd { color: #8a5a00; background: #fff4d6; padding: 0 .25em; border-radius: 4px; white-space: normal; }
-#za-franceska .tbd, .events-page .tbd { background: none; padding: 0; color: var(--wine); font-style: italic; } /* тих стил, без жълто */
+.tbd { color: var(--wine); font-style: italic; white-space: normal; } /* тих стил навсякъде: без жълт фон */
 
 .empty-note { font-style: italic; }
 
