@@ -64,4 +64,4 @@
 | `images/media/povod-4.jpg` | https://unsplash.com/photos/woman-with-brown-eyes-and-brown-hair-IU-qCwVJuR4 |
 | `images/media/proben-1.jpg` | https://unsplash.com/photos/woman-getting-lips-applied-with-lipstick-YGmk9UZMdZg |
 | `images/media/proben-2.jpg` | https://unsplash.com/photos/woman-smiling-while-applying-eyelashes-with-a-brush-24x4t3pFvUk |
-| `images/media/proben-4.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-7tz7I7naQ8c |
+| `images/media/proben-3.jpg` | https://unsplash.com/photos/woman-with-red-lipstick-and-black-mascara-7tz7I7naQ8c |

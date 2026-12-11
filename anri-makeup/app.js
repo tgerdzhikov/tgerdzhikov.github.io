@@ -124,7 +124,7 @@ function renderPortfolio(list = []) {
   return list.map(p => `<li>${pic(p, 600, 800, { sizes: "(min-width: 768px) 24rem, 78vw" })}</li>`).join("");
 }
 
-// Ваучери: от data.js; „[да се уточни]“ влиза в za-popalvane.html.
+// Ваучери: от data.js; „[да се уточни]“ се събира във въпросите към Франческа.
 function renderVouchers(list = []) {
   return list.map((v, i) => `
     <li class="gift">

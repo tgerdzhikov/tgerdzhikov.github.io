@@ -9,14 +9,32 @@
   <link rel="stylesheet" href="styles.css">
   <script src="data.js"></script>
   <style>
+    .demo-banner { white-space: normal; line-height: 1.35; }
     .todo { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
     .todo h1 { margin: 0 0 .5rem; color: var(--wine); }
-    .todo h2 { margin: 2rem 0 .75rem; color: var(--wine); font-size: 1.4rem; }
-    .todo ul { margin: 0; padding-left: 1.25rem; display: grid; gap: .5rem; }
-    .todo li > strong { display: block; }
-    .todo li ul { margin-top: .25rem; gap: .15rem; font-size: .95rem; }
-    .todo .total { font-weight: 700; }
+    .todo h2 { margin: 2.25rem 0 .75rem; color: var(--wine); font-size: 1.4rem; }
+    .todo h3 { margin: 1.5rem 0 .5rem; color: var(--wine); font-size: 1.1rem; }
     .todo .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); font-weight: 600; }
+    .todo .total { font-weight: 700; }
+    .q { display: grid; gap: .35rem; margin: 0 0 1.1rem; padding: 0; border: 0; min-width: 0; }
+    .q > label, .q > legend { font-weight: 600; padding: 0; }
+    .q small, .photo small { color: #666; font-size: .85rem; }
+    .q textarea { width: 100%; min-height: 44px; padding: .6rem .75rem; font: inherit; font-size: 1rem; border: 1.5px solid #c9b8b0; border-radius: .6rem; background: #fff; color: inherit; resize: vertical; }
+    .q textarea:focus-visible, .q input:focus-visible { outline: 3px solid #b8924a; outline-offset: 2px; }
+    .opts { display: grid; gap: .25rem; }
+    .opts label { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+    .opts input { width: 1.4rem; height: 1.4rem; accent-color: var(--wine); }
+    .list { margin: 0 0 .5rem; padding-left: 1.25rem; }
+    .photos { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+    .photo { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .85rem; align-items: start; }
+    .photo img { width: 5rem; height: 6rem; object-fit: cover; border-radius: .6rem; background: #eadfd8; }
+    .photo strong { display: block; }
+    .photo p { margin: .1rem 0; font-size: .95rem; }
+    details.later > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--wine); font-size: 1.1rem; margin-top: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .actions .button { cursor: pointer; font: inherit; font-weight: 600; }
+    .status { margin: 1rem 0 0; font-weight: 600; color: var(--wine); }
+    .fallback { width: 100%; min-height: 8rem; margin-top: .75rem; font: inherit; font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -25,88 +43,151 @@
   </p>
   <main class="todo">
     <a class="back" href="index.html">← Към сайта</a>
-    <h1>Какво остава да се попълни</h1>
-    <p>Тази страница е за Франческа. Тя събира автоматично всичко, което в сайта още е „[да се уточни]“. Когато я отвориш пак, виждаш само онова, което още липсва.</p>
+    <h1>Здравей, Франческа!</h1>
+    <p>Тук са нещата, които още не знам за теб и за сайта. Отговори с каквото можеш — не е нужно всичко наведнъж. После натисни „Изпрати на Тишо“ и отговорите ще се подредят в имейл. Нищо не се записва на тази страница.</p>
     <p class="total" id="total"></p>
-    <div id="list"></div>
+
+    <form id="form" novalidate>
+      <div id="questions"></div>
+
+      <h2>Снимки и видеа</h2>
+      <p><strong>Прати ми снимките по Viber или имейл — аз ще ги сложа.</strong> Сега в сайта има примерни; до всяко описание виждаш как изглежда сегашната.</p>
+      <h3>За старт</h3>
+      <ul class="photos" id="photos-start"></ul>
+      <details class="later">
+        <summary>По-късно (когато имаш време)</summary>
+        <ul class="photos" id="photos-later"></ul>
+      </details>
+
+      <div class="actions">
+        <button type="submit" class="button primary">Изпрати на Тишо</button>
+        <button type="button" class="button secondary" id="copy">Копирай отговорите</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
   </main>
   <script>
     "use strict";
-    const T = "[да се уточни]";
-    const FIELD = { price: "Цена", duration: "Продължителност", includes: "Включва", nextDate: "Следваща дата", date: "Дата", time: "Час",
-      place: "Място", value: "Стойност и срок", a: "Отговор", when: "Кога", what: "Какво", capacity: "Брой места", spotsLeft: "Свободни места" };
-    // Секциите са в реда на сайта; name е полето със заглавието на елемента.
-    const SECTIONS = [
-      ["services", "Услуги", "name"],
-      ["courses", "Курсове", "name"],
-      ["events", "Вечери Art & Wine", "title"],
-      ["vouchers", "Ваучери", "title"],
-      ["faq", "Въпроси и отговори", "q"]
-    ];
+    const A = window.ANRI, T = "[да се уточни]", M = A.media;
+    const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+    const has = v => String(v ?? T).includes(T);
+    const box = document.getElementById("questions");
+    let n = 0;
 
-    // Връща списък от думи „какво липсва“ за един елемент (рекурсивно, и в „Как протича“).
-    function missing(item, prefix = "") {
-      const out = [];
-      for (const [key, v] of Object.entries(item)) {
-        if (key === "photo") continue;
-        if (Array.isArray(v)) {
-          v.forEach(t => out.push(...missing(t, `Как протича — „${t.what || t.when}“: `)));
-        } else if (typeof v === "string" && v.includes(T)) {
-          out.push(prefix + (FIELD[key] || key) + (v === T ? "" : ` (${v})`));
-        } else if (v === null && (key === "capacity" || key === "spotsLeft")) {
-          out.push(prefix + FIELD[key]);
-        }
-      }
-      return out;
+    // Един въпрос с поле за отговор.
+    function ask(parent, text, hint = "", rows = 2) {
+      const id = "q" + ++n, q = el("div", { className: "q" });
+      q.append(el("label", { htmlFor: id, textContent: text }));
+      if (hint) q.append(el("small", { textContent: hint }));
+      q.append(el("textarea", { id, name: id, rows }));
+      parent.append(q);
     }
+    const section = title => { const s = el("section", { className: "q-sec" }, el("h2", { textContent: title })); box.append(s); return s; };
+    const sub = (s, title) => s.append(el("h3", { textContent: title }));
 
-    const TOP = { about: "Текст „Здравей, аз съм Франческа“", address: "Адрес", hours: "Работно време", brands: "„За брандове“: какво предлагате" };
-    const list = document.getElementById("list");
-    let total = 0;
-    const topMissing = Object.entries(TOP).filter(([k]) => String(window.ANRI[k] ?? T).includes(T)).map(([, l]) => l);
-    if (topMissing.length) {
-      total += topMissing.length;
-      const h2 = Object.assign(document.createElement("h2"), { textContent: "Франческа и контакти" }), ul = document.createElement("ul");
-      topMissing.forEach(t => ul.append(Object.assign(document.createElement("li"), { textContent: t })));
-      list.append(h2, ul);
-    }
-    for (const [key, label, nameKey] of SECTIONS) {
-      const rows = (window.ANRI[key] || []).map(item => [item[nameKey], missing(item)]).filter(([, m]) => m.length);
-      if (!rows.length) continue;
-      const h2 = document.createElement("h2"), ul = document.createElement("ul");
-      h2.textContent = label;
-      for (const [name, m] of rows) {
-        total += m.length;
-        const li = document.createElement("li"), strong = document.createElement("strong"), inner = document.createElement("ul");
-        strong.textContent = name;
-        m.forEach(text => inner.append(Object.assign(document.createElement("li"), { textContent: text })));
-        li.append(strong, inner);
-        ul.append(li);
-      }
-      list.append(h2, ul);
-    }
-    // Снимки и видеа: от data.js → media. Не влизат в „Общо за попълване“.
-    const el = (tag, text) => Object.assign(document.createElement(tag), text ? { textContent: text } : {});
-    const mh2 = el("h2", "Снимки и видеа"), mp = el("p", "Всички снимки сега са примерни. Сложи твоите във vhodni-snimki/ със същите имена и пусни obnovi-snimki.bat (стъпките са в README-smqna-snimki.md).");
-    const mul = el("ul");
-    const row = (name, where, orient, hint) => {
-      const li = el("li"), inner = el("ul");
-      li.append(el("strong", name), inner);
-      [["Къде стои на сайта", where], ["Ориентация", orient], ["Какво да има на нея", hint]].forEach(([k, v]) => inner.append(el("li", `${k}: ${v}`)));
-      mul.append(li);
+    // 1. Най-важното
+    const first = section("Най-важното");
+    const names = [...A.services.map(s => s.name), ...A.courses.map(c => c.name.replace(" (пример)", "")), "Вечери „Грим & вино“ и „Рисуване & вино“"];
+    first.append(
+      el("div", { className: "q" }, el("label", { htmlFor: "q-uslugi", textContent: "Кои услуги предлагаш? (провери нашия списък — махни или добави)" }),
+        el("ul", { className: "list" }, ...names.map(t => el("li", { textContent: t }))),
+        el("textarea", { id: "q-uslugi", rows: 3 })),
+      el("fieldset", { className: "q" }, el("legend", { textContent: "Как искаш да ти записват час?" }),
+        el("div", { className: "opts" }, ...["Google Календар", "Fresha", "По телефон", "Друго"].map(o =>
+          el("label", {}, el("input", { type: "radio", name: "zapisvane", value: o }), o))),
+        el("textarea", { id: "q-zapisvane", rows: 2, placeholder: "Коментар (по желание)" })));
+    first.querySelector("#q-zapisvane").setAttribute("aria-label", "Коментар към записването на час");
+
+    // 2. За теб и контакти
+    const me = section("За теб и контактите");
+    if (has(A.about)) ask(me, "Разкажи с няколко изречения за себе си — как започна и какво обичаш в работата си.", "Ще го сложа в „Здравей, аз съм Франческа“.", 4);
+    if (has(A.address)) ask(me, "На какъв адрес в Димитровград работиш? (улица и номер)", "Идваш ли и на адрес на клиента? Напиши и това.");
+    if (has(A.hours)) ask(me, "Какво е работното ти време?", "Например: делник от … до …, събота …");
+    if (has(A.brands)) ask(me, "Какво предлагаш на брандове за сътрудничества?", "Ако не искаш тази секция, напиши „без секция“.");
+
+    // 3. Услуги, курсове, събития, ваучери
+    const q = t => `„${t.replace(/[„“]/g, "")}“`;
+    const FIELD = {
+      price: t => `Колко струва ${q(t)}? (в евро)`,
+      duration: t => `Колко време отнема ${q(t)}?`,
+      includes: t => `Какво включва ${q(t)}?`,
+      nextDate: t => `Кога е следващият път за ${q(t)}?`,
+      place: t => `Къде ще се проведе ${q(t)}?`,
+      value: t => `Каква е стойността и срокът на ${q(t)}?`,
+      capacity: t => `Колко места има за ${q(t)}?`,
+      spotsLeft: t => `Колко места са свободни в момента за ${q(t)}?`
     };
-    const M = window.ANRI.media;
-    for (const [key, v] of Object.entries(M)) {
-      if (key === "nachalo") {
-        row(v.poster.file + ".jpg", v.poster.where, v.poster.orient, v.poster.hint);
-        row("nachalo.mp4", "Начало — видео на цял екран (компютър; на телефон, ако няма вертикално)", "хоризонтално (16:9)", v.videoHint);
-        row("nachalo-telefon.mp4 (по желание)", "Начало — видео на цял екран на телефон", "вертикално (9:16)", v.videoHint);
-      } else if (v.file) {
-        row(v.file + ".jpg", v.where, v.orient, v.hint);
-      }
+    function itemAsks(parent, item, title) {
+      const ks = Object.keys(FIELD).filter(k => (item[k] !== undefined && has(item[k])) || (item[k] === null && (k === "capacity" || k === "spotsLeft")));
+      const steps = (item.timeline || []).map(t => String(t.when || "").match(/\[да се уточни\]\s*(.*)/) && t).filter(Boolean);
+      if (!ks.length && !steps.length) return;
+      sub(parent, title);
+      ks.forEach(k => ask(parent, FIELD[k](title)));
+      steps.forEach(t => ask(parent, `Колко време ${t.when.replace(/\[да се уточни\]\s*/, "")} започва ${t.what === "грим" ? "гримът" : t.what}?`));
     }
-    list.append(mh2, mp, mul);
-    document.getElementById("total").textContent = total ? `Общо за попълване: ${total}` : "Всичко от данните е попълнено. 🎉";
+    A.services.forEach(s => itemAsks(section.usl ??= section("Услуги"), s, s.name));
+    A.courses.forEach(c => itemAsks(section.kur ??= section("Курсове"), c, c.name.replace(" (пример)", "")));
+    A.events.forEach(e => itemAsks(section.ev ??= section("Вечери Art & Wine"), e, e.title.replace(" (пример)", "")));
+    A.vouchers.forEach(v => itemAsks(section.vou ??= section("Ваучери"), v, v.title));
+    const faq = A.faq.filter(f => has(f.a));
+    if (faq.length) { const s = section("Въпроси, които клиентите често задават"); faq.forEach(f => ask(s, f.q)); }
+    box.querySelectorAll(".q-sec").forEach(s => { if (s.children.length === 1) s.remove(); });
+
+    // Снимки: сегашната примерна снимка до описанието; името на файла е дребно и сиво.
+    const START = ["franceska", "bulchinski", "vecheren", "povod", "proben", "portfolio1", "portfolio2", "portfolio3", "portfolio4"];
+    function photoRow(list, v, title, hint, files) {
+      list.append(el("li", { className: "photo" },
+        el("img", { src: v.src + "-800.webp", alt: "", width: 80, height: 96, loading: "lazy", decoding: "async" }),
+        el("div", {}, el("strong", { textContent: title }), el("p", { textContent: hint }), el("small", { textContent: files }))));
+    }
+    const startList = document.getElementById("photos-start"), laterList = document.getElementById("photos-later");
+    START.forEach(k => { const v = M[k]; photoRow(startList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
+    photoRow(startList, M.nachalo.poster, "Начало — видео на цял екран (по желание)",
+      M.nachalo.videoHint + " Ако имаш и вертикално видео за телефон — прати и него.", "nachalo.mp4 · nachalo-telefon.mp4 · nachalo-poster.jpg");
+    Object.entries(M).forEach(([k, v]) => { if (v.file && k !== "nachalo" && !START.includes(k)) photoRow(laterList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
+
+    document.getElementById("total").textContent = `Въпроси: ${n + 2}`;
+
+    // Отговорите, подредени по секции.
+    function collect() {
+      const out = [];
+      box.querySelectorAll(".q-sec").forEach(s => {
+        const parts = [];
+        let head = "";
+        s.querySelectorAll("h3, .q").forEach(e => {
+          if (e.tagName === "H3") { head = e.textContent; return; }
+          const ta = e.querySelector("textarea"), r = e.querySelector("input:checked");
+          const ans = [r && r.value, ta.value.trim()].filter(Boolean).join(" — ");
+          if (!ans) return;
+          if (head) { parts.push(`\n${head}`); head = ""; }
+          parts.push(`• ${e.querySelector("label, legend").textContent}\n  ${ans}`);
+        });
+        if (parts.length) out.push(`== ${s.querySelector("h2").textContent} ==` + "\n" + parts.join("\n"));
+      });
+      return out.length ? "Отговори от Франческа — Anri Makeup | Art & Wine\n\n" + out.join("\n\n") + "\n" : "";
+    }
+    const status = document.getElementById("status");
+    const say = t => { status.textContent = t; };
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch { status.after(el("textarea", { className: "fallback", readOnly: true, value: text })); return false; }
+    }
+    document.getElementById("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const text = collect();
+      if (!text) return say("Още няма попълнени отговори.");
+      const url = "mailto:gerdzikovt@gmail.com?subject=" + encodeURIComponent("Отговори от Франческа — Anri Makeup") + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
+      if (url.length > 1800) return say(await copyText(text)
+        ? "Отговорите са твърде дълги за имейл линк, затова ги копирах. Постави ги в имейл до gerdzikovt@gmail.com или във Viber."
+        : "Отговорите са твърде дълги за имейл линк. Маркирай текста долу, копирай го и го прати по имейл или Viber.");
+      say("Отваря се имейлът ти — натисни „Изпрати“ в него.");
+      location.href = url;
+    });
+    document.getElementById("copy").addEventListener("click", async () => {
+      const text = collect();
+      if (!text) return say("Още няма попълнени отговори.");
+      say(await copyText(text) ? "Отговорите са копирани. Постави ги в имейл или Viber." : "Не мога да копирам сам — маркирай текста долу и го копирай.");
+    });
   </script>
 </body>
 </html>
