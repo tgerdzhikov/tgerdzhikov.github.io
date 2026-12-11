@@ -134,7 +134,8 @@
     box.querySelectorAll(".q-sec").forEach(s => { if (s.children.length === 1) s.remove(); });
 
     // Снимки: сегашната примерна снимка до описанието; името на файла е дребно и сиво.
-    const START = ["franceska", "bulchinski", "vecheren", "povod", "proben", "portfolio1", "portfolio2", "portfolio3", "portfolio4"];
+    const START = ["franceska", "bulchinski", "vecheren", "povod", "proben"];
+    const HIDDEN = /^portfolio/; // галерията „Портфолио“ е махната от сайта — снимките на портфолиото не се искат
     function photoRow(list, v, title, hint, files) {
       list.append(el("li", { className: "photo" },
         el("img", { src: v.src + "-800.webp", alt: "", width: 80, height: 96, loading: "lazy", decoding: "async" }),
@@ -144,7 +145,7 @@
     START.forEach(k => { const v = M[k]; photoRow(startList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
     photoRow(startList, M.nachalo.poster, "Начало — видео на цял екран (по желание)",
       M.nachalo.videoHint + " Ако имаш и вертикално видео за телефон — прати и него.", "nachalo.mp4 · nachalo-telefon.mp4 · nachalo-poster.jpg");
-    Object.entries(M).forEach(([k, v]) => { if (v.file && k !== "nachalo" && !START.includes(k)) photoRow(laterList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
+    Object.entries(M).forEach(([k, v]) => { if (v.file && k !== "nachalo" && !START.includes(k) && !HIDDEN.test(k)) photoRow(laterList, v, v.where, `${v.hint.replace(/[.\s]+$/, "")}. Формат: ${v.orient}.`, v.file + ".jpg"); });
 
     document.getElementById("total").textContent = `Въпроси: ${n + 2}`;
 

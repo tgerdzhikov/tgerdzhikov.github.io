@@ -32,7 +32,7 @@
       <ul>
         <li><a href="#grim">Услуги</a></li>
         <li><a href="#kursove">Курсове</a></li>
-        <li><a href="#vecheri">Art &amp; Wine</a></li>
+        <li><a href="art-and-wine.html">Art &amp; Wine</a></li>
         <li><a href="#chzv">Въпроси</a></li>
         <li><a href="#kontakti">Контакти</a></li>
       </ul>
@@ -49,7 +49,7 @@
       <p class="lead">Грим за сватби, балове и всеки специален повод · Димитровград</p>
       <div class="hero-actions">
         <a class="button primary" href="#zapisvane" data-open-booking>Запиши час</a>
-        <a class="quiet-link" href="#vecheri">Вечери с вино <span aria-hidden="true">→</span></a>
+        <a class="quiet-link" href="art-and-wine.html">Вечери с вино <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <section id="za-franceska" class="section" aria-labelledby="franceska-title">
@@ -93,12 +93,14 @@
       </div>
       <ul id="services-list" class="cards"></ul>
     </section>
+    <!-- Портфолио с плъзгач „преди/след“ е скрито засега. Кодът е запазен: върни този блок тук, когато има истински снимки (render и initCompare в app.js работят, щом има #compare и #portfolio-list).
     <section id="portfolio" class="section" aria-labelledby="portfolio-title">
       <h2 id="portfolio-title">Портфолио</h2>
       <div id="compare" class="compare-wrap"></div>
       <ul id="portfolio-list" class="gallery" tabindex="0" aria-label="Снимки — плъзни настрани"></ul>
       <p class="photo-note">Снимките са примерни — в истинския сайт ще са вашите.</p>
     </section>
+    -->
     <section id="bulka" class="section" aria-labelledby="bulka-title">
       <h2 id="bulka-title">Денят на булката</h2>
       <p class="intro">Примерен ден — от пробата до вечерта.</p>
@@ -120,32 +122,13 @@
       <!-- Колаж от 3 примерни снимки с лек паралакс — само на компютър (≥1024px) -->
       <div class="course-collage" aria-hidden="true"></div>
     </section>
-    <section id="vecheri" class="section section-wine" aria-labelledby="vecheri-title">
+    <section id="vino" class="section section-wine" aria-labelledby="vino-title">
       <!-- Чаша вино: собствен 3D рендер от Blender (украса, статична) -->
       <img class="wine-accent" data-glass alt="" width="600" height="800" loading="lazy" decoding="async">
-      <h2 id="vecheri-title">Грим <span class="amp">&amp;</span> вино · Рисуване <span class="amp">&amp;</span> вино</h2>
-      <p class="intro">Вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
-      <ul id="events-list" class="cards"></ul>
-      <div class="card group-card">
-        <h3 id="group-title">Организирай за твоята компания</h3>
-        <p>Рожден ден, моминско парти или фирмено събиране — вечер само за вас.</p>
-        <form id="group-form" class="group-form" aria-labelledby="group-title">
-          <div class="field">
-            <label for="g-occasion">Повод</label>
-            <input id="g-occasion" name="occasion" type="text" required>
-          </div>
-          <div class="field">
-            <label for="g-people">Брой хора</label>
-            <input id="g-people" name="people" type="text" inputmode="numeric" pattern="\d{1,3}" required>
-          </div>
-          <div class="field">
-            <label for="g-date">Желана дата</label>
-            <input id="g-date" name="date" type="date" required>
-          </div>
-          <button class="button primary" type="submit">Изпрати запитване</button>
-          <p class="form-status" role="status"></p>
-        </form>
-      </div>
+      <a class="wine-card" href="art-and-wine.html">
+        <h2 id="vino-title">Вечери с вино и рисуване <span aria-hidden="true">→</span></h2>
+        <p>Грим <span class="amp">&amp;</span> вино и Рисуване <span class="amp">&amp;</span> вино — вечери с приятели, чаша вино и нещо красиво, направено от теб.</p>
+      </a>
       <section id="vaucheri" class="vouchers" aria-labelledby="vaucheri-title">
         <h3 id="vaucheri-title">Коледни ваучери</h3>
         <p class="intro">Подари грим, курс или вечер „Грим &amp; вино“. Натисни картичка, за да я отвориш.</p>

@@ -148,6 +148,15 @@ function spotsHtml(left, cap) {
     : val(TBD);
 }
 
+// „Попитай за курса“: имейл с готов текст (а до него — телефон), за да не е мъртъв бутон на компютър.
+function askCourse(c) {
+  const name = c.name.replace(" (пример)", "").replace(/[„“]/g, "");
+  const text = `Здравей, интересувам се от курса „${name}“.`;
+  const mail = `mailto:${esc(ANRI.email)}?subject=${encodeURIComponent("Въпрос за курс")}&body=${encodeURIComponent(text)}`;
+  return `<a class="button secondary" href="${mail}">Попитай за курса</a>
+    <p class="or-call">или се обади: <a href="tel:+359${esc(ANRI.phone.slice(1))}">${esc(ANRI.phone)}</a></p>`;
+}
+
 function renderCourses(list) {
   return list.map(c => `
     <li class="card course">
@@ -159,7 +168,7 @@ function renderCourses(list) {
         <div><dt>Места</dt><dd>${val(spotsText(c.spotsLeft, c.capacity))}</dd></div>
       </dl>`}
       ${timelineHtml(c.timeline)}
-      ${signup(eventState({ date: c.nextDate, spotsLeft: c.spotsLeft }), "Попитай за курса", "secondary")}
+      ${askCourse(c)}
     </li>`).join("");
 }
 
@@ -397,6 +406,8 @@ function initHeroVideo() {
   video.setAttribute("aria-hidden", "true");
   video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
   video.addEventListener("error", () => { if (sources.length > 1 && video.src.endsWith(sources[0])) { sources.shift(); video.src = sources[0]; } else video.remove(); });
+  // Ефектът „фокусиране“ тръгва с плаката; видеото се вмъква по-късно и продължава от същия момент, за да не се размазва пак.
+  video.style.animationDelay = `-${(performance.now() / 1000).toFixed(2)}s`;
   poster.closest("picture").after(video);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
@@ -405,9 +416,18 @@ function initHeroVideo() {
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+// Заглавието в началото се появява дума по дума (CSS анимира; при намалено движение остава цяло).
+function initHeroTitle() {
+  const h1 = document.getElementById("hero-title");
+  if (!h1 || reduceMotion.matches) return;
+  h1.setAttribute("aria-label", h1.textContent);
+  h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${esc(w)}</span></span>`).join(" ");
+}
+
 // Лист с подробности за услуга.
 function initSheet() {
   const sheet = document.getElementById("sheet"), body = document.getElementById("sheet-body");
+  if (!sheet) return; // страницата „Вечери“ няма лист с подробности
   document.getElementById("services-list")?.addEventListener("click", e => {
     const s = ANRI.services.find(x => x.id === e.target.closest(".svc-card")?.dataset.service);
     if (!s) return;
@@ -520,6 +540,7 @@ if (window.ANRI) {
   initEdgeDecor();
   initBooking();
   initDialogs();
+  initHeroTitle();
   initHeroVideo();
   initStickyBar();
   initGroupForm();
