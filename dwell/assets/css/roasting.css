@@ -1,0 +1,274 @@
+.roast {
+  position: relative;
+  isolation: isolate;
+  --roast-muted: #e0d2c4;
+  --roast-copper: #efa97d;
+  --roast-line: #f5f2eb36;
+  --roast-graphite: var(--ink);
+  --roast-ember: #3c2923;
+  --roast-finale: #462e20;
+}
+
+.roast::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 79% 59%, #66402e 0%, transparent 58%),
+    linear-gradient(180deg, transparent 7%, #261d1b 31%, #43271d 59%, #2b211c 82%, transparent 100%);
+  opacity: .76;
+}
+
+.roast .roast-intro {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: end;
+  margin-bottom: clamp(36px, 6vw, 100px);
+}
+
+.roast-intro .body-copy {
+  max-width: 33ch;
+  margin: 0 0 .4em;
+  color: var(--roast-muted);
+  font-size: clamp(1.13rem, 1.78vw, 1.62rem);
+  line-height: 1.55;
+}
+
+.roast-chapters {
+  display: grid;
+  gap: clamp(53px, 8.5vw, 135px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roast .journey-panel {
+  background: transparent;
+  --step-accent: var(--roast-copper);
+}
+
+.roast-chapter-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(25px, 6vw, 110px);
+}
+
+.roast .roast-raw { --step-accent: #bbc39e; }
+.roast .roast-finish { --step-accent: #e8bc78; }
+.roast-chapter-copy { border-top: 1px solid var(--roast-line); padding-top: 14px; }
+
+.roast-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--step-accent);
+  font-size: .79rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  font-variant-numeric: tabular-nums;
+}
+
+.roast-number::after {
+  content: "";
+  width: 32px;
+  border-top: 1px solid currentColor;
+  opacity: .7;
+}
+
+.roast-chapter h3 {
+  margin-block: 12px 15px;
+  font: 730 clamp(1.47rem, 3.04vw, 3.5rem)/1.14 var(--display);
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+}
+
+.roast-chapter-copy p {
+  max-width: 44ch;
+  color: var(--roast-muted);
+  font-size: clamp(.99rem, 1.27vw, 1.2rem);
+  line-height: 1.72;
+}
+
+.roast-macro .image-frame { aspect-ratio: 1.66; }
+.roast-macro img { object-position: center; }
+
+.roast-transform .roast-chapter-inner {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 43px);
+}
+
+.roast-transform .roast-chapter-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+  align-items: end;
+  gap: 12px clamp(20px, 4vw, 70px);
+}
+.roast-transform h3 { margin-bottom: 0; }
+
+.roast-process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .53fr) minmax(0, 1.47fr);
+  align-items: end;
+  gap: clamp(13px, 2.45vw, 42px);
+}
+
+.roast-drum .image-frame { aspect-ratio: 1.05; }
+.roast-drum img { object-position: 55% center; }
+.roast .roast-film .image-frame { aspect-ratio: 1.8; }
+.roast .roast-film .film-toggle { z-index: 2; }
+.roast-drum figcaption, .roast .roast-film figcaption { color: var(--roast-muted); }
+
+.roast-finish .roast-chapter-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); }
+.roast-finish figure { grid-row: 1; grid-column: 1; }
+.roast-finish .roast-chapter-copy { grid-row: 1; grid-column: 2; }
+
+.roast-outro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 35px;
+  margin-top: clamp(32px, 6vw, 92px);
+  padding-top: 12px;
+  border-top: 1px solid var(--roast-line);
+}
+
+.roast-outro p { color: var(--roast-muted); font-size: .84rem; }
+.roast-outro .text-link { flex: 0 0 auto; margin: 0; }
+
+.roast:has(.roast-scroll.journey-cinema)::before { display: none; }
+.roast-scroll.journey-cinema .journey-stage {
+  --journey-from: var(--roast-graphite);
+  --journey-to: var(--roast-ember);
+}
+.roast-scroll.journey-cinema .roast-chapters { gap: 0; }
+.roast-scroll.journey-cinema .roast-chapter-inner {
+  height: 100%;
+  padding-block: clamp(77px, 11svh, 119px) clamp(27px, 5svh, 52px);
+}
+.roast-scroll.journey-cinema .roast-transform .roast-chapter-inner {
+  align-content: center;
+  gap: clamp(16px, 3svh, 42px);
+}
+.roast-scroll.journey-cinema .roast-macro .image-frame {
+  aspect-ratio: auto;
+  height: min(59svh, 635px);
+}
+.roast-scroll.journey-cinema .roast-film .image-frame {
+  aspect-ratio: auto;
+  height: min(49svh, 550px);
+}
+.roast-scroll.journey-cinema .roast-drum .image-frame {
+  aspect-ratio: auto;
+  height: min(32svh, 330px);
+}
+.roast-progress { color: var(--roast-muted); }
+.roast-progress li { color: inherit; }
+.roast-progress [aria-current] { color: #f1c48b; }
+.roast-scroll.journey-cinema + .roast-tail {
+  padding-top: clamp(32px, 6vw, 92px);
+  background: linear-gradient(var(--roast-finale), var(--ink));
+}
+.roast-scroll.journey-cinema + .roast-tail .roast-outro { margin-top: 0; }
+
+@media (max-width: 700px) {
+  .roast .roast-intro, .roast-chapter-inner, .roast-transform .roast-chapter-copy, .roast-finish .roast-chapter-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .roast-intro .body-copy { max-width: 38ch; }
+  .roast-macro .image-frame, .roast .roast-film .image-frame { aspect-ratio: 1.42; }
+  .roast-process-grid { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+  .roast-drum { width: min(74%, 310px); }
+  .roast-drum .image-frame { aspect-ratio: 1.68; }
+  .roast-finish figure, .roast-finish .roast-chapter-copy { grid-area: auto; }
+  .roast-outro { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 360px) {
+  .roast-transform h3 { font-size: 1.31rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roast-scroll.journey-cinema .roast-chapter .roast-chapter-copy {
+    animation: none;
+    transform: translateY(var(--stage-copy-y, 0px));
+  }
+  .roast-scroll.journey-cinema .roast-chapter figure { animation: none; }
+  .roast-scroll.journey-cinema .roast-chapter :is(.roast-macro, .roast-drum) img {
+    animation: none;
+    transform: translateY(var(--stage-parallax, 0px)) scale(1.055);
+    transition: none;
+  }
+  .roast-film:has(.film-toggle[data-paused="false"]) .image-frame::after {
+    content: "";
+    position: absolute;
+    inset: 17% 8% 15% 23%;
+    pointer-events: none;
+    background: linear-gradient(104deg, transparent 36%, #f5b98d21 47%, transparent 58%);
+    backdrop-filter: blur(.8px);
+    mask-image: radial-gradient(ellipse, black, transparent 68%);
+    animation: roast-heat 5.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes roast-heat {
+    0% { transform: translate(-5%, 10%) skewX(-5deg); opacity: .28; }
+    48% { transform: translate(3%, -4%) skewX(8deg); opacity: .7; }
+    100% { transform: translate(-1%, -15%) skewX(-6deg); opacity: .36; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .roast {
+      view-timeline-name: --roast-passage;
+      view-timeline-axis: block;
+    }
+    .roast::before {
+      animation: roast-glow auto linear both;
+      animation-timeline: --roast-passage;
+      animation-range: entry 80% exit 35%;
+    }
+
+    .roast-chapter {
+      view-timeline-name: --roast-chapter;
+      view-timeline-axis: block;
+    }
+    .roast-chapter .roast-chapter-copy {
+      animation: roast-copy auto cubic-bezier(.14,.72,.26,1) both;
+      animation-timeline: --roast-chapter;
+      animation-range: entry 0% cover 36%;
+    }
+    .roast-chapter .roast-macro img, .roast-chapter .roast-drum img {
+      animation: roast-push auto linear both;
+      animation-timeline: --roast-chapter;
+      animation-range: entry 1% cover 69%;
+    }
+    .roast-chapter figure:not(:focus-within) {
+      animation: roast-matte auto cubic-bezier(.18,.68,.26,1) both;
+      animation-timeline: --roast-chapter;
+      animation-range: entry 3% cover 40%;
+    }
+    .roast-transform:focus-within .roast-chapter-copy {
+      animation: none;
+    }
+
+    @keyframes roast-glow {
+      0% { opacity: .21; }
+      39% { opacity: .85; }
+      67% { opacity: 1; }
+      100% { opacity: .58; }
+    }
+    @keyframes roast-copy {
+      from { transform: translateY(36px); opacity: .65; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes roast-push {
+      from { transform: translateY(2.4%) scale(1.13); }
+      to { transform: translateY(-1.9%) scale(1.045); }
+    }
+    @keyframes roast-matte {
+      from { clip-path: inset(0 10% 27% 0); }
+      to { clip-path: inset(0); }
+    }
+  }
+}
