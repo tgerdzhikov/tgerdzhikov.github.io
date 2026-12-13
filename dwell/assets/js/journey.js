@@ -2,6 +2,7 @@
 
 const journey = document.querySelector('#journey');
 const desktopJourney = matchMedia('(min-width: 1000px) and (min-height: 610px)');
+const portraitJourney = matchMedia('(max-width: 999px) and (orientation: portrait) and (min-height: 550px)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const smooth = (value) => value * value * (3 - 2 * value);
@@ -42,9 +43,10 @@ const journeys = [journey, ...document.querySelectorAll('[data-scroll-journey]')
   return { root, run, stage, progress, panels, steps, blends, currentStep: 0, position: null };
 });
 const stageBlends = journeys.flatMap(route => route.blends);
+const verticalBlends = [...sceneBlends, ...stageBlends];
+const previousTones = new WeakMap();
 const photos = [...document.querySelectorAll('.editorial-main .image-frame, .people .image-frame, .moments .image-frame')];
 let scheduled = false;
-let cinematic = false;
 
 const revealObserver = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
@@ -54,8 +56,10 @@ const revealObserver = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '0px 0px -9% 0px' });
 
-for (const element of document.querySelectorAll('.reveal')) {
-  if (element.getBoundingClientRect().top < innerHeight * .91) continue;
+const reveals = [...document.querySelectorAll('.reveal')].filter(element =>
+  element.getBoundingClientRect().top >= innerHeight * .91
+);
+for (const element of reveals) {
   element.classList.add('is-waiting');
   revealObserver.observe(element);
 }
@@ -68,18 +72,33 @@ const imageObserver = new IntersectionObserver((entries, observer) => {
   }
 }, { rootMargin: '650px 0px' });
 
-for (const { run, stage, panels } of journeys) {
+function goToStep(route, index, behavior) {
+  const bounds = route.run.getBoundingClientRect();
+  const travel = bounds.height - route.stage.offsetHeight;
+  window.scrollTo({ top: scrollY + bounds.top + travel * index / (route.panels.length - 1), behavior });
+}
+
+for (const route of journeys) {
+  const { run, stage, panels, steps } = route;
   imageObserver.observe(run);
+  route.buttons = steps.map((step, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = step.textContent;
+    const heading = panels[index].querySelector('h3');
+    heading.id = heading.dataset.i + '-heading';
+    button.setAttribute('aria-labelledby', heading.id);
+    button.addEventListener('click', () => goToStep(route, index, 'smooth'));
+    return button;
+  });
   stage.addEventListener('focusin', ({ target }) => {
-    if (!cinematic || !target.matches(':focus-visible')) return;
+    if (!route.cinematic || !target.matches(':focus-visible')) return;
     const index = panels.indexOf(target.closest('.journey-panel'));
     if (index < 0) return;
     const bounds = target.getBoundingClientRect();
     const viewport = stage.getBoundingClientRect();
     if (bounds.left >= viewport.left && bounds.right <= viewport.right) return;
-    const route = run.getBoundingClientRect();
-    const travel = route.height - innerHeight;
-    window.scrollTo({ top: scrollY + route.top + travel * index / (panels.length - 1), behavior: 'instant' });
+    goToStep(route, index, 'instant');
   });
 }
 
@@ -115,7 +134,7 @@ function paint() {
   scheduled = false;
   if (reduceMotion.matches) return;
   const height = innerHeight;
-  const blends = cinematic ? sceneBlends : [...sceneBlends, ...stageBlends];
+  const blends = journeys[0].cinematic ? sceneBlends : verticalBlends;
   const tones = blends.map(element => {
     const rect = element.getBoundingClientRect();
     const position = clamp((height * .89 - (rect.top + rect.height / 2)) / (height * .8));
@@ -123,53 +142,83 @@ function paint() {
   });
   const imageMotion = photos.map(element => {
     const rect = element.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < height ? clamp((height - rect.top) / (height + rect.height)) : null;
+    if (rect.bottom <= 0 || rect.top >= height) return null;
+    const distance = portraitJourney.matches ? Math.min(24, rect.height * .09) : 9;
+    return { amount: clamp((height - rect.top) / (height + rect.height)), distance };
   });
-  const routes = cinematic ? journeys.map(({ run }) => run.getBoundingClientRect()) : [];
+  const routes = journeys.map(route => route.cinematic ? route.run.getBoundingClientRect() : null);
 
   for (const [index, blend] of blends.entries()) {
+    if (previousTones.get(blend) === tones[index]) continue;
+    previousTones.set(blend, tones[index]);
     const advance = tones[index] * 44;
     blend.style.setProperty('--blend-start', (54 - advance) + '%');
     blend.style.setProperty('--blend-end', (90 - advance) + '%');
   }
   for (const [index, photo] of photos.entries()) {
-    const amount = imageMotion[index];
-    if (amount === null) continue;
-    photo.style.setProperty('--photo-y', ((amount - .5) * 9) + 'px');
+    if (!imageMotion[index]) continue;
+    const { amount, distance } = imageMotion[index];
+    photo.style.setProperty('--photo-y', ((amount - .5) * distance) + 'px');
     photo.style.setProperty('--photo-zoom', (1.055 + Math.sin(amount * Math.PI) * .035).toFixed(4));
   }
   for (const [index, bounds] of routes.entries()) {
+    if (!bounds) continue;
     const route = journeys[index];
-    const travel = Math.max(1, bounds.height - height);
-    updateJourney(route, clamp(-bounds.top / travel) * (route.panels.length - 1));
+    const travel = Math.max(1, bounds.height - route.stageHeight);
+    let position = clamp(-bounds.top / travel) * (route.panels.length - 1);
+    if (portraitJourney.matches) {
+      // Give each caption a stable reading interval between swipes.
+      const step = Math.floor(position);
+      position = step + smooth(clamp((position - step - .12) / .76));
+    }
+    updateJourney(route, position);
   }
 }
 
 function schedulePaint() {
+  if (reduceMotion.matches && journeys.some(route => route.cinematic)) {
+    updateMode();
+    return;
+  }
   if (scheduled || reduceMotion.matches) return;
   scheduled = true;
   requestAnimationFrame(paint);
 }
 
 function updateMode() {
-  cinematic = desktopJourney.matches && !reduceMotion.matches;
-  for (const { root, progress } of journeys) {
-    root.classList.toggle('journey-cinema', cinematic);
-    progress.hidden = !cinematic;
+  const mobile = portraitJourney.matches;
+  const enabled = (desktopJourney.matches || mobile) && !reduceMotion.matches;
+  for (const route of journeys) {
+    const { root, progress, stage, panels } = route;
+    root.classList.toggle('journey-cinema', enabled);
+    route.stageHeight = stage.offsetHeight;
+    // Large text and short viewports must never leave content clipped.
+    const fits = !mobile || panels.every(panel => panel.firstElementChild.scrollHeight <= route.stageHeight + 1);
+    route.cinematic = enabled && fits;
+    root.classList.toggle('journey-cinema', route.cinematic);
+    progress.hidden = !route.cinematic;
+    route.steps.forEach((step, index) => {
+      const button = route.buttons[index];
+      if (mobile && !button.isConnected) step.replaceChildren(button);
+      if (!mobile && button.isConnected) step.textContent = button.textContent;
+    });
   }
   if (reduceMotion.matches) {
     for (const blend of [...sceneBlends, ...stageBlends]) {
       blend.style.removeProperty('--blend-start');
       blend.style.removeProperty('--blend-end');
+      previousTones.delete(blend);
     }
   }
   schedulePaint();
 }
 
 window.addEventListener('scroll', schedulePaint, { passive: true });
-window.addEventListener('resize', schedulePaint);
+window.addEventListener('resize', updateMode);
 window.addEventListener('load', schedulePaint);
-document.fonts.ready.then(schedulePaint);
+document.fonts.ready.then(updateMode);
+new MutationObserver(updateMode).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+portraitJourney.addEventListener('change', updateMode);
 desktopJourney.addEventListener('change', updateMode);
 reduceMotion.addEventListener('change', updateMode);
 updateMode();
