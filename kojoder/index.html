@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#141311">
+  <meta name="description" content="Демонстрационен сайт за KOJODER TATTOO. Живо платно — татуировки и пиърсинг в София и Хасково.">
+  <title>KOJODER TATTOO — Living Canvas</title>
+  <link rel="icon" href="assets/ink-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/process-hero.jpg" as="image" media="(min-width: 761px)">
+  <link rel="preload" href="assets/process-hero-mobile.jpg" as="image" media="(max-width: 760px)">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="professional-edition">
+  <a class="skip" href="#main" data-copy="skip">Към съдържанието</a>
+  <div class="demo-banner" data-copy="demo">Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на KOJODER TATTOO.</div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="KOJODER TATTOO">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><use href="assets/ink-mark.svg#mark"/></svg>
+        <span>KOJODER <small>TATTOO</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span data-copy="menu">Меню</span><span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" data-aria="navLabel" aria-label="Основна навигация">
+        <a href="#founder" data-copy="navStory">История</a>
+        <a href="#gallery" data-copy="navArt">Изкуство</a>
+        <a href="#artists" data-copy="navArtists">Артисти</a>
+        <a href="#studios" data-copy="navStudios">Студиа</a>
+      </nav>
+      <div class="header-actions">
+        <button id="language" type="button" aria-label="English">EN</button>
+        <a class="header-book" href="#studios"><span data-copy="booking">Запази консултация</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-visual" aria-hidden="true">
+        <picture><source media="(max-width: 760px)" srcset="assets/process-hero-mobile.jpg"><img class="hero-poster" src="assets/process-hero.jpg" width="1280" height="720" alt="" fetchpriority="high"></picture>
+        <video class="hero-video" muted playsinline loop preload="none" hidden></video>
+        <svg class="hero-traces" viewBox="0 0 720 510" fill="none" preserveAspectRatio="xMidYMid slice">
+          <path pathLength="1" d="M75 503C256 390 163 298 347 290S599 208 673 28M196 508C286 428 213 333 405 326S647 216 710 70M300 496C420 415 376 383 524 330S666 241 714 174"/>
+        </svg>
+      </div>
+      <div class="hero-content wrap">
+        <p class="eyebrow hero-label" data-copy="heroTag">ТАТУ СТУДИО / СОФИЯ И ХАСКОВО</p>
+        <h1 id="hero-title"><span>KOJODER</span> <em>TATTOO</em></h1>
+        <p class="hero-line" data-copy="heroLine">Кожата е платно. Историята е твоя.</p>
+        <p class="hero-intro" data-copy="heroIntro">Татуировки и пиърсинг в София и Хасково.</p>
+        <div class="hero-actions">
+          <a class="button button-red" href="#gallery"><span data-copy="discover">Открий изкуството</span><span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="#studios"><span data-copy="booking">Запази консултация</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-foot wrap">
+        <a class="scroll-link" href="#gallery"><span aria-hidden="true">↓</span><span data-copy="scroll">Потопи се</span></a>
+        <small data-copy="heroCredit">Тренировъчна кожа · Michael Burrows / Pexels</small>
+        <button class="motion-button" type="button" data-aria="pauseMotion" aria-label="Спри движение"><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <p class="eyebrow" data-copy="galleryLabel">ТАТУИРОВЪЧНИ РЕФЕРЕНЦИИ</p>
+        <div class="section-heading">
+          <h2 class="editorial" id="gallery-title"><span data-copy="galleryTitle">Изкуство</span> <em data-copy="galleryAccent">върху кожа.</em></h2>
+          <p class="body-copy" data-copy="galleryIntro"></p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="founder paper" id="founder" aria-labelledby="founder-title">
+      <div class="wrap founder-grid">
+        <div class="founder-text">
+          <p class="eyebrow" data-copy="founderLabel">Историята на KOJODER</p>
+          <h2 class="editorial" id="founder-title"><span data-copy="founderTitle">Човекът зад</span> <em data-copy="founderAccent">мастилото.</em></h2>
+          <p class="body-copy" data-copy="founderText"></p>
+          <p class="body-copy" data-copy="founderText2"></p>
+          <a class="text-link" data-link="interview" data-copy="founderSource">За студиото в GoGuide</a>
+        </div>
+        <div class="founder-chronology reveal">
+          <div><time datetime="2014">2014</time><p data-copy="founderYearOne">Васил Делчев на първото Bulgaria Tattoo Expo.</p></div>
+          <div><time datetime="2020">2020</time><p data-copy="founderYearTwo">Регистрация на дружеството и отваряне на обекта в София.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace paper" id="space" aria-labelledby="workspace-title">
+      <div class="wrap workspace-inner">
+        <p class="eyebrow" data-copy="workspaceLabel">Подготовка на работното място</p>
+        <div class="section-heading">
+          <h2 class="editorial" id="workspace-title"><span data-copy="workspaceTitle">Преди</span> <em data-copy="workspaceAccent">първата линия.</em></h2>
+          <p class="body-copy" data-copy="workspaceText"></p>
+        </div>
+        <div class="process-layout" id="process-tools"></div>
+      </div>
+    </section>
+
+    <section class="collective paper" id="artists" aria-labelledby="artists-title">
+      <div class="wrap">
+        <p class="eyebrow" data-copy="collectiveLabel">Творчески колектив</p>
+        <div class="section-heading">
+          <h2 class="editorial" id="artists-title"><span data-copy="collectiveTitle">Различни ръце.</span> <em data-copy="collectiveAccent">Различни светове.</em></h2>
+          <p class="body-copy" data-copy="collectiveIntro"></p>
+        </div>
+        <div class="artist-grid" id="artist-grid"></div>
+      </div>
+    </section>
+
+    <section class="dragon paper" id="dragon" aria-labelledby="dragon-title">
+      <span id="art"></span>
+      <div class="wrap dragon-heading">
+        <p class="eyebrow" data-copy="dragonLabel">Една рисунка в четири етапа</p>
+        <h2 class="editorial" id="dragon-title"><span data-copy="dragonTitle">От скицата</span> <em data-copy="dragonAccent">до човешката кожа.</em></h2>
+        <p class="body-copy" data-copy="dragonIntro"></p>
+      </div>
+      <div class="wrap dragon-grid" id="dragon-track">
+        <div class="dragon-panel">
+          <div class="dragon-frame" id="dragon-frame" role="img" aria-label="Графитна скица на японски дракон">
+            <div class="study-plates" aria-hidden="true">
+              <img src="assets/study-sketch.jpg" width="764" height="508" decoding="async" loading="lazy" alt="">
+              <img src="assets/study-contour.jpg" width="764" height="508" decoding="async" loading="lazy" alt="">
+              <img src="assets/study-depth.jpg" width="764" height="508" decoding="async" loading="lazy" alt="">
+              <img src="assets/study-colour.jpg" width="764" height="508" decoding="async" loading="lazy" alt="">
+            </div>
+          </div>
+          <p class="study-credit" data-copy="studyCredit">Генерирана художествена визуализация за демото.</p>
+          <div class="dragon-progress" aria-hidden="true"><span></span></div>
+          <div class="stage-controls" id="stage-controls" role="group" data-aria="stageChoice" aria-label="Избери етап"></div>
+        </div>
+        <div class="stage-steps" id="stage-steps"></div>
+      </div>
+    </section>
+
+    <section class="studios paper" id="studios" aria-labelledby="studios-title">
+      <div class="wrap">
+        <p class="eyebrow" data-copy="studiosLabel">Локации и контакти</p>
+        <div class="section-heading">
+          <h2 class="editorial" id="studios-title"><span data-copy="studiosTitle">Два града.</span> <em data-copy="studiosAccent">Една философия.</em></h2>
+          <p class="body-copy" data-copy="selectHint"></p>
+        </div>
+        <div class="studio-options" id="studio-options" role="group" data-aria="studioChoice" aria-label="Избери локация"></div>
+        <div class="studio-details" id="studio-details" aria-live="polite" aria-atomic="true"></div>
+        <nav class="studio-socials" data-aria="socialLabel" aria-label="Социални профили">
+          <a class="text-link" data-link="instagram">Instagram</a>
+          <a class="text-link" data-link="facebook">Facebook</a>
+          <a class="text-link" data-link="email" data-copy="mail">Пиши на студиото</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="ending" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow" data-copy="endLabel">Твоята история</p>
+        <h2 class="editorial" id="contact-title"><span data-copy="endTitle">Всяка история</span> <em data-copy="endAccent">заслужава своя форма.</em></h2>
+        <p class="body-copy" data-copy="endText"></p>
+        <a class="button button-red" href="#studios"><span data-copy="studioChoice">Избери локация</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#top"><span>KOJODER <small>TATTOO</small></span></a>
+      <p data-copy="demo">Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на KOJODER TATTOO.</p>
+      <a class="text-link" data-link="email" data-copy="mail">Пиши на студиото</a>
+      <a class="text-link" href="#top" data-copy="backTop">Горе</a>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-body">
+      <button type="button" class="lightbox-close" data-aria="close" aria-label="Затвори">×</button>
+      <img alt="" id="lightbox-image">
+      <div class="lightbox-footer">
+        <button type="button" class="lightbox-prev" data-aria="previous" aria-label="Предишна творба">←</button>
+        <div><h2 id="lightbox-title"></h2><p></p><small class="lightbox-credit"></small></div>
+        <button type="button" class="lightbox-next" data-aria="next" aria-label="Следваща творба">→</button>
+      </div>
+    </div>
+  </dialog>
+  <noscript><p class="no-script">За интерактивните сцени е нужен JavaScript. / Interactive scenes require JavaScript. <a href="tel:+359883482374">+359 88 348 2374</a></p></noscript>
+</body>
+</html>
