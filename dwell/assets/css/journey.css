@@ -1,7 +1,6 @@
 :root {
   --blend-size: clamp(66px, 13svh, 146px);
   --scene-pad: clamp(72px, 10.2vw, 164px);
-  --motion-ease: cubic-bezier(.2,.72,.24,1);
 }
 [data-tone="paper"] { --tone: var(--paper); }
 [data-tone="ink"] { --tone: var(--ink); }
@@ -67,13 +66,13 @@
   margin-bottom: clamp(12px, 2vw, 27px);
   padding-top: 10px;
   border-top: 1px solid #19191944;
-  font: 800 .78rem/1.2 var(--body);
+  font: 800 var(--fs-xs)/1.2 var(--body);
   letter-spacing: .16em;
 }
 .journey-panel-copy { container-type: inline-size; }
 .journey-panel h3 {
-  font: 750 clamp(1.7rem, 3.8vw, 4rem)/1.12 var(--display);
-  font-size: clamp(1.7rem, min(3.8vw, 11.5cqi), 4rem);
+  font: 750 var(--fs-lg)/1.12 var(--display);
+  font-size: min(var(--fs-lg), 11.5cqi);
   letter-spacing: -.055em;
   overflow-wrap: anywhere;
 }
@@ -107,14 +106,14 @@
   align-items: start;
   gap: 20px;
   pointer-events: none;
-  font-size: .73rem;
+  font-size: var(--fs-xs);
   font-weight: 850;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
 .journey-progress ol { display: flex; padding: 0; margin: 0; gap: clamp(10px, 1.8vw, 30px); list-style: none; }
 .journey-progress li { position: relative; padding-bottom: 9px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.journey-progress li::after { content: ""; position: absolute; inset: auto 0 0; border-top: 2px solid currentColor; scale: 0 1; transform-origin: left center; transition: scale .35s var(--motion-ease); }
+.journey-progress li::after { content: ""; position: absolute; inset: auto 0 0; border-top: 2px solid currentColor; scale: 0 1; transform-origin: left center; transition: scale .35s var(--ease); }
 .journey-progress [aria-current]::after { scale: 1 1; }
 .journey-cinema .journey-track { display: flex; height: 100%; transform: translate3d(var(--journey-x, 0%), 0, 0); }
 .journey-cinema .journey-panel { flex: 0 0 100%; min-width: 0; background: transparent; }
@@ -154,11 +153,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { --stagger: 0ms; transition: opacity .55s var(--motion-ease) var(--stagger); }
+  .reveal { --stagger: 0ms; transition: opacity .55s var(--ease) var(--stagger); }
   .reveal.is-waiting:not(:focus-within) { opacity: .62; }
   .reveal h2 > span, .reveal h2 > em, .journey-panel-copy h3 {
     display: inline-block;
-    transition: clip-path .76s var(--motion-ease), transform .76s var(--motion-ease);
+    transition: clip-path .76s var(--ease), transform .76s var(--ease);
     clip-path: inset(-25% -10% -30% -10%);
   }
   .reveal h2 > em { transition-delay: .11s; }
@@ -166,22 +165,18 @@
   .reveal.is-waiting:not(:focus-within) h3 { clip-path: inset(0 0 100% 0); transform: translateY(28px); }
   .reveal .image-frame {
     clip-path: inset(0);
-    transition: clip-path .95s var(--motion-ease) var(--stagger);
+    transition: clip-path .95s var(--ease) var(--stagger);
   }
   .reveal.is-waiting:not(:focus-within) .image-frame { clip-path: inset(0 12% 100% 0); }
   .editorial-main .image-frame img, .people .image-frame img, .moments .image-frame img {
     transform: translateY(var(--photo-y, 0px)) scale(var(--photo-zoom, 1.045));
     transition: none;
   }
-  .collection-card { transition: transform .68s var(--motion-ease) var(--stagger), opacity .55s var(--motion-ease) var(--stagger); }
-  .collection-card.is-waiting:not(:focus-within) { transform: translateY(32px); }
-  .collection-card:nth-child(2) { --stagger: 110ms; }
-  .collection-card:nth-child(3) { --stagger: 220ms; }
   .journey-cinema .journey-panel :is(.reveal, .reveal.is-waiting) { opacity: 1; }
   .journey-cinema .journey-panel :is(.reveal, .reveal.is-waiting) h3 { clip-path: none; transform: none; }
   .journey-cinema .journey-panel :is(.reveal, .reveal.is-waiting) .image-frame { clip-path: inset(0 var(--stage-inset, 0%) 0 0); transition: none; }
   @media (hover: hover) {
     .button:hover > span[aria-hidden], .image-button:hover .card-arrow { transform: translate(2px, -2px); }
-    .button > span[aria-hidden] { transition: transform .23s var(--motion-ease); }
+    .button > span[aria-hidden] { transition: transform .23s var(--ease); }
   }
 }

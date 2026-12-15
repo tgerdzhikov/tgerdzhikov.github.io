@@ -2,8 +2,10 @@ const dwell = {
   business: {
     year: 2018,
     address: { bg: 'ул. „Пролет“ 2, Пловдив', en: '2 Prolet Street, Plovdiv' },
+    // ПРОВЕРИ ЛИЧНО: телефонът е от публични справки (Забелязано в Пловдив, Vereda) и не е потвърден от фирмата.
     phone: '+359 89 961 7676',
     author: 'gerdzikovt@gmail.com',
+    // ПРОВЕРИ ЛИЧНО: за делнично отваряне няма час (източниците дават 09:00 и 10:00); събота и неделя са от няколко справки.
     hours: [
       { bg: 'Понеделник – петък', en: 'Monday – Friday', time: null },
       { bg: 'Събота', en: 'Saturday', time: '10:00–18:00' },
@@ -33,8 +35,6 @@ const dwell = {
     heroDemo: ['Демонстрационен сайт', 'Demonstration website'],
     pauseHero: ['Спри началното видео', 'Pause the opening film'],
     playHero: ['Пусни началното видео', 'Play the opening film'],
-    pauseRoast: ['Спри видеото за изпичане', 'Pause the roasting film'],
-    playRoast: ['Пусни видеото за изпичане', 'Play the roasting film'],
     artLabel: ['Кафето като изкуство', 'Coffee as art'],
     artTitle: ['Всичко започва', 'It all starts'],
     artAccent: ['с една чаша.', 'with a cup.'],
@@ -49,18 +49,12 @@ const dwell = {
     roastBody: ['Всяко зърно носи потенциал. Топлината разкрива неговия характер, а вниманието към детайла превръща изпичането в изкуство.', 'Every bean holds potential. Heat reveals its character, and attention to detail makes roasting an art.'],
     rawTitle: ['Суровото зърно', 'The raw bean'],
     rawBody: ['Матово зелено, с фина бразда по средата. Това е семето на кафения плод, преди да се появи познатият аромат на изпечено кафе.', 'Matte green, with a fine crease down the middle. This is the seed of the coffee cherry, before it develops the familiar aroma of roasted coffee.'],
-    rawAlt: ['Неизпечени зелени кафени зърна с ясно видима текстура', 'Close-up of the textured surface of unroasted green coffee beans'],
     transformTitle: ['Трансформацията', 'The transformation'],
     transformBody: ['Докато зърната се движат в барабана, топлината променя цвета им от зелено към златисто и кафяво. В края на изпичането те се изсипват в охлаждащата тава.', 'As the beans tumble in the drum, heat takes them from green to golden and then brown. At the end of the roast, they drop into the cooling tray.'],
-    roastDrumAlt: ['Зелени кафени зърна в барабана на пекарна', 'Green coffee beans inside a roasting drum'],
-    roastDrumCaption: ['В барабана', 'Inside the drum'],
-    roastProcessAlt: ['Изпечени зърна се изсипват от пекарната в охлаждащата тава', 'Roasted beans falling from the roaster into a cooling tray'],
     finishTitle: ['Характерът', 'The character'],
     finishBody: ['По-тъмен цвят, по-релефна повърхност и ароматът, който познаваме от чашата. Изпеченото зърно носи следите от топлината.', 'A deeper colour, a more textured surface and the aroma we recognise in the cup. The roasted bean bears the marks of heat.'],
-    roastHistory: ['Според интервю за Beautyfeed семейството зад DWELL започва да изпича собствена селекция през 2023 г.', 'In a Beautyfeed interview, the family behind DWELL said they began roasting their own selection in 2023.'],
+    roastHistory: ['Собствена селекция изпичаме от 2023 г.', 'We have been roasting our own selection since 2023.'],
     toCollection: ['Към селекцията', 'Explore the selection'],
-    roastAlt: ['Изпечени кафени зърна в близък план', 'Close-up of roasted coffee beans'],
-    roastCaption: ['След изпичането · Примерен кадър', 'After roasting · Illustrative footage'],
     collectionLabel: ['Селекцията', 'The selection'],
     collectionTitle: ['Как пиеш', 'How do you'],
     collectionAccent: ['кафето си?', 'take your coffee?'],
@@ -97,7 +91,7 @@ const dwell = {
     peopleBody: ['След години работа на кораби Николай се връща в Пловдив и открива света на кафето. Със съпругата си Диана преобразяват малък бар на ул. „Пролет“ в място, съобразено с техния вкус и ритъм.', 'After years of working on ships, Nikolay returned to Plovdiv and discovered the world of coffee. With his wife Diana, he turned a small bar on Prolet Street into a place with a rhythm of its own.'],
     tableAlt: ['Двама души с кафе около дървена маса', 'Two people sharing coffee at a wooden table'],
     tableCaption: ['Споделен момент · Примерна фотография', 'A shared moment · Illustrative photograph'],
-    storyLink: ['Историята в Beautyfeed', 'The story in Beautyfeed'],
+    storyLink: ['Писаха за нас', 'Written about us'],
     momentsLabel: ['Моментите', 'The moments'],
     momentsTitle: ['Остани още', 'Stay'],
     momentsAccent: ['малко.', 'a little longer.'],
@@ -113,25 +107,34 @@ const dwell = {
     backTop: ['Нагоре', 'Back to top'],
     demo: ['Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на DWELL Coffee Roastery.', 'Demo by Tihomir Gerdzhikov. This is not the official DWELL Coffee Roastery website.'],
     mediaNotice: ['Снимките и видеоматериалите са примерни — в истинския сайт ще бъдат ваши.', 'The photos and videos are illustrative. The official site would feature your own imagery.'],
-    close: ['Затвори', 'Close']
+    close: ['Затвори', 'Close'],
+    madeBy: ['Сайт от Studio TG', 'Site by Studio TG'],
+    beanLabel: ['Кафено зърно, което потъмнява от зелено към тъмнокафяво', 'A coffee bean that darkens from green to dark brown'],
+    showcaseLabel: ['Напитки в DWELL', 'Drinks at DWELL'],
+    slidesLabel: ['Напитки', 'Drinks'],
+    chooseLabel: ['Избери напитка', 'Choose a drink'],
+    prevDrink: ['Предишна напитка', 'Previous drink'],
+    nextDrink: ['Следваща напитка', 'Next drink'],
+    slideOf: ['{n} от {total}', '{n} of {total}'],
+    moreAction: ['Подробности', 'Details']
   },
   coffee: [
     {
-      image: 'espresso.jpg',
+      image: 'espresso.webp',
       title: ['Еспресо', 'Espresso'],
       alt: ['Керамична чаша под еспресо машина', 'A ceramic cup beneath an espresso machine'],
       text: ['За кратка пауза и концентриран вкус. DWELL предлага и двойно еспресо.', 'A short pause and a concentrated taste. DWELL also serves a double espresso.'],
       preparation: ['Екстракция с еспресо машина', 'Extracted with an espresso machine']
     },
     {
-      image: 'filter.jpg',
+      image: 'filter.webp',
       title: ['Филтър кафе', 'Filter coffee'],
       alt: ['Филтър V60 и керамична чаша', 'V60 dripper and ceramic mug'],
       text: ['Филтър кафето е част от менюто на DWELL. Попитай на бара кое кафе приготвят днес.', 'Filter coffee is on the DWELL menu. Ask at the bar which coffee is brewing today.'],
       preparation: ['V60 или batch brew, според публичното описание', 'V60 or batch brew, as listed in the public café guide']
     },
     {
-      image: 'cappuccino.jpg',
+      image: 'cappuccino.webp',
       title: ['Капучино', 'Cappuccino'],
       alt: ['Капучино с лате арт в керамична чаша на слънчева маса', 'Cappuccino with latte art in a ceramic cup on a sunlit table'],
       text: ['Еспресо и мляко с фина пяна. В публичното меню на DWELL е описан и вариант с двоен шот.', 'Espresso and finely textured milk. A double-shot version also appears in DWELL’s publicly reported menu.'],
@@ -140,13 +143,13 @@ const dwell = {
   ],
   moments: [
     {
-      image: 'cups.jpg',
+      image: 'cups.webp',
       title: ['Кафе за двама', 'Coffee for two'],
       alt: ['Еспресо и лате на маса в кафене', 'Espresso and latte on a café table'],
       text: ['Две чаши и време за разговор. Илюстративен кадър от Pexels.', 'Two cups and time to talk. Illustrative photograph from Pexels.']
     },
     {
-      image: 'pause.jpg',
+      image: 'pause.webp',
       title: ['Малка пауза', 'A short pause'],
       alt: ['Чаша кафе и отворена книга до прозорец', 'Coffee and an open book beside a window'],
       text: ['Още няколко страници до прозореца. Илюстративен кадър от Pexels.', 'A few more pages by the window. Illustrative photograph from Pexels.']

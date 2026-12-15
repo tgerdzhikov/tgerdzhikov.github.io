@@ -1,0 +1,85 @@
+/* Витрина „Как пиеш кафето си?“: плъзгане по хоризонтала, фонът и акцентът се сменят с напитката. */
+.showcase {
+  --show-bg: #ead7bb;
+  --show-accent: #7a3f17;
+  padding: clamp(22px, 4.5vw, 72px);
+  background: var(--show-bg);
+  transition: background-color .6s var(--ease);
+}
+.showcase[data-drink="1"] { --show-bg: #d9e2cf; --show-accent: #36603f; }
+.showcase[data-drink="2"] { --show-bg: #f0dccf; --show-accent: #9b4a2a; }
+.showcase .eyebrow i { background: var(--show-accent); }
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  cursor: grab;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.carousel-track:focus-visible { outline-offset: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track { scroll-behavior: smooth; }
+  .carousel-track.is-dragging { scroll-behavior: auto; }
+}
+
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 80px);
+}
+.slide .image-frame { aspect-ratio: 1.05; grid-column: 2; grid-row: 1; user-select: none; }
+.slide .image-frame img { -webkit-user-drag: none; }
+.slide-copy { grid-column: 1; grid-row: 1; }
+.slide-count { color: var(--show-accent); font-size: var(--fs-xs); font-weight: 800; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+.slide-title { margin: 12px 0 14px; font: 750 var(--fs-lg)/1.1 var(--display); letter-spacing: -.05em; overflow-wrap: anywhere; }
+.slide-text { max-width: 36ch; font-size: var(--fs-md); line-height: 1.7; }
+.slide-more { margin-top: 24px; background: var(--show-accent); color: var(--paper); transition: background-color .6s var(--ease), color .22s var(--ease); }
+.slide-more:hover { background: var(--ink); }
+
+.carousel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: clamp(22px, 3vw, 38px); }
+.carousel-markers { display: flex; flex-wrap: wrap; gap: 8px; }
+.carousel-markers button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 1px solid #19191966;
+  border-radius: 30px;
+  background: transparent;
+  font: 750 var(--fs-sm)/1.2 var(--body);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.carousel-markers button[aria-current="true"] { background: var(--show-accent); border-color: var(--show-accent); color: var(--paper); }
+.carousel-markers button[aria-current="true"]::before { content: ""; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; }
+.carousel-controls { display: flex; gap: 8px; }
+.carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #19191988;
+  border-radius: 50%;
+  background: transparent;
+  font-size: var(--fs-base);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.carousel-controls button:hover { background: var(--show-accent); border-color: var(--show-accent); color: var(--paper); }
+
+@media (max-width: 700px) {
+  .slide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .slide .image-frame, .slide-copy { grid-column: 1; }
+  .slide .image-frame { aspect-ratio: 1.3; }
+  .slide-copy { grid-row: 2; }
+}

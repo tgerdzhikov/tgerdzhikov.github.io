@@ -7,6 +7,7 @@
 !/salon-ema-plovdiv/
 !/chorbadjii-plovdiv/
 !/anri-makeup/
+!/dwell/
 
 # неизползвани видеа (големи)
 anri-makeup/images/_neizpolzvani/
@@ -15,3 +16,11 @@ anri-makeup/images/_neizpolzvani/
 anri-makeup/vhodni-snimki/*
 !anri-makeup/vhodni-snimki/.gitkeep
 anri-makeup/.venv-media/
+
+# DWELL: качва се само сайтът (в репото папката е dwell/ с малки букви)
+dwell/.impeccable/
+dwell/QA*.md
+dwell/README.md
+dwell/SOURCES.md
+dwell/assets/images/*.jpg
+dwell/assets/videos/hero.mp4

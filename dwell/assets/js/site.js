@@ -50,13 +50,11 @@ compactNav.addEventListener('change', () => setMenu(false));
 
 const playingControls = [...document.querySelectorAll('.film-toggle')].map((button) => {
   const video = document.getElementById(button.getAttribute('aria-controls'));
-  const hero = video.id === 'hero-film';
-  const state = { button, video, hero, inView: false, preference: null };
+  const state = { button, video, inView: false, preference: null };
 
   function updateButton(paused) {
     button.dataset.paused = String(paused);
-    const key = hero ? (paused ? 'playHero' : 'pauseHero') : (paused ? 'playRoast' : 'pauseRoast');
-    button.querySelector('.sr-only').textContent = t(key);
+    button.querySelector('.sr-only').textContent = t(paused ? 'playHero' : 'pauseHero');
   }
 
   state.updateButton = () => updateButton(video.paused);
@@ -141,11 +139,13 @@ dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-function mountCards(containerId, items, type) {
-  const container = document.getElementById(containerId);
-  for (const [index, item] of items.entries()) {
+const cardTitles = [];
+
+function mountMoments() {
+  const container = document.getElementById('moment-cards');
+  for (const item of moments) {
     const article = document.createElement('article');
-    article.className = (type === 'collection' ? 'collection-card' : 'moment-card') + ' reveal';
+    article.className = 'moment-card reveal';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'image-button';
@@ -167,13 +167,6 @@ function mountCards(containerId, items, type) {
     const title = document.createElement('span');
     title.className = 'card-title';
     const name = document.createElement('span');
-    if (type === 'collection') {
-      const number = document.createElement('span');
-      number.className = 'card-index';
-      number.setAttribute('aria-hidden', 'true');
-      number.textContent = String(index + 1).padStart(2, '0');
-      title.append(number);
-    }
     title.append(name);
     const arrow = document.createElement('span');
     arrow.className = 'card-arrow';
@@ -181,16 +174,119 @@ function mountCards(containerId, items, type) {
     arrow.textContent = '↗';
     label.append(title, arrow);
     button.append(frame, label);
-    button.addEventListener('click', () => showDetails(item, type, button));
+    button.addEventListener('click', () => showDetails(item, 'moments', button));
     article.append(button);
     container.append(article);
     cardTitles.push({ title: name, item });
   }
 }
 
-const cardTitles = [];
-mountCards('coffee-cards', coffee, 'collection');
-mountCards('moment-cards', moments, 'moments');
+// Витрина: плъзгане с scroll-snap, фонът и акцентът следват напитката.
+const showcase = document.querySelector('.showcase');
+const track = document.querySelector('#coffee-cards');
+const markerNav = document.querySelector('.carousel-markers');
+const announcer = document.querySelector('.carousel [role="status"]');
+const slides = [];
+let currentDrink = 0;
+let announceTimer;
+
+function mountShowcase() {
+  for (const [index, item] of coffee.entries()) {
+    const slide = document.createElement('article');
+    slide.className = 'slide';
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+
+    const frame = document.createElement('div');
+    frame.className = 'image-frame';
+    const image = document.createElement('img');
+    image.src = 'assets/images/' + item.image;
+    image.width = 1100;
+    image.height = 1100;
+    image.loading = index ? 'lazy' : 'eager';
+    image.draggable = false;
+    frame.append(image);
+
+    const copy = document.createElement('div');
+    copy.className = 'slide-copy';
+    const count = document.createElement('p');
+    count.className = 'slide-count';
+    count.setAttribute('aria-hidden', 'true');
+    count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(coffee.length).padStart(2, '0');
+    const title = document.createElement('h3');
+    title.className = 'slide-title';
+    const text = document.createElement('p');
+    text.className = 'slide-text';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'button slide-more';
+    more.setAttribute('aria-haspopup', 'dialog');
+    more.setAttribute('aria-controls', dialog.id);
+    more.addEventListener('click', () => showDetails(item, 'collection', more));
+    copy.append(count, title, text, more);
+    slide.append(frame, copy);
+    track.append(slide);
+
+    const marker = document.createElement('button');
+    marker.type = 'button';
+    marker.addEventListener('click', () => goToDrink(index));
+    markerNav.append(marker);
+    slides.push({ item, slide, image, title, text, more, marker });
+  }
+}
+
+function renderShowcase() {
+  for (const [index, { item, slide, image, title, text, more, marker }] of slides.entries()) {
+    slide.setAttribute('aria-label', t('slideOf').replace('{n}', index + 1).replace('{total}', slides.length));
+    image.alt = local(item.alt);
+    title.textContent = marker.textContent = local(item.title);
+    text.textContent = local(item.text);
+    more.textContent = t('moreAction');
+    marker.setAttribute('aria-current', String(index === currentDrink));
+  }
+}
+
+function goToDrink(index, instant) {
+  const target = (index + slides.length) % slides.length;
+  track.scrollTo({ left: target * track.clientWidth, behavior: instant || motion.matches ? 'instant' : 'smooth' });
+}
+
+function setDrink(index) {
+  if (index === currentDrink) return;
+  currentDrink = index;
+  showcase.dataset.drink = index;
+  for (const [position, { marker }] of slides.entries()) marker.setAttribute('aria-current', String(position === index));
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { announcer.textContent = local(slides[index].item.title); }, 250);
+}
+
+track.addEventListener('scroll', () => setDrink(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+for (const button of document.querySelectorAll('.carousel-controls button')) {
+  button.addEventListener('click', () => goToDrink(currentDrink + Number(button.dataset.direction)));
+}
+
+// Мишката също плъзга (докосването и тракпадът скролват нативно).
+let drag;
+track.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return;
+  drag = { x: event.clientX, left: track.scrollLeft };
+  track.setPointerCapture(event.pointerId);
+  track.classList.add('is-dragging');
+});
+track.addEventListener('pointermove', (event) => {
+  if (drag) track.scrollLeft = drag.left - (event.clientX - drag.x);
+});
+function endDrag() {
+  if (!drag) return;
+  drag = null;
+  track.classList.remove('is-dragging');
+  goToDrink(Math.round(track.scrollLeft / track.clientWidth));
+}
+track.addEventListener('pointerup', endDrag);
+track.addEventListener('pointercancel', endDrag);
+
+mountShowcase();
+mountMoments();
 
 const urls = { ...business.urls, phone: 'tel:' + business.phone.replaceAll(' ', ''), author: 'mailto:' + business.author };
 for (const element of document.querySelectorAll('[data-url]')) element.href = urls[element.dataset.url];
@@ -204,6 +300,7 @@ function renderLanguage() {
   for (const node of document.querySelectorAll('[data-alt]')) node.alt = t(node.dataset.alt);
   for (const button of langButtons) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   for (const { title, item } of cardTitles) title.textContent = local(item.title);
+  renderShowcase();
   for (const state of playingControls) state.updateButton();
 
   const rows = business.hours.map((entry) => {
