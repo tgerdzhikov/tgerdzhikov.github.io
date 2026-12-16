@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#D6291F">
+  <title>Пицарела – примерен сайт на пицария</title>
+  <meta name="description" content="Примерен сайт на измислена пицария. Изработен от Studio TG.">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Снимки: само Pexels (безплатен лиценз). Автори и връзки — в CREDITS.md. -->
+
+  <a class="skip" href="#menu">Към менюто</a>
+
+  <p class="demo-bar">Примерен сайт от Studio TG · бизнесът е измислен</p>
+
+  <div class="info-bar">
+    <button type="button" class="num" data-demo-call><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg> 0888 000 000 <span>(примерен номер)</span></button>
+    <span>Всеки ден 11:00–23:00</span>
+    <span class="info-del">Безплатна доставка над 25 €</span>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Пицарела – начало">
+      <img src="assets/img/ing/pep-1.webp" alt="" width="34" height="34">
+      Пицарела
+    </a>
+    <nav aria-label="Главно меню">
+      <a href="#showcase">Шоукейс</a>
+      <a href="#menu">Меню</a>
+      <a href="#istoriya">Как се прави</a>
+      <a href="#otzivi">Отзиви</a>
+      <a href="#kontakti">Контакти</a>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Отвори количката">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 11h9.7l2-8H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg>
+      <span class="cart-count" data-count>0</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="fly near f1" data-speed="-1.1" src="assets/img/ing/tomato.webp" alt="">
+      <img class="fly f2" data-speed="1.4" src="assets/img/ing/basil-1.webp" alt="">
+      <img class="fly f3 opt" data-speed="-1.7" src="assets/img/ing/mush-1.webp" alt="">
+      <img class="fly near f4" data-speed="0.9" src="assets/img/ing/pep-1.webp" alt="">
+      <img class="fly far f5 opt" data-speed="-0.8" src="assets/img/ing/basil-2.webp" alt="">
+      <img class="fly far f6" data-speed="1.6" src="assets/img/ing/pep-2.webp" alt="">
+      <img class="fly far f7 opt flip" data-speed="-1.3" src="assets/img/ing/mush-1.webp" alt="">
+      <img class="fly far f8 opt flip" data-speed="1.2" src="assets/img/ing/tomato.webp" alt="">
+      <img class="fly f9 opt" data-speed="-1.5" src="assets/img/ing/pep-3.webp" alt="">
+      <img class="fly far f10 opt" data-speed="1" src="assets/img/ing/basil-3.webp" alt="">
+
+      <p class="kicker">Пица на дърва · свежо тесто · доставка</p>
+      <h1 id="hero-title" class="word"><span>Пицарела</span></h1>
+
+      <div class="hero-pizza">
+        <img src="assets/img/hero.jpg" width="1000" height="667" alt="Пица Маргарита с босилек, гледана отгоре" fetchpriority="high">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ring-path" d="M100 100m-90 0a90 90 0 1 1 180 0a90 90 0 1 1-180 0"/></defs>
+          <text><textPath href="#ring-path" textLength="560" lengthAdjust="spacing">пица на дърва • свежо тесто • горещо до вратата • </textPath></text>
+        </svg>
+      </div>
+
+      <div class="hero-cta">
+        <p class="lead">Тънко тесто, истинска фурна и съставки, които се виждат. Избери размер, добави, и поръчай за минута.</p>
+        <div class="btns">
+          <a class="btn btn-yellow" href="#menu">Виж менюто</a>
+          <button class="btn btn-ghost" type="button" data-demo-call>Обади се</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tapes" aria-hidden="true">
+      <div class="tape t-yellow"><div class="track"><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span><span>свежо тесто</span><span>•</span><span>гореща фурна</span><span>•</span><span>доставка до час</span><span>•</span></div></div>
+      <div class="tape t-green"><div class="track"><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span><span>30 и 40 см</span><span>•</span><span>повече сирене</span><span>•</span><span>повече босилек</span><span>•</span></div></div>
+    </div>
+
+    <section class="promises" aria-label="Обещания">
+      <ul>
+        <li><img src="assets/img/ing/tomato.webp" alt="" width="52" height="52"><h2>Пресни продукти</h2><p>Тесто, сос и сирена — приготвени същия ден.</p></li>
+        <li><img src="assets/img/ing/basil-2.webp" alt="" width="52" height="52"><h2>Доставка до час</h2><p>Горещо до вратата ви, обикновено до около час.</p></li>
+        <li><img src="assets/img/ing/pep-1.webp" alt="" width="52" height="52"><h2>Безплатна над 25 €</h2><p>Под тази сума доставката е 2,50 €.</p></li>
+      </ul>
+      <p class="note">Примерни условия. В истинския сайт ще са вашите.</p>
+    </section>
+
+    <section class="showcase" id="showcase" aria-labelledby="show-title">
+      <div class="show-head">
+        <h2 id="show-title" class="big">Шоукейс</h2>
+        <p class="note">Шест пици отгоре. Плъзни надолу и те се въртят една след друга.</p>
+      </div>
+      <div class="show-track">
+        <div class="show-stage">
+          <article class="slide" style="--c:#C4271C" data-t="light" data-id="margherita" data-name="Маргарита" data-p30="8.50" data-p40="12.00">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/margherita.webp" width="760" height="760" alt="Пица Маргарита с домати и босилек, гледана отгоре">
+              <img class="sc-ing p1 near" style="--s:5.5rem" src="assets/img/ing/basil-1.webp" alt="" data-d="-260,-180" data-r="-50">
+              <img class="sc-ing p2 near" style="--s:7rem" src="assets/img/ing/tomato.webp" alt="" data-d="260,-140" data-r="40">
+              <img class="sc-ing p3 far" style="--s:4.6rem" src="assets/img/ing/basil-2.webp" alt="" data-d="-240,200" data-r="70">
+              <img class="sc-ing p4 opt far" style="--s:4rem" src="assets/img/ing/basil-3.webp" alt="" data-d="240,220" data-r="-60">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">01 / 06</p>
+              <h3>Маргарита</h3>
+              <p class="sc-d">Доматен сос, моцарела, босилек. Простото, направено както трябва.</p>
+              <p class="foot"><b class="price" data-price>8,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+          <article class="slide" style="--c:#6E130F" data-t="light" data-id="pepperoni" data-name="Пеперони" data-p30="10.00" data-p40="14.00">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/pepperoni.webp" width="760" height="760" alt="Пица с пеперони, гледана отгоре" loading="lazy">
+              <img class="sc-ing p1 near" style="--s:5.2rem" src="assets/img/ing/pep-1.webp" alt="" data-d="-250,-160" data-r="90">
+              <img class="sc-ing p2 near" style="--s:6rem" src="assets/img/ing/tomato.webp" alt="" data-d="260,-120" data-r="-80">
+              <img class="sc-ing p3 far" style="--s:4.6rem" src="assets/img/ing/pep-2.webp" alt="" data-d="-230,210" data-r="60">
+              <img class="sc-ing p4 opt far" style="--s:4.2rem" src="assets/img/ing/pep-3.webp" alt="" data-d="250,200" data-r="-40">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">02 / 06</p>
+              <h3>Пеперони</h3>
+              <p class="sc-d">Доматен сос, моцарела и пикантни пеперони до самия ръб.</p>
+              <p class="foot"><b class="price" data-price>10,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+          <article class="slide" style="--c:#6B4F36" data-t="light" data-id="gabi" data-name="Гъби" data-p30="9.50" data-p40="13.00">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/gabi.webp" width="760" height="760" alt="Пица с печурки, гледана отгоре" loading="lazy">
+              <img class="sc-ing p1 near" style="--s:5.4rem" src="assets/img/ing/mush-1.webp" alt="" data-d="-260,-150" data-r="-70">
+              <img class="sc-ing p2 flip near" style="--s:4.6rem" src="assets/img/ing/mush-1.webp" alt="" data-d="270,-130" data-r="60">
+              <img class="sc-ing p3 far" style="--s:4.4rem" src="assets/img/ing/basil-2.webp" alt="" data-d="-240,190" data-r="80">
+              <img class="sc-ing p4 opt far" style="--s:5rem" src="assets/img/ing/tomato.webp" alt="" data-d="240,230" data-r="-30">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">03 / 06</p>
+              <h3>Гъби</h3>
+              <p class="sc-d">Печурки, моцарела и магданоз върху тънко тесто.</p>
+              <p class="foot"><b class="price" data-price>9,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+          <article class="slide" style="--c:#F2B91E" data-t="dark" data-id="syrena" data-name="Четири сирена" data-p30="11.00" data-p40="15.50">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/syrena.webp" width="760" height="760" alt="Пица „Четири сирена“ върху дървена лопата, гледана отгоре" loading="lazy">
+              <img class="sc-ing p1 near" style="--s:4.6rem" src="assets/img/ing/basil-3.webp" alt="" data-d="-250,-170" data-r="-40">
+              <img class="sc-ing p2 near" style="--s:5rem" src="assets/img/ing/basil-1.webp" alt="" data-d="260,-120" data-r="50">
+              <img class="sc-ing p3 far" style="--s:4.2rem" src="assets/img/ing/basil-2.webp" alt="" data-d="-230,200" data-r="-80">
+              <img class="sc-ing p4 opt far" style="--s:5.5rem" src="assets/img/ing/tomato.webp" alt="" data-d="250,210" data-r="35">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">04 / 06</p>
+              <h3>Четири сирена</h3>
+              <p class="sc-d">Четири сирена, стопени заедно: моцарела, синьо сирене, пармезан и бяло сирене.</p>
+              <p class="foot"><b class="price" data-price>11,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+          <article class="slide" style="--c:#2F6B3A" data-t="light" data-id="prosciutto" data-name="Прошуто и рукола" data-p30="12.00" data-p40="16.50">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/prosciutto.webp" width="760" height="760" alt="Пица с прошуто и рукола, гледана отгоре" loading="lazy">
+              <img class="sc-ing p1 near" style="--s:5rem" src="assets/img/ing/basil-1.webp" alt="" data-d="-250,-160" data-r="60">
+              <img class="sc-ing p2 near" style="--s:6.4rem" src="assets/img/ing/tomato.webp" alt="" data-d="260,-140" data-r="-50">
+              <img class="sc-ing p3 far" style="--s:4.4rem" src="assets/img/ing/basil-3.webp" alt="" data-d="-240,200" data-r="-70">
+              <img class="sc-ing p4 opt flip far" style="--s:4.4rem" src="assets/img/ing/mush-1.webp" alt="" data-d="240,220" data-r="40">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">05 / 06</p>
+              <h3>Прошуто и рукола</h3>
+              <p class="sc-d">Прошуто, пресни листа рукола и пармезан след фурната.</p>
+              <p class="foot"><b class="price" data-price>12,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+          <article class="slide" style="--c:#E4711C" data-t="dark" data-id="vegetarian" data-name="Вегетариана" data-p30="9.50" data-p40="13.50">
+            <div class="sc-pic">
+              <img class="sc-pizza" src="assets/img/cut/vegetarian.webp" width="760" height="760" alt="Вегетарианска пица с печурки, чушки и маслини, гледана отгоре" loading="lazy">
+              <img class="sc-ing p1 near" style="--s:6rem" src="assets/img/ing/tomato.webp" alt="" data-d="-260,-150" data-r="-40">
+              <img class="sc-ing p2 near" style="--s:4.8rem" src="assets/img/ing/mush-1.webp" alt="" data-d="260,-130" data-r="70">
+              <img class="sc-ing p3 far" style="--s:4.4rem" src="assets/img/ing/basil-2.webp" alt="" data-d="-230,200" data-r="-60">
+              <img class="sc-ing p4 opt far" style="--s:4.4rem" src="assets/img/ing/basil-1.webp" alt="" data-d="250,220" data-r="50">
+            </div>
+            <div class="sc-info">
+              <p class="sc-n">06 / 06</p>
+              <h3>Вегетариана</h3>
+              <p class="sc-d">Печурки, чушки и маслини: богата, но без месо.</p>
+              <p class="foot"><b class="price" data-price>9,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title" class="big">Меню</h2>
+        <fieldset class="sizes">
+          <legend>Размер</legend>
+          <label><input type="radio" name="size" value="30" checked><span>30 см</span></label>
+          <label><input type="radio" name="size" value="40"><span>40 см</span></label>
+        </fieldset>
+      </div>
+      <p class="note">Цените са примерни. Добавки (сирене, гъби, маслини, пеперони) избираш в количката.</p>
+
+      <ul class="cards">
+        <li class="card c-red" data-id="margherita" data-name="Маргарита" data-p30="8.50" data-p40="12.00">
+          <img src="assets/img/cut/margherita.webp" width="760" height="760" alt="Пица Маргарита с домати и босилек, гледана отгоре" loading="lazy">
+          <h3>Маргарита</h3>
+          <p class="desc">Доматен сос, моцарела, пресен босилек.</p>
+          <p class="foot"><b class="price" data-price>8,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+        <li class="card c-yellow" data-id="pepperoni" data-name="Пеперони" data-p30="10.00" data-p40="14.00">
+          <img src="assets/img/cut/pepperoni.webp" width="760" height="760" alt="Пица с пеперони, гледана отгоре" loading="lazy">
+          <h3>Пеперони</h3>
+          <p class="desc">Доматен сос, моцарела, пикантни пеперони.</p>
+          <p class="foot"><b class="price" data-price>10,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+        <li class="card c-green" data-id="gabi" data-name="Гъби" data-p30="9.50" data-p40="13.00">
+          <img src="assets/img/cut/gabi.webp" width="760" height="760" alt="Пица с печурки, гледана отгоре" loading="lazy">
+          <h3>Гъби</h3>
+          <p class="desc">Доматен сос, моцарела, печурки, магданоз.</p>
+          <p class="foot"><b class="price" data-price>9,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+        <li class="card c-green" data-id="syrena" data-name="Четири сирена" data-p30="11.00" data-p40="15.50">
+          <img src="assets/img/cut/syrena.webp" width="760" height="760" alt="Пица „Четири сирена“ върху дървена лопата, гледана отгоре" loading="lazy">
+          <h3>Четири сирена</h3>
+          <p class="desc">Моцарела, синьо сирене, пармезан, бяло сирене.</p>
+          <p class="foot"><b class="price" data-price>11,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+        <li class="card c-red" data-id="prosciutto" data-name="Прошуто и рукола" data-p30="12.00" data-p40="16.50">
+          <img src="assets/img/cut/prosciutto.webp" width="760" height="760" alt="Пица с прошуто и рукола, гледана отгоре" loading="lazy">
+          <h3>Прошуто и рукола</h3>
+          <p class="desc">Доматен сос, моцарела, прошуто, рукола, пармезан.</p>
+          <p class="foot"><b class="price" data-price>12,00 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+        <li class="card c-yellow" data-id="vegetarian" data-name="Вегетариана" data-p30="9.50" data-p40="13.50">
+          <img src="assets/img/cut/vegetarian.webp" width="760" height="760" alt="Вегетарианска пица с печурки, чушки и маслини, гледана отгоре" loading="lazy">
+          <h3>Вегетариана</h3>
+          <p class="desc">Доматен сос, моцарела, печурки, чушки, маслини.</p>
+          <p class="foot"><b class="price" data-price>9,50 €</b><button class="btn btn-add" type="button">Добави</button></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="story" id="istoriya" aria-labelledby="story-title">
+      <h2 id="story-title" class="big">Как се ражда една пица</h2>
+      <div class="story-grid">
+        <div class="stage">
+          <div class="shots">
+            <figure><img src="assets/img/story/dough.webp" width="760" height="760" alt="Топка тесто, поръсена с брашно" loading="lazy"><figcaption>Тесто</figcaption></figure>
+            <figure><img src="assets/img/story/sauce.webp" width="760" height="760" alt="Доматен сос, разстилан с черпак върху тесто" loading="lazy"><figcaption>Сос</figcaption></figure>
+            <figure><img src="assets/img/story/oven.webp" width="760" height="760" alt="Огън във фурна на дърва" loading="lazy"><figcaption>Фурна</figcaption></figure>
+            <figure><img src="assets/img/story/box.webp" width="760" height="760" alt="Пица в червена кутия с босилек" loading="lazy"><figcaption>Кутия</figcaption></figure>
+          </div>
+          <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="steps">
+          <li class="step"><b>01</b><h3>Тесто</h3><p>Месим го сутрин и го оставяме да почива. Разточваме го на ръка — тънко в средата, с пухкав ръб.</p></li>
+          <li class="step"><b>02</b><h3>Сос и сирене</h3><p>Домати, малко сол и босилек. После моцарела и избраните съставки — без да ги жалим.</p></li>
+          <li class="step"><b>03</b><h3>Фурна</h3><p>Няколко минути в много горещата фурна — ръбът се зачервява, сиренето поспира да се бори и се разтапя.</p></li>
+          <li class="step"><b>04</b><h3>Кутия</h3><p>Нарязваме, затваряме и тръгваме. Пицата стига до вас, докато още е гореща.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reviews" id="otzivi" aria-labelledby="rev-title">
+      <h2 id="rev-title" class="big">Какво казват</h2>
+      <ul>
+        <li><p class="tag">Примерен отзив</p><blockquote>„Тестото е леко, а ръбът — хрупкав. Поръчахме 40 см за четирима и стигна.“</blockquote><p class="who">— Мария, примерен клиент</p></li>
+        <li><p class="tag">Примерен отзив</p><blockquote>„Пристигна горещо и точно по времето. Количката е много лесна.“</blockquote><p class="who">— Георги, примерен клиент</p></li>
+        <li><p class="tag">Примерен отзив</p><blockquote>„Четирите сирена са любимата ни. Ще поръчаме пак.“</blockquote><p class="who">— Ели, примерен клиент</p></li>
+      </ul>
+      <p class="note">В истинския сайт тук ще са вашите отзиви, с разрешение на клиентите.</p>
+    </section>
+
+    <section class="contact" id="kontakti" aria-labelledby="kon-title">
+      <h2 id="kon-title" class="big">Поръчай</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Адрес</h3>
+          <p>ул. „Примерна“ 12</p>
+          <h3>Работно време</h3>
+          <p>Всеки ден 11:00–23:00 (примерно)</p>
+        </div>
+        <div>
+          <h3>Телефон</h3>
+          <p><button type="button" class="num" data-demo-call>0888 000 000 <span class="muted">(примерен номер)</span></button></p>
+          <h3>Доставка</h3>
+          <p>2,50 €; безплатна над 25 €.</p>
+        </div>
+        <div class="contact-cta">
+          <button class="btn btn-yellow" type="button" data-open-cart>Отвори количката</button>
+          <button class="btn btn-ghost" type="button" data-demo-call>Обади се</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Примерен сайт от Studio TG. Пицарела е измислена пицария: адресът, телефонът, цените и отзивите са примерни.</p>
+    <p>Без бисквитки и проследяване. <a href="#" data-open-policy>Политика за поверителност</a></p>
+    <p>Снимките са примерни — в истинския сайт ще са вашите.</p>
+  </footer>
+
+  <div class="bottom-bar">
+    <button class="btn btn-ghost-dark" type="button" data-demo-call>Обади се</button>
+    <button class="btn btn-yellow" type="button" data-open-cart>Количка · <span data-count>0</span> · <span data-total>0,00 €</span></button>
+  </div>
+
+  <p class="toast" role="status" aria-live="polite"></p>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-in">
+      <header><h2 id="cart-title">Количка</h2><button class="close" type="button" data-close aria-label="Затвори количката">✕</button></header>
+      <p class="demo-note">Примерна количка: нищо не се плаща и не се изпраща никъде.</p>
+      <p class="empty" data-empty>Количката е празна. Добави пица от менюто.</p>
+      <ul class="lines" data-lines></ul>
+      <div class="sums" data-sums hidden>
+        <p><span>Пици</span><b data-sub>0,00 €</b></p>
+        <p><span>Доставка</span><b data-del>2,50 €</b></p>
+        <p class="free" data-free></p>
+        <p class="grand"><span>Общо</span><b data-grand>0,00 €</b></p>
+        <label>Име<input type="text" name="name" autocomplete="name" placeholder="Примерно име"></label>
+        <label>Адрес за доставка<input type="text" name="addr" autocomplete="street-address" placeholder="ул. „Примерна“ 12"></label>
+        <div class="order-btns">
+          <a class="btn btn-red" data-viber href="#">Поръчай по Viber</a>
+          <button class="btn btn-ghost-dark" type="button" data-demo-call>Обади се</button>
+          <button class="btn btn-ghost-dark" type="button" data-copy>Копирай поръчката</button>
+        </div>
+        <p class="demo-note" data-dmsg hidden>Това е примерен сайт.</p>
+        <p class="note">Viber се отваря с готово съобщение; ти избираш получателя. Това е пример: истинска поръчка няма да се изпрати.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="policy" id="policy" aria-labelledby="pol-title">
+    <div class="cart-in">
+      <header><h2 id="pol-title">Политика за поверителност</h2><button class="close" type="button" data-close aria-label="Затвори">✕</button></header>
+      <p>Този сайт е пример и не събира лични данни.</p>
+      <ul>
+        <li>Не използва бисквитки, анализи и проследяване.</li>
+        <li>Количката живее само в паметта на страницата и изчезва при презареждане.</li>
+        <li>Името и адресът, ако ги напишеш, се ползват само за текста на съобщението във Viber и не се изпращат от сайта.</li>
+        <li>Когато отвориш Viber, важат правилата на услугата.</li>
+        <li>Администратор на данните в истински сайт: [да се уточни].</li>
+      </ul>
+    </div>
+  </dialog>
+</body>
+</html>
