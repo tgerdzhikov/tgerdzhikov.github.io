@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+  const eur = n => n.toFixed(2).replace('.', ',') + '\u00a0€';
 
   /* ---------- Данни ---------- */
   const ADDONS = [

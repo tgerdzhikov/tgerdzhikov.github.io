@@ -4,11 +4,11 @@
 
 Фонът на снимките в `assets/img/cut/` и `assets/img/ing/` е премахнат локално с rembg (модел u2net). Пеперони и гъби са изрязани от съответните снимки (отделни парчета), без други промени освен цветове и размер.
 
-## Пици (`assets/img/cut/`, `assets/img/hero.jpg`)
+## Пици (`assets/img/cut/`, `assets/img/hero-pizza.webp`)
 
 | Файл | Автор | Източник | Лиценз |
 | --- | --- | --- | --- |
-| `hero.jpg` | René Roa | [Top View of Pizza](https://www.pexels.com/photo/top-view-of-pizza-17518462/) | Pexels |
+| `hero-pizza.webp` | Roberto Montoya | (виж пеперони по-долу; същата снимка, по-голям размер) | Pexels |
 | `cut/margherita.webp` | Jonathan Valdes | [Delicious Margherita Pizza with Fresh Basil](https://www.pexels.com/photo/delicious-margherita-pizza-with-fresh-basil-35017345/) | Pexels |
 | `cut/pepperoni.webp` (и `ing/pep-*.webp`) | Roberto Montoya | [Delicious Pepperoni Pizza on Marble Surface](https://www.pexels.com/photo/delicious-pepperoni-pizza-on-marble-surface-29829308/) | Pexels |
 | `cut/gabi.webp` | ROMAN ODINTSOV | [Pizza on Wooden Surface](https://www.pexels.com/photo/pizza-on-wooden-surface-6147834/) | Pexels |
