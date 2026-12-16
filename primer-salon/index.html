@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Салон Ема — примерен сайт от Studio TG</title>
+  <meta name="description" content="Примерен сайт на измислен фризьорски салон — подстригване, боядисване и прически. Изработен от Studio TG.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#content" class="skip-link">Към съдържанието</a>
+
+  <p class="demo-banner">Примерен сайт от Studio TG · бизнесът е измислен</p>
+
+  <header class="site-header">
+    <a href="#content" class="brand" aria-label="Салон Ема — начало">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M11 9h10M11 16h8M11 23h10M11 9v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>Ема</span>
+    </a>
+    <nav aria-label="Основна навигация">
+      <ul>
+        <li><a href="#uslugi">Услуги</a></li>
+        <li><a href="#za-nas">За нас</a></li>
+        <li><a href="#rabotno-vreme">Работно време</a></li>
+        <li><a href="#kontakti">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Фризьорски салон</p>
+        <h1 id="hero-title">Салон Ема</h1>
+        <p class="lead">Подстригване, боядисване и прически. Запазете час по телефона.</p>
+        <div class="actions">
+          <a class="button primary" href="#">Примерен телефон</a>
+          <a class="button" href="#uslugi">Виж услугите</a>
+        </div>
+        <ul class="hero-tags" role="list">
+          <li>Подстригване</li>
+          <li>Боядисване</li>
+          <li>Прически</li>
+        </ul>
+      </div>
+
+      <!-- Собствена илюстрация: огледало-арка с коси и ножица (CSS/SVG, без чужди снимки) -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 520" class="mirror">
+          <defs>
+            <clipPath id="arch-clip">
+              <path d="M20 520V210a180 180 0 0 1 360 0v310z"/>
+            </clipPath>
+          </defs>
+          <path class="mirror-frame" d="M8 520V210a192 192 0 0 1 384 0v310"/>
+          <g clip-path="url(#arch-clip)">
+            <rect class="mirror-glass" width="400" height="520"/>
+            <circle class="mirror-glow" cx="290" cy="150" r="150"/>
+            <g class="hair">
+              <path d="M-20 140C80 120 120 220 60 300S40 460 140 540"/>
+              <path d="M20 100C130 90 170 200 110 290S90 450 200 540"/>
+              <path d="M70 70C190 70 220 190 160 280S140 450 260 540"/>
+              <path d="M130 50C250 60 270 180 210 270S190 450 320 540"/>
+              <path d="M200 40C310 60 320 180 260 265S250 450 390 540"/>
+              <path d="M270 40C370 70 370 180 310 260S310 440 440 540"/>
+            </g>
+            <g class="scissors" transform="translate(255 330) rotate(-30) scale(1.6)">
+              <path class="blade" d="M-12 22L30 -118L3 2Z"/>
+              <path class="blade" d="M12 22L-30 -118L-3 2Z"/>
+              <circle class="handle" cx="-22" cy="40" r="19"/>
+              <circle class="handle" cx="22" cy="40" r="19"/>
+              <circle class="pivot" r="5"/>
+            </g>
+          </g>
+          <g class="sparkles">
+            <path d="M60 60l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/>
+            <path d="M360 430l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="uslugi" class="section" aria-labelledby="uslugi-title">
+      <h2 id="uslugi-title">Услуги</h2>
+      <p class="section-intro">Примерен списък с услуги. Цените са условни.</p>
+      <ul class="cards" role="list">
+        <li class="card">
+          <h3>Дамско подстригване</h3>
+          <p class="price">Примерна цена: от 35 €</p>
+        </li>
+        <li class="card">
+          <h3>Мъжко подстригване</h3>
+          <p class="price">Примерна цена: от 20 €</p>
+        </li>
+        <li class="card">
+          <h3>Боядисване</h3>
+          <p class="price">Примерна цена: от 60 €</p>
+        </li>
+        <li class="card">
+          <h3>Прически за повод</h3>
+          <p class="price">Примерна цена: от 50 €</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="za-nas" class="section alt" aria-labelledby="za-nas-title">
+      <div class="split">
+        <div>
+          <h2 id="za-nas-title">За нас</h2>
+          <p>Тук се представя салонът и екипът му — кратък, истински и топъл текст за вашия бизнес.</p>
+          <p>Този текст е примерен: салонът и екипът са измислени.</p>
+        </div>
+        <figure class="photo-slot">
+          <div class="photo-placeholder">
+            <span>Примерна снимка на салона</span>
+          </div>
+          <figcaption>Тук ще стои снимка на вашия салон.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="rabotno-vreme" class="section" aria-labelledby="vreme-title">
+      <h2 id="vreme-title">Работно време</h2>
+      <dl class="hours">
+        <div><dt>Понеделник – Петък</dt><dd>9:00 – 19:00</dd></div>
+        <div><dt>Събота</dt><dd>9:00 – 15:00</dd></div>
+        <div><dt>Неделя</dt><dd>Почивен ден</dd></div>
+      </dl>
+    </section>
+
+    <section id="kontakti" class="section alt" aria-labelledby="kontakti-title">
+      <h2 id="kontakti-title">Контакти</h2>
+      <div class="contact-grid">
+      <ul class="contact-list" role="list">
+        <li>
+          <span class="label">Телефон</span>
+          <a href="#">Примерен телефон</a>
+        </li>
+        <li>
+          <span class="label">Адрес</span>
+          <address>ул. „Примерна“ 1, [град]</address>
+        </li>
+        <li>
+          <span class="label">Имейл</span>
+          <a href="mailto:info@example.com">info@example.com</a>
+        </li>
+      </ul>
+
+      <figure class="map">
+        <div class="photo-placeholder"><span>Тук ще бъде картата с адреса на вашия бизнес</span></div>
+      </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© Салон Ема (измислен бизнес) · Сайт от Studio TG · <a href="https://instagram.com/studiotg.bg" rel="noopener">@studiotg.bg</a></p>
+  </footer>
+
+  <a class="call-bar" href="#">Примерен телефон</a>
+</body>
+</html>

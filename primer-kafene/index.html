@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#191919">
+  <meta name="description" content="Примерен сайт на измислено specialty кафене. Изработен от Studio TG.">
+  <title>Зрънце. — примерен сайт от Studio TG</title>
+  <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/journey.css">
+  <link rel="stylesheet" href="assets/css/roasting.css">
+  <link rel="stylesheet" href="assets/css/showcase.css">
+  <link rel="stylesheet" href="assets/css/mobile-motion.css">
+  <script defer src="data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/journey.js"></script>
+  <script defer src="assets/js/vendor/gsap.min.js"></script>
+  <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/js/roast.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Към съдържанието</a>
+  <div class="top">
+  <p class="demo-bar" data-i="demo">Примерен сайт от Studio TG · бизнесът е измислен</p>
+  <header class="masthead">
+    <a class="wordmark" href="#home" aria-label="Зрънце.">зрънце<span>.</span></a>
+    <nav id="navigation" data-label="navLabel" aria-label="Основна навигация">
+      <a href="#coffee" data-i="navCoffee">Кафето</a>
+      <a href="#roastery" data-i="navRoast">Изпичане</a>
+      <a href="#people" data-i="navPeople">История</a>
+      <a href="#visit" class="mobile-only" data-i="navVisit">Посети ни</a>
+    </nav>
+    <div class="mast-actions">
+      <div class="language" role="group" data-label="langLabel" aria-label="Език">
+        <button type="button" lang="bg" data-lang="bg" aria-label="Български" aria-pressed="true">BG</button>
+        <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <a class="nav-visit" href="#visit"><span data-i="navVisit">Посети ни</span> <span aria-hidden="true">↗</span></a>
+      <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="navigation" data-label="menuOpen" aria-label="Отвори менюто"><span></span><span></span></button>
+    </div>
+  </header>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title" data-tone="ink">
+      <div class="hero-media" aria-hidden="true">
+        <picture><source media="(max-width: 650px)" srcset="assets/images/hero-mobile.webp" width="540" height="900"><img src="assets/images/hero.webp" alt="" width="1280" height="720" fetchpriority="high"></picture>
+        <video id="hero-film" muted loop playsinline preload="none" data-src="assets/videos/hero-light.mp4" data-src-mobile="assets/videos/hero-mobile.mp4"></video>
+      </div>
+      <div class="shell hero-inner">
+        <p class="eyebrow hero-location"><i></i><span data-i="heroPlace">SPECIALTY COFFEE · ПЛОВДИВ</span></p>
+        <h1 id="hero-title">ЗРЪНЦЕ<span>.</span></h1>
+        <p class="hero-tagline">COFFEE. MOMENTS. PEOPLE.</p>
+        <p class="hero-detail" data-i="heroDetail">Specialty Coffee &amp; Roastery · Пловдив</p>
+        <div class="actions">
+          <a class="button primary" href="#coffee"><span data-i="discover">Открий нашето кафе</span><span aria-hidden="true">↗</span></a>
+          <a class="button glass" href="#visit"><span data-i="navVisit">Посети ни</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="shell hero-foot">
+        <a href="#coffee" class="scroll"><span aria-hidden="true">↓</span><span data-i="scroll">Надолу</span></a>
+        <div class="hero-credit">
+          <a href="#demo" data-i="heroDemo">Демонстрационен сайт</a>
+          <button type="button" class="film-toggle" aria-controls="hero-film" hidden><span class="film-icon" aria-hidden="true"></span><span class="sr-only"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="coffee" class="scene art" aria-labelledby="art-title" data-tone="paper">
+      <div class="shell">
+        <div class="scene-heading reveal">
+          <p class="eyebrow"><i></i><span data-i="artLabel">Кафето като изкуство</span></p>
+          <h2 id="art-title"><span data-i="artTitle">Всичко започва</span><br><em data-i="artAccent">с една чаша.</em></h2>
+        </div>
+        <div class="editorial">
+          <figure class="editorial-main reveal"><div class="image-frame"><img src="assets/images/latte.webp" srcset="assets/images/latte-800.webp 800w, assets/images/latte.webp 1100w" sizes="(max-width: 700px) 100vw, 1100px" width="1100" height="733" loading="lazy" data-alt="latteAlt" alt="Лате арт в керамична чаша"></div><figcaption data-i="latteCaption">Детайл · Лате арт</figcaption></figure>
+          <div class="editorial-side reveal">
+            <p class="body-copy" data-i="artBody">Фино смилане, точна екстракция, мляко с копринена текстура. Малките решения зад бара се усещат още с първата глътка.</p>
+            <figure><div class="image-frame"><img src="assets/images/hands.webp" srcset="assets/images/hands-800.webp 800w, assets/images/hands.webp 1100w" sizes="(max-width: 700px) 100vw, 1100px" width="1100" height="1650" loading="lazy" data-alt="handsAlt" alt="Ръце на бариста до еспресо машина"></div><figcaption data-i="handsCaption">Зад бара</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roastery" class="scene roast" aria-labelledby="roast-title" data-tone="ink">
+      <div class="shell">
+        <div class="roast-grid roast-intro reveal">
+          <div>
+            <p class="eyebrow"><i></i><span data-i="roastLabel">Изпичането</span></p>
+            <h2 id="roast-title"><span data-i="roastTitle">Следи</span><br><em data-i="roastAccent">от огън.</em></h2>
+          </div>
+          <p class="body-copy" data-i="roastBody">Всяко зърно носи потенциал. Топлината разкрива неговия характер, а вниманието към детайла превръща изпичането в изкуство.</p>
+        </div>
+      </div>
+      <svg class="bean-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="bean-light" cx="34%" cy="26%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".36"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+          <symbol id="bean" viewBox="0 0 200 280">
+            <path d="M100 6c56 0 94 58 94 136s-36 132-94 132S6 220 6 142 44 6 100 6z" style="fill:var(--bean)"/>
+            <path d="M100 6c56 0 94 58 94 136s-36 132-94 132S6 220 6 142 44 6 100 6z" fill="url(#bean-light)"/>
+            <path d="M104 18C72 70 132 120 98 164s24 70-6 104" fill="none" style="stroke:var(--crease)" stroke-width="9" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+      </svg>
+      <div class="roast-run">
+        <div class="roast-sticky">
+          <div class="shell roast-layout">
+            <figure class="roast-bean">
+              <svg class="roast-bean-svg" viewBox="0 0 200 280" role="img" data-label="beanLabel" aria-label="Кафено зърно, което потъмнява от зелено към тъмнокафяво"><use href="#bean"/></svg>
+            </figure>
+            <ol class="roast-steps" role="list">
+              <li class="roast-step" data-step="0">
+                <svg class="mini-bean" viewBox="0 0 200 280" aria-hidden="true"><use href="#bean"/></svg>
+                <span class="roast-number" aria-hidden="true">01</span>
+                <h3 data-i="rawTitle">Суровото зърно</h3>
+                <p data-i="rawBody">Матово зелено, с фина бразда по средата. Това е семето на кафения плод, преди да се появи познатият аромат на изпечено кафе.</p>
+              </li>
+              <li class="roast-step" data-step="1">
+                <svg class="mini-bean" viewBox="0 0 200 280" aria-hidden="true"><use href="#bean"/></svg>
+                <span class="roast-number" aria-hidden="true">02</span>
+                <h3 data-i="transformTitle">Трансформацията</h3>
+                <p data-i="transformBody">Докато зърната се движат в барабана, топлината променя цвета им от зелено към златисто и кафяво. В края на изпичането те се изсипват в охлаждащата тава.</p>
+              </li>
+              <li class="roast-step" data-step="2">
+                <svg class="mini-bean" viewBox="0 0 200 280" aria-hidden="true"><use href="#bean"/></svg>
+                <span class="roast-number" aria-hidden="true">03</span>
+                <h3 data-i="finishTitle">Характерът</h3>
+                <p data-i="finishBody">По-тъмен цвят, по-релефна повърхност и ароматът, който познаваме от чашата. Изпеченото зърно носи следите от топлината.</p>
+              </li>
+            </ol>
+          </div>
+          <ol class="roast-progress" aria-hidden="true"><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+      <div class="roast-tail">
+        <div class="shell">
+          <div class="roast-outro">
+            <p data-i="roastHistory">Собствена селекция, изпечена в малки партиди.</p>
+            <a class="text-link" href="#collection"><span data-i="toCollection">Към селекцията</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collection" class="scene collection" aria-labelledby="collection-title" data-tone="paper">
+      <div class="shell">
+        <div class="showcase" data-drink="0">
+          <div class="collection-heading reveal">
+            <div><p class="eyebrow"><i></i><span data-i="collectionLabel">Селекцията</span></p><h2 id="collection-title"><span data-i="collectionTitle">Как пиеш</span><br><em data-i="collectionAccent">кафето си?</em></h2></div>
+            <p class="body-copy" data-i="collectionBody">Еспресо, филтър кафе или капучино. Три начина да опиташ селекцията на Зрънце.</p>
+          </div>
+          <div class="carousel" role="region" aria-roledescription="carousel" data-label="showcaseLabel" aria-label="Напитки в Зрънце">
+            <div class="carousel-track" id="coffee-cards" tabindex="0" role="group" data-label="slidesLabel" aria-label="Напитки"></div>
+            <div class="carousel-bar">
+              <nav class="carousel-markers" data-label="chooseLabel" aria-label="Избери напитка"></nav>
+              <div class="carousel-controls">
+                <button type="button" data-direction="-1" data-label="prevDrink" aria-label="Предишна напитка"><span aria-hidden="true">←</span></button>
+                <button type="button" data-direction="1" data-label="nextDrink" aria-label="Следваща напитка"><span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <p class="sr-only" role="status" aria-live="polite"></p>
+          </div>
+          <noscript><p>Еспресо · Филтър кафе · Капучино</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="journey" aria-labelledby="journey-title" data-tone="sage" data-end-tone="paper">
+      <div class="scene journey-intro">
+        <div class="shell collection-heading reveal">
+          <div>
+            <p class="eyebrow"><i></i><span data-i="journeyLabel">Пътят на кафето</span></p>
+            <h2 id="journey-title"><span data-i="journeyTitle">От зърното</span><br><em data-i="journeyAccent">до твоя дом.</em></h2>
+          </div>
+          <div>
+            <p class="body-copy" data-i="journeyBody">Доброто кафе не свършва с последната глътка в Зрънце.</p>
+            <a class="text-link" href="#take-home"><span data-i="journeySkip">Към кафето за вкъщи</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="journey-run">
+        <div class="journey-stage">
+          <div class="shell journey-progress" hidden>
+            <span data-i="journeyLabel">Пътят на кафето</span>
+            <ol>
+              <li aria-current="step">01</li><li>02</li><li>03</li><li>04</li>
+            </ol>
+          </div>
+          <div class="journey-track">
+            <article class="journey-panel" data-tone="sage">
+              <div class="shell journey-panel-grid">
+                <div class="journey-panel-copy reveal">
+                  <p class="journey-count" aria-hidden="true">01</p>
+                  <h3 data-i="originTitle">Произходът</h3>
+                  <p class="body-copy" data-i="originBody">Кафето започва като плод. Под червената обвивка на узрялата кафена череша обикновено се крият две семена.</p>
+                </div>
+                <figure class="journey-photo reveal">
+                  <div class="image-frame"><img src="assets/images/origin.webp" srcset="assets/images/origin-800.webp 800w, assets/images/origin.webp 1280w" sizes="(max-width: 700px) 100vw, 1280px" width="1280" height="853" loading="lazy" alt="Зрели червени кафени плодове сред зелени листа" data-alt="originAlt"></div>
+                </figure>
+              </div>
+            </article>
+            <article class="journey-panel" data-tone="blue">
+              <div class="shell journey-panel-grid">
+                <div class="journey-panel-copy reveal">
+                  <p class="journey-count" aria-hidden="true">02</p>
+                  <h3 data-i="roastStepTitle">Изпичането</h3>
+                  <p class="body-copy" data-i="roastStepBody">Топлината преобразява зелените зърна. Те потъмняват, а ароматите, които ще усетим в чашата, започват да се развиват.</p>
+                </div>
+                <figure class="journey-photo reveal">
+                  <div class="image-frame"><img src="assets/images/journey-roast.webp" srcset="assets/images/journey-roast-800.webp 800w, assets/images/journey-roast.webp 1280w" sizes="(max-width: 700px) 100vw, 1280px" width="1280" height="853" loading="lazy" alt="Изпечени зърна в тава на професионална машина за изпичане" data-alt="roastStepAlt"></div>
+                </figure>
+              </div>
+            </article>
+            <article class="journey-panel" data-tone="gold">
+              <div class="shell journey-panel-grid">
+                <div class="journey-panel-copy reveal">
+                  <p class="journey-count" aria-hidden="true">03</p>
+                  <h3 data-i="packTitle">Опаковането</h3>
+                  <p class="body-copy" data-i="packBody">След изпичане кафето може да продължи пътя си в пакет за вкъщи. Попитай на бара кои зърна са в актуалната селекция.</p>
+                </div>
+                <figure class="journey-photo reveal">
+                  <div class="image-frame"><img src="assets/images/pack.webp" srcset="assets/images/pack-800.webp 800w, assets/images/pack.webp 1280w" sizes="(max-width: 700px) 100vw, 1280px" width="1280" height="853" loading="lazy" alt="Печени кафени зърна в неутрална хартиена торбичка" data-alt="packAlt"></div>
+                  <figcaption class="journey-photo-note" data-i="packCaption">Примерна опаковка</figcaption>
+                </figure>
+              </div>
+            </article>
+            <article class="journey-panel" data-tone="paper">
+              <div class="shell journey-panel-grid">
+                <div class="journey-panel-copy reveal">
+                  <p class="journey-count" aria-hidden="true">04</p>
+                  <h3 data-i="homeTitle">Твоят дом</h3>
+                  <p class="body-copy" data-i="homeBody">Смели колкото ти трябва. Налей водата бавно. Отдели няколко минути на първата чаша, преди денят да започне.</p>
+                </div>
+                <figure class="journey-photo reveal">
+                  <div class="image-frame"><img src="assets/images/home-brew.webp" srcset="assets/images/home-brew-800.webp 800w, assets/images/home-brew.webp 1280w" sizes="(max-width: 700px) 100vw, 1280px" width="1280" height="1920" loading="lazy" alt="Ръце наливат вода в керамичен филтър за кафе у дома" data-alt="homeAlt"></div>
+                </figure>
+              </div>
+            </article>
+          </div>
+          <div class="journey-beans" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="scene journey-outro" id="take-home">
+        <div class="shell journey-outro-grid reveal">
+          <div>
+            <h2><span data-i="takeTitle">Вземи Зрънце</span><br><em data-i="takeAccent">със себе си.</em></h2>
+            <p class="body-copy" data-i="takeBody">Открий удоволствието от прясно изпеченото кафе и у дома.</p>
+          </div>
+          <a class="button dark-button" data-url="phone"><span data-i="takeAction">Попитай за актуалната селекция</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="people" class="scene people" aria-labelledby="people-title" data-tone="sage">
+      <div class="shell people-grid">
+        <figure class="reveal"><div class="image-frame"><img src="assets/images/people.webp" srcset="assets/images/people-800.webp 800w, assets/images/people.webp 1280w" sizes="(max-width: 700px) 100vw, 1280px" width="1280" height="855" loading="lazy" data-alt="tableAlt" alt="Двама души с кафе около дървена маса"></div><figcaption data-i="tableCaption">Споделен момент · Примерна фотография</figcaption></figure>
+        <div class="reveal">
+          <p class="eyebrow"><i></i><span data-i="peopleLabel">Хората зад Зрънце</span></p>
+          <h2 id="people-title"><span data-i="peopleTitle">История</span><br><em data-i="peopleAccent">за двама.</em></h2>
+          <p class="body-copy" data-i="peopleBody">Тук се разказва историята на кафенето: кой стои зад бара и как започва всичко. Това е примерен текст за измислено кафене.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="moments" class="scene moments" aria-labelledby="moments-title" data-tone="paper">
+      <div class="shell">
+        <div class="collection-heading reveal">
+          <div><p class="eyebrow"><i></i><span data-i="momentsLabel">Моментите</span></p><h2 id="moments-title"><span data-i="momentsTitle">Остани още</span><br><em data-i="momentsAccent">малко.</em></h2></div>
+          <p class="body-copy" data-i="momentsBody">Тераса с няколко маси. Място за среща, за разговор или за тиха пауза между две разходки из града.</p>
+        </div>
+        <div class="moments-grid" id="moment-cards"></div>
+      </div>
+    </section>
+
+    <section id="visit" class="scene visit" aria-labelledby="visit-title" data-tone="gold">
+      <div class="shell visit-grid">
+        <div class="reveal">
+          <p class="eyebrow"><i></i><span data-i="visitLabel">Примерен град</span></p>
+          <h2 id="visit-title"><span data-i="visitTitle">Ще се видим</span><br><em data-i="visitAccent">при нас.</em></h2>
+          <div class="actions">
+            <a class="button dark-button" data-url="directions"><span data-i="directions">Упътване</span><span aria-hidden="true">↗</span></a>
+            <a class="button outline-dark" data-url="phone"><span data-i="call">Обади се</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="visit-info reveal">
+          <div><h3 data-i="addressLabel">Адрес</h3><address data-i="address">ул. „Примерна“ 1, [град]</address></div>
+          <div><h3 data-i="hoursLabel">Работно време</h3><ul id="hours"></ul></div>
+          <div><h3 data-i="contactLabel">Контакт</h3><a data-url="phone" data-business="phone"></a></div>
+          <div class="social"><a data-url="instagram">Instagram ↗</a><a data-url="facebook">Facebook ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="demo" data-tone="ink">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="wordmark" href="#home" aria-label="Зрънце.">зрънце<span>.</span></a>
+        <a class="back-top" href="#home"><span data-i="backTop">Нагоре</span> <span aria-hidden="true">↑</span></a>
+      </div>
+      <p data-i="demo">Примерен сайт от Studio TG · бизнесът е измислен</p>
+      <p data-i="mediaNotice">Снимките и видеоматериалите са примерни — в истинския сайт ще бъдат ваши.</p>
+      <a class="author" data-url="author" data-business="author"></a>
+      <p class="made-by" data-i="madeBy">Сайт от Studio TG</p>
+    </div>
+  </footer>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="dialog-layout">
+      <button type="button" class="dialog-close" data-label="close" aria-label="Затвори" autofocus>×</button>
+      <img id="detail-image" alt="" width="1100" height="1100">
+      <div class="dialog-body">
+        <p class="eyebrow"><i></i><span id="detail-label"></span></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-text"></p>
+        <dl id="detail-facts"></dl>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
