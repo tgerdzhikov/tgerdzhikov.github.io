@@ -63,14 +63,15 @@ function spotsText(left, cap) {
     : TBD;
 }
 
-// Снимка от images/media/ (пътят е в data.js): WebP в два размера + JPG резерва.
+// Снимка от images/media/ (пътят е в data.js): WebP в два размера.
 // o: cls — клас на <img>, sizes — подсказка за ширината, eager — без мързеливо зареждане.
 function photo(p, w = 400, h = 300, o = {}) {
   if (!p) return "";
   const b = esc(p.src), sizes = o.sizes || "(min-width: 1024px) 25vw, 100vw";
-  return `<source type="image/webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${sizes}"><img${o.cls ? ` class="${o.cls}"` : ""} src="${b}.jpg" alt="${esc(p.alt || "")}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
+  // WebP е навсякъде поддържан — няма нужда от JPG резерва.
+  return `<img${o.cls ? ` class="${o.cls}"` : ""} src="${b}.webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${sizes}" alt="${esc(p.alt || "")}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
 }
-// Всичко е във <picture>: снимките се вмъкват там, където има data-photo (напр. data-photo="nachalo.poster").
+// Всичко е във <picture>: снимките се вмъкват там, където има data-photo (напр. data-photo="franceska").
 const pic = (p, w, h, o) => `<picture>${photo(p, w, h, o)}</picture>`;
 function fillPhotos(data) {
   document.querySelectorAll("[data-photo]").forEach(el => {
@@ -95,6 +96,20 @@ function renderServices(list) {
     </li>`).join("");
 }
 
+// „От всички ъгли“: една визия, снимана от няколко страни — плъзгане със снап, стрелки и точки.
+function anglesHtml(s) {
+  const a = s.angles; if (!a?.length) return "";
+  return `<section class="angles" aria-roledescription="карусел" aria-label="${esc(s.name)} — от всички ъгли">
+    <h4 class="results-title">От всички ъгли</h4>
+    <div class="angles-view">
+      <ul class="angles-track" tabindex="0" aria-label="Плъзни настрани, за да видиш всички ъгли">${a.map((p, i) => `<li role="group" aria-roledescription="слайд" aria-label="${i + 1} от ${a.length}">${pic(p, 600, 800, { sizes: "(min-width: 768px) 22rem, 80vw" })}</li>`).join("")}</ul>
+      <button type="button" class="angles-btn" data-dir="-1" aria-label="Предишен ъгъл">‹</button>
+      <button type="button" class="angles-btn" data-dir="1" aria-label="Следващ ъгъл">›</button>
+    </div>
+    <p class="angles-count" role="status" aria-live="polite">Ъгъл 1 от ${a.length}</p>
+  </section>`;
+}
+
 function sheetHtml(s) {
   const soon = allTbd(s.price, s.duration, s.includes);
   return `
@@ -107,24 +122,12 @@ function sheetHtml(s) {
     </dl>`}
     ${s.results?.length ? `<h4 class="results-title">Резултати</h4>
     <ul class="results" tabindex="0" aria-label="Резултати — плъзни настрани">${s.results.map(p => `<li>${pic(p, 240, 320, { sizes: "9rem" })}</li>`).join("")}</ul>` : ""}
+    ${anglesHtml(s)}
     ${timelineHtml(s.timeline)}
     <div class="sheet-actions">
       <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
       <button type="button" class="button secondary" data-close-sheet>Затвори</button>
     </div>`;
-}
-
-// Преди/след: плъзгач с истински <input type="range"> — работи с пръст и клавиатура.
-function renderCompare(c) {
-  if (!c) return "";
-  return `<div class="compare" style="--pos: 50%">
-      <picture>${photo(c.after, 800, 600, { cls: "after", sizes: "(min-width: 768px) 44rem, 100vw" })}</picture>
-      <picture>${photo({ ...c.before, alt: "" }, 800, 600, { cls: "before", sizes: "(min-width: 768px) 44rem, 100vw" })}</picture>
-      <span class="tag tag-before" aria-hidden="true">Преди</span><span class="tag tag-after" aria-hidden="true">След</span>
-      <span class="compare-line" aria-hidden="true"></span>
-      <input type="range" min="0" max="100" value="50" aria-label="Преди и след: колко от снимката е „преди“">
-    </div>
-    <p class="photo-note">Примерно: в истинския сайт тук ще са снимки преди и след на Франческа.</p>`;
 }
 
 function renderPortfolio(list = []) {
@@ -276,7 +279,9 @@ function render(data) {
   const brideDay = document.getElementById("bride-day-list");
   if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const setText = (id, v) => { const el = document.getElementById(id); if (!el) return; el.textContent = v; el.classList.toggle("tbd", String(v).includes(TBD)); };
-  setText("about-text", data.about); setText("address", data.address); setText("hours", data.hours); setText("brands-text", data.brands);
+  const aboutEl = document.getElementById("about-text");
+  if (aboutEl) aboutEl.innerHTML = String(data.about).split(/\n\n/).map((t, i) => `<p${i ? "" : ' class="lead"'}>${esc(t)}</p>`).join("");
+  setText("address", data.address); setText("hours", data.hours); setText("brands-text", data.brands);
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
@@ -284,7 +289,6 @@ function render(data) {
   fill("#faq-list", renderFaq(data.faq));
   fill("#portfolio-list", renderPortfolio(data.portfolio));
   fill("#gifts-list", renderVouchers(data.vouchers));
-  fill("#compare", renderCompare(data.compare));
   fill(".course-collage", (data.collage || []).map(p => pic(p, 320, 400, { sizes: "20rem" })).join(""));
   fill("#steps-list", renderSteps(data.steps));
   fill("#reviews-list", renderReviews(data.reviews));
@@ -457,23 +461,32 @@ function initHeaderShrink() {
   update();
 }
 
-function initHeroVideo() {
-  const hero = document.querySelector(".hero"), poster = hero?.querySelector(".hero-media");
-  const v = ANRI.media?.nachalo;
-  if (!poster || !v?.video || reduceMotion.matches || navigator.connection?.saveData) return;
-  // На телефон — вертикалното видео, ако има; иначе (и ако не се зареди) — хоризонталното.
-  const sources = [matchMedia("(max-width: 767px)").matches && v.videoPhone, v.video].filter(Boolean);
-  const video = Object.assign(document.createElement("video"), { className: "hero-video", src: sources[0], poster: poster.currentSrc || poster.src,
-    muted: true, loop: true, playsInline: true, autoplay: true, preload: "metadata" });
-  video.setAttribute("aria-hidden", "true");
-  video.addEventListener("playing", () => video.classList.add("is-playing"), { once: true });
-  video.addEventListener("error", () => { if (sources.length > 1 && video.src.endsWith(sources[0])) { sources.shift(); video.src = sources[0]; } else video.remove(); });
-  // Ефектът „фокусиране“ тръгва с плаката; видеото се вмъква по-късно и продължава от същия момент, за да не се размазва пак.
-  video.style.animationDelay = `-${(performance.now() / 1000).toFixed(2)}s`;
-  poster.closest("picture").after(video);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
-  }
+// „От всички ъгли“: стрелките местят по един кадър (след последния — обратно към първия).
+function initAngles() {
+  const stepOf = t => (t.children[1]?.offsetLeft - t.children[0].offsetLeft) || t.clientWidth;
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".angles-btn"); if (!b) return;
+    const t = b.closest(".angles").querySelector(".angles-track"), step = stepOf(t);
+    const i = Math.round(t.scrollLeft / step) + +b.dataset.dir, n = t.children.length;
+    t.scrollTo({ left: ((i + n) % n) * step, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  });
+  let raf = 0;
+  document.addEventListener("scroll", e => {
+    const t = e.target; if (!t.classList?.contains("angles-track")) return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.min(t.children.length - 1, Math.round(t.scrollLeft / stepOf(t)));
+      t.closest(".angles").querySelector(".angles-count").textContent = `Ъгъл ${i + 1} от ${t.children.length}`;
+    });
+  }, true);
+}
+
+// Видеото в Art & Wine: върти се само докато се вижда; при намалено движение не тръгва само (остават контролите).
+function initArtVideo() {
+  const v = document.querySelector(".aw-video video"); if (!v) return;
+  if (reduceMotion.matches || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
+  v.preload = "metadata"; v.controls = false;
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: .4 }).observe(v);
 }
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -506,11 +519,6 @@ function initSheet() {
 }
 
 // Преди/след: стойността на плъзгача става CSS променлива.
-function initCompare() {
-  const c = document.querySelector(".compare"), r = c?.querySelector("input");
-  r?.addEventListener("input", () => c.style.setProperty("--pos", r.value + "%"));
-}
-
 // Подаръчни картички (ваучери), които се отварят при натискане.
 function initGifts() {
   const setOpen = (gift, open) => {
@@ -594,14 +602,14 @@ if (window.ANRI) {
   initEdgeDecor();
   initBooking();
   initDialogs();
-  initHeroVideo();
   initStickyBar();
   initNavSpy();
   initHeaderShrink();
   initGroupForm();
   initSheet();
-  initCompare();
   initGifts();
+  initAngles();
+  initArtVideo();
   initCounters();
   initSignature();
 } else {

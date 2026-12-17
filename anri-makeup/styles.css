@@ -116,13 +116,11 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 /* --- Начало: снимка (или видео) на цял екран, винен слой, заглавие --- */
 .hero {
   position: relative; isolation: isolate; overflow: clip;
-  display: grid; align-content: center; justify-items: center; gap: .75rem; text-align: center;
-  min-height: calc(100svh - 7.5rem); padding: 5rem 1rem; color: var(--cream);
+  display: grid; align-content: end; justify-items: center; gap: .75rem; text-align: center; /* на телефон текстът е долу — лицето остава свободно */
+  min-height: calc(100svh - 7.5rem); padding: 5rem 1rem 3rem; color: var(--cream);
   background: var(--wine-dark);
 }
-.hero-media, .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 8% 50%; } /* устните са отляво — на телефон се виждат, не празната стена */
-.hero-video { opacity: 0; transition: opacity .8s; }
-.hero-video.is-playing { opacity: 1; }
+.hero-media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
 .hero::before { /* винен слой: текстът се чете и върху най-светлия кадър */
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgb(74 15 29 / .45) 0%, rgb(74 15 29 / .48) 45%, rgb(46 8 18 / .62) 100%);
@@ -135,7 +133,7 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, "Times New Roman", serif;
 .voucher-tag {
   position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1rem;
   border: 1px solid rgb(236 208 143 / .8); border-radius: 999px; background: rgb(46 8 18 / .55);
-  color: #ecd08f; font-weight: 600; text-decoration: none;
+  color: #ecd08f; font-weight: 600; text-decoration: none; gap: .4rem;
 }
 
 .amp { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; color: var(--gold-ink); margin-inline-start: -.08em; padding-inline: 0 .12em; } /* курсивното & се накланя надясно — място до „Wine“ */
@@ -336,16 +334,6 @@ body { padding-bottom: 72px; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 
 /* --- Портфолио: преди/след и широка галерия --- */
-.compare-wrap { margin-top: 1.5rem; }
-.compare { position: relative; max-width: 44rem; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--wine-dark); --pos: 50%; }
-.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.compare .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.compare-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 8px rgb(0 0 0 / .4); pointer-events: none; }
-.compare-line::after { content: "↔"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--wine); font-weight: 700; box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
-.tag { position: absolute; top: .75rem; padding: .25rem .75rem; border-radius: 99px; background: rgb(46 8 18 / .75); color: #fff; font-size: .85rem; font-weight: 600; pointer-events: none; }
-.tag-before { left: .75rem; } .tag-after { right: .75rem; }
-.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
-.compare:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gallery {
   display: flex; gap: 1rem; margin: 1.5rem calc(-1 * var(--edge, 1rem)) 0; padding: 0 var(--edge, 1rem) .5rem; list-style: none;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge, 1rem);
@@ -507,7 +495,7 @@ body { padding-bottom: 72px; }
   #za-franceska { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 5rem; }
   #za-franceska > :not(.about-photo) { grid-column: 2; }
   #za-franceska > h2 { grid-row: 2; }
-  #za-franceska > p { grid-row: 3; }
+  #za-franceska > :is(p, .about-text) { grid-row: 3; }
   #za-franceska > .signature { grid-row: 4; }
   .about-photo { display: block; grid-column: 1; grid-row: 1 / -1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 14px 30px rgb(74 15 29 / .2); }
 
@@ -574,7 +562,7 @@ body { padding-bottom: 72px; }
 .zapisvane .button { min-height: 56px; padding-inline: 2.5rem; }
 .zapisvane .or { margin: 1rem 0 0; }
 .section-wine { position: relative; overflow: clip; padding-block: 4rem; background: linear-gradient(180deg, #2e0812 0%, var(--wine-dark) 100%); }
-.wine-accent { width: 7rem; height: auto; margin: 0 0 1rem auto; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .5)); }
+.wine-accent { width: 7rem; height: auto; aspect-ratio: 3 / 4; margin: 0 0 1rem auto; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .5)); }
 .vouchers { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgb(236 208 143 / .35); }
 .vouchers h3 { color: #ecd08f; margin: 0 0 .5rem; font-size: clamp(1.4rem, 5vw, 2rem); }
 .final {
@@ -597,7 +585,8 @@ body { padding-bottom: 72px; }
 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
 .w > span { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-media, .hero-video { animation: focus-in 1.2s cubic-bezier(.2, .6, .2, 1) both; }
+  .hero-media { animation: focus-in 1.2s cubic-bezier(.2, .6, .2, 1) both, hero-zoom 30s ease-out both; } /* после — много бавно приближаване */
+  @keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.1); } }
   @keyframes focus-in { from { filter: blur(14px) brightness(.4); scale: 1.06; } to { filter: blur(0) brightness(1); scale: 1; } }
   .w > span { animation: word-up .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.05s + var(--i) * .1s); } /* заглавието е цяло за < 1 s и не чака видеото */
   @keyframes word-up { from { translate: 0 110%; } to { translate: 0 0; } }
@@ -611,9 +600,7 @@ body { padding-bottom: 72px; }
   @keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
 }
 
-/* --- Начало: малък кръгъл портрет над заглавието --- */
 .hero-me { display: flex; align-items: center; gap: .75rem; margin: 0; max-width: 20rem; font-size: .9rem; font-weight: 600; line-height: 1.3; }
-.hero-me-img { background: #d8b6bc; width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 2px solid #ecd08f; }
 
 /* --- Здравей, аз съм Франческа: карта „човекът зад марката“ --- */
 @media (max-width: 1023px) {
@@ -742,4 +729,80 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   .site-header, .site-header .logo { transition: none; }
+}
+
+/* --- Ваучери: два кадъра, плавен преход при скрол (само компютър, без намалено движение) --- */
+.voucher-stage {
+  position: relative; margin: 1.25rem auto 0; width: min(100%, 19rem); aspect-ratio: 680 / 1174;
+  overflow: clip; /* не „hidden“: иначе фигурата става скрол контейнер и view() не следи страницата */ border-radius: var(--radius); box-shadow: 0 14px 30px rgb(74 15 29 / .22);
+}
+.voucher-stage picture { position: absolute; inset: 0; display: block; }
+.voucher-stage .vs-img { width: 100%; height: 100%; object-fit: cover; }
+.voucher-stage picture:first-child { display: none; } /* на телефон и при намалено движение — само вторият кадър */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+    .voucher-stage picture:first-child { display: block; animation: vs-out linear both; animation-timeline: view(); animation-range: entry 35% cover 50%; }
+    .voucher-stage picture:last-child { animation: vs-in linear both; animation-timeline: view(); animation-range: entry 35% cover 50%; }
+  }
+}
+@keyframes vs-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 1.06; } }
+@keyframes vs-in { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
+
+/* --- „От всички ъгли“: мини галерия в листа с подробности --- */
+.angles-view { position: relative; }
+.angles-track {
+  display: flex; gap: .5rem; margin: 0; padding: 0; list-style: none; overflow-x: auto;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.angles-track::-webkit-scrollbar { display: none; }
+.angles-track li { flex: 0 0 100%; scroll-snap-align: center; border-radius: .75rem; overflow: hidden; }
+.angles-track img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%; }
+.angles-track:focus-visible, .angles-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.angles-btn {
+  position: absolute; top: 50%; translate: 0 -50%; inline-size: 2.75rem; block-size: 2.75rem; border: 0; border-radius: 50%;
+  background: rgb(251 246 239 / .92); color: var(--wine); font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 2px 8px rgb(74 15 29 / .3);
+}
+.angles-btn[data-dir="-1"] { left: .5rem; }
+.angles-btn[data-dir="1"] { right: .5rem; }
+.angles-count { margin: .4rem 0 0; font-size: .85rem; text-align: center; }
+@media (prefers-reduced-motion: no-preference) { .angles-track { scroll-behavior: smooth; } }
+
+/* --- Art & Wine: залата, видеото и рожденият ден --- */
+.aw-place { margin-top: 3rem; }
+.aw-place h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 6vw, 2rem); color: var(--powder); }
+.aw-grid { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.aw-grid img, .aw-grid video, .aw-birthday img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); background: #2e0812; }
+.aw-grid li, .aw-birthday { margin: 0; }
+.aw-birthday { display: grid; gap: .75rem; }
+.aw-birthday figcaption { display: grid; gap: .25rem; align-content: end; color: var(--powder); }
+.aw-birthday figcaption strong { font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 500; font-style: italic; }
+@media (min-width: 640px) { .aw-grid { grid-template-columns: repeat(2, minmax(0, 20rem)); } }
+@media (min-width: 1024px) {
+  .aw-place { grid-column: 1 / -1; grid-row: 4; }
+}
+
+/* --- „Здравей, аз съм Франческа“: няколко абзаца --- */
+.about-text p { margin: 0 0 1em; }
+.about-text p.lead { font-size: 1.15em; font-weight: 600; }
+
+/* --- Начало на компютър: текст вляво на винен фон, портретът вдясно с меко избледняване към текста --- */
+@media (min-width: 1024px) {
+  .hero { align-content: center; justify-items: start; text-align: left; padding-block: 6rem; }
+  .hero-media { inset: 0 0 0 auto; width: 52%; object-position: 50% 12%; mask-image: linear-gradient(90deg, transparent, #000 32%); }
+  .hero::before { background: linear-gradient(90deg, var(--wine-dark) 0%, var(--wine-dark) 45%, rgb(46 8 18 / .2) 100%); }
+  .hero-me { justify-content: flex-start; text-align: left; }
+  .hero-me .script { margin-inline: 0; }
+  .hero-actions { justify-content: flex-start; }
+  .hero h1 { max-width: 9ch; }
+}
+
+/* Много тесни екрани (≤ 360 px): текстът е по-ниско и по-компактен, за да не застъпва лицето */
+@media (max-width: 360px) {
+  .hero { gap: .4rem; padding: 4rem 1rem 1.25rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero .lead { font-size: 1rem; }
+  .hero-actions { margin-top: 0; }
+  .hero-me .script { font-size: 1.35rem; }
 }
