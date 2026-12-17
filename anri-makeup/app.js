@@ -75,17 +75,13 @@ function fillPhotos(data) {
   });
 }
 
-// Когато всички данни в карта още са „[да се уточни]“, вместо няколко жълти реда се показва един тих ред.
-const SOON = '<p class="soon">✦ Цена и подробности — скоро</p>';
-const allTbd = (...v) => v.every(x => x === TBD);
-
 // Услуга: голяма снимка с име, като страница от списание. Натискането отваря лист с подробности.
 function renderServices(list) {
   return list.map(s => `
     <li class="service" id="usluga-${esc(s.id)}">
       <button type="button" class="svc-card" data-service="${esc(s.id)}" aria-haspopup="dialog">
         ${pic(s.photo, 600, 750)}
-        <span class="svc-name"><span>${title(s.name)}</span><span class="svc-more">Подробности <span aria-hidden="true">↑</span></span></span>
+        <span class="svc-name"><span>${title(s.name)}</span><span class="svc-more">${esc(formatPrice(s.price))} · Подробности <span aria-hidden="true">↑</span></span></span>
       </button>
     </li>`).join("");
 }
@@ -105,21 +101,48 @@ function anglesHtml(s) {
 }
 
 function sheetHtml(s) {
-  const soon = allTbd(s.price, s.duration, s.includes);
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   return `
     <h3 id="sheet-title">${title(s.name)}</h3>
     ${s.about ? `<p class="svc-about">${esc(s.about)}</p>` : ""}
-    ${soon ? SOON : `<dl class="facts">
-      <div><dt>Цена</dt><dd>${val(formatPrice(s.price))}</dd></div>
-      <div><dt>Продължителност</dt><dd>${val(s.duration)}</dd></div>
-      <div><dt>Включва</dt><dd>${val(s.includes)}</dd></div>
-    </dl>`}
+    <dl class="facts">
+      ${row("Цена", val(formatPrice(s.price)))}
+      ${s.includes && s.includes !== TBD ? row("Включва", esc(s.includes)) : ""}
+      ${s.lasts ? row("Колко издържа?", esc(s.lasts)) : ""}
+    </dl>
     ${s.results?.length ? `<h4 class="results-title">Резултати</h4>
     <ul class="results" tabindex="0" aria-label="Резултати — плъзни настрани">${s.results.map(p => `<li>${pic(p, 240, 320, { sizes: "9rem" })}</li>`).join("")}</ul>` : ""}
     ${anglesHtml(s)}
     ${timelineHtml(s.timeline)}
+    <p class="pay-note">${esc(ANRI.payment)}</p>
     <div class="sheet-actions">
       <a class="button primary book" href="tel:+359${esc(ANRI.phone.slice(1))}" data-service="${esc(s.id)}">Запиши час</a>
+      <button type="button" class="button secondary" data-close-sheet>Затвори</button>
+    </div>`;
+}
+
+// Лист с подробности за курс: само редовете, за които има данни.
+function courseSheetHtml(c) {
+  const list = (t, a) => a?.length ? `<h4 class="results-title">${esc(t)}</h4><ul class="sheet-list">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const p = (t, cls = "") => t ? `<p${cls ? ` class="${cls}"` : ""}>${esc(t)}</p>` : "";
+  return `
+    <h3 id="sheet-title">${title(c.name)}</h3>
+    <dl class="facts">
+      <div><dt>Цена</dt><dd class="price">${esc(formatPrice(c.price))}</dd></div>
+      ${c.duration ? `<div><dt>Формат</dt><dd>${esc(c.duration)}</dd></div>` : ""}
+    </dl>
+    ${p(c.lead, "svc-about")}
+    ${list(c.includesTitle || "", c.includes)}
+    ${p(c.bring)}
+    ${list(c.stepsTitle || "", c.steps)}
+    ${p(c.exam)}
+    ${c.info?.length ? `<h4 class="results-title">Важна информация</h4><ul class="sheet-list">${c.info.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${p(c.goal)}
+    ${c.highlight ? `<p class="highlight">${esc(c.highlight)}</p>` : ""}
+    ${c.freedom ? `<aside class="freedom"><h4>${esc(c.freedom.title)}</h4><p>${esc(c.freedom.text)}</p></aside>` : ""}
+    <p class="pay-note">${esc(ANRI.payment)}</p>
+    <div class="sheet-actions">
+      ${askCourse(c)}
       <button type="button" class="button secondary" data-close-sheet>Затвори</button>
     </div>`;
 }
@@ -141,7 +164,7 @@ function renderSteps(list = []) {
 
 // Отзиви: до три карти. Без отзиви в data.js (reviews: []) се показват три празни рамки.
 function renderReviews(list = []) {
-  const items = list.slice(0, 3);
+  const items = list.slice(0, 4);
   return items.map(r => {
     const n = r ? Math.max(1, Math.min(5, Math.round(r.stars ?? 5))) : 5;
     const stars = "★".repeat(n) + "☆".repeat(5 - n);
@@ -182,14 +205,58 @@ function askCourse(c) {
 }
 
 function renderCourses(list) {
-  return list.map(c => `
+  return list.map(c => {
+    const more = c.lead || c.includes || c.steps;
+    return `
     <li class="card course">
       <h3>${title(c.name)}</h3>
-      <p class="soon">${esc(formatPrice(c.price))}</p>
-      ${c.duration && c.duration !== TBD ? `<p>Продължителност: ${esc(c.duration)}</p>` : ""}
-      ${timelineHtml(c.timeline)}
-      ${askCourse(c)}
+      <p class="soon">${esc(formatPrice(c.price))}${c.duration ? ` · ${esc(c.duration)}` : ""}</p>
+      ${c.lead ? `<p class="course-lead">${esc(c.lead)}</p>` : ""}
+      ${c.highlight ? `<p class="highlight">${esc(c.highlight)}</p>` : ""}
+      <div class="course-actions">
+        ${more ? `<button type="button" class="button primary" data-course="${esc(c.id)}" aria-haspopup="dialog">Подробности</button>` : ""}
+        ${askCourse(c)}
+      </div>
+    </li>`;
+  }).join("");
+}
+
+// Ценоразпис: текст, не картинка. Цената е най-накрая, свързана с името с водеща линия.
+function renderPriceList(groups = []) {
+  return groups.map(g => `
+    <section class="pl-group" aria-label="${esc(g.title)}">
+      <h3>${esc(g.title)}</h3>
+      <dl>${g.items.map(([n, pr]) => `<div><dt>${esc(n)}</dt><dd>${esc(formatPrice(pr))}</dd></div>`).join("")}</dl>
+    </section>`).join("");
+}
+
+// Партньори: код с бутон „Копирай“.
+function renderPartners(list = []) {
+  return list.map(x => `
+    <li class="partner">
+      <h3>${esc(x.name)}</h3>
+      <p class="p-discount">${esc(x.discount)} отстъпка</p>
+      <p class="p-code">Код: <code>${esc(x.code)}</code>
+        <button type="button" class="button secondary copy-code" data-code="${esc(x.code)}" aria-label="Копирай кода ${esc(x.code)} за ${esc(x.name)}">Копирай</button></p>
     </li>`).join("");
+}
+
+function initCopy() {
+  document.addEventListener("click", async e => {
+    const b = e.target.closest(".copy-code"); if (!b) return;
+    const code = b.dataset.code;
+    try { await navigator.clipboard.writeText(code); }
+    catch {
+      const t = Object.assign(document.createElement("textarea"), { value: code });
+      t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+      try { document.execCommand("copy"); } catch {} t.remove();
+    }
+    const old = b.dataset.label ||= b.textContent;
+    b.textContent = "Копирано ✓";
+    document.getElementById("copy-status").textContent = `Кодът ${code} е копиран.`;
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.textContent = old; document.getElementById("copy-status").textContent = ""; }, 2000);
+  });
 }
 
 const KIND = { "makeup-wine": "Грим & вино", "paint-wine": "Рисуване & вино" };
@@ -231,8 +298,6 @@ function renderFaq(list) {
 }
 
 function render(data) {
-  const brideDay = document.getElementById("bride-day-list");
-  if (brideDay) brideDay.innerHTML = timelineHtml(data.services.find(s => s.id === "bridal")?.timeline, false);
   const setText = (id, v) => { const el = document.getElementById(id); if (!el) return; el.textContent = v; el.classList.toggle("tbd", String(v).includes(TBD)); };
   const aboutEl = document.getElementById("about-text");
   if (aboutEl) aboutEl.innerHTML = String(data.about).split(/\n\n/).map((t, i) => `<p${i ? "" : ' class="lead"'}>${esc(t)}</p>`).join("");
@@ -240,6 +305,9 @@ function render(data) {
   const fill = (sel, html) => { const el = document.querySelector(sel); if (el) el.innerHTML = html; };
   fill("#services-list", renderServices(data.services));
   fill("#courses-list", renderCourses(data.courses));
+  fill("#price-list", renderPriceList(data.priceList));
+  fill("#partners-list", renderPartners(data.partners));
+  setText("gift-note", data.giftNote); setText("pay-vouchers", data.payment);
   fill("#events-list", renderEvents(data.events));
   fill("#faq-list", renderFaq(data.faq));
   fill("#portfolio-list", renderPortfolio(data.portfolio));
@@ -313,6 +381,7 @@ function bookingForm(serviceId) {
       <section class="summary" aria-live="polite" aria-labelledby="summary-title">
         <h2 id="summary-title">4. Обобщение</h2>
         <p id="booking-summary">Избери услуга, ден и час.</p>
+        <p class="hint">${esc(ANRI.payment)}</p>
         ${ANRI.bookingUrl
           ? `<a class="button primary" id="booking-confirm" href="${esc(ANRI.bookingUrl)}" target="_blank" rel="noopener">Потвърди</a>`
           : `<button class="button primary" id="booking-confirm" type="submit">Потвърди</button>`}
@@ -456,12 +525,14 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 function initSheet() {
   const sheet = document.getElementById("sheet"), body = document.getElementById("sheet-body");
   if (!sheet) return; // страницата „Вечери“ няма лист с подробности
+  const open = html => { body.innerHTML = html; sheet.style.translate = ""; sheet.showModal(); const t = document.getElementById("sheet-title"); t.tabIndex = -1; t.focus({ preventScroll: true }); sheet.scrollTop = 0; };
   document.getElementById("services-list")?.addEventListener("click", e => {
     const s = ANRI.services.find(x => x.id === e.target.closest(".svc-card")?.dataset.service);
-    if (!s) return;
-    body.innerHTML = sheetHtml(s);
-    sheet.style.translate = "";
-    sheet.showModal();
+    if (s) open(sheetHtml(s));
+  });
+  document.getElementById("courses-list")?.addEventListener("click", e => {
+    const c = ANRI.courses.find(x => x.id === e.target.closest("[data-course]")?.dataset.course);
+    if (c) open(courseSheetHtml(c));
   });
   // Затваряне с бутона; „Запиши час“ затваря листа, а записването се отваря от initBooking.
   sheet.addEventListener("click", e => { if (e.target.closest("[data-close-sheet], a.book")) sheet.close(); });
@@ -537,6 +608,57 @@ function initEdgeDecor() {
   document.body.append(box);
 }
 
+
+/* ---------- Преглед на снимки (lightbox): без библиотеки, върху <dialog> ---------- */
+// Групи: снимките в един контейнер се разглеждат заедно. Снимките в листа се създават наново, затова всичко е чрез делегиране.
+const LB_GROUPS = ".results, .angles-track, .gallery, .course-collage";
+function initLightbox() {
+  const dlg = document.getElementById("lightbox"); if (!dlg) return;
+  const img = dlg.querySelector("img"), cap = dlg.querySelector("figcaption"), count = dlg.querySelector(".lb-count");
+  let imgs = [], i = 0, opener = null;
+  const show = n => {
+    i = (n + imgs.length) % imgs.length;
+    img.src = imgs[i].currentSrc || imgs[i].src; img.alt = imgs[i].alt;
+    cap.textContent = imgs[i].alt; count.textContent = imgs.length > 1 ? `${i + 1} / ${imgs.length}` : "";
+  };
+  const open = t => {
+    const g = t.closest(LB_GROUPS); if (!g) return;
+    imgs = [...g.querySelectorAll("img")]; opener = t; show(imgs.indexOf(t));
+    dlg.classList.toggle("single", imgs.length < 2);
+    dlg.showModal();
+  };
+  // Снимките в групите се правят достъпни с клавиатура
+  const arm = root => root.querySelectorAll(LB_GROUPS).forEach(g => g.querySelectorAll("img").forEach(im => {
+    im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-haspopup", "dialog"); im.classList.add("zoomable");
+  }));
+  arm(document);
+  new MutationObserver(m => m.forEach(r => r.addedNodes.forEach(n => n.nodeType === 1 && arm(n.parentNode || n)))).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("click", e => { const t = e.target.closest("img.zoomable"); if (t) open(t); });
+  document.addEventListener("keydown", e => {
+    const t = e.target.closest?.("img.zoomable");
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(t); }
+  });
+  dlg.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1);
+  });
+  dlg.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
+  dlg.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
+  // Затваряне: ✕, Esc (родно), клик извън снимката, плъзгане надолу; плъзгане настрани сменя снимката
+  dlg.addEventListener("click", e => { if (moved) { moved = false; return; } if (e.target === dlg || e.target.closest(".lb-close") || e.target.matches("figure, .lb-stage")) dlg.close(); });
+  let x0 = null, y0 = null, moved = false;
+  const stage = dlg.querySelector(".lb-stage");
+  stage.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; moved = false; });
+  stage.addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = y0 = null;
+    moved = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+    if (dy > 80 && dy > Math.abs(dx)) dlg.close();
+    else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+  });
+  stage.addEventListener("pointercancel", () => { x0 = y0 = null; });
+  dlg.addEventListener("close", () => { img.removeAttribute("src"); const o = opener; setTimeout(() => o?.focus({ preventScroll: true }), 0); }); // след родното връщане на фокуса
+}
+
 if (window.ANRI) {
   render(window.ANRI);
   initScrollbarWidth();
@@ -549,6 +671,8 @@ if (window.ANRI) {
   initGroupForm();
   initSheet();
   initGifts();
+  initCopy();
+  initLightbox();
   initAngles();
   initArtVideo();
   initSignature();

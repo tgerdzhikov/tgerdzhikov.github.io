@@ -831,3 +831,70 @@ h2.ed .ed-b, h1.ed .ed-b { display: block; font-style: italic; font-weight: 400;
 .gift-inside .button { margin-top: 1rem; }
 .gift.is-open .gift-cover { opacity: 0; visibility: hidden; transform: none !important; transition: opacity .2s ease-in, visibility 0s .2s !important; } /* капакът изчезва, не застъпва заглавието */
 .vouchers .gift-title { color: var(--wine); margin: 0 5.5rem .35rem 0; }
+
+/* --- Услуги и курсове: ценоразпис, бележки, лист с подробности за курс --- */
+.pay-note { margin: .75rem 0 0; font-size: .95rem; color: rgb(42 26 31 / .8); }
+.gift-pack { margin: 1rem 0 0; color: var(--cream); max-width: 40rem; }
+.gift-pack + .gift-pack { margin-top: .35rem; font-size: .95rem; opacity: .9; }
+.price-list { margin-top: 3rem; max-width: 44rem; }
+.price-list > h3 { margin: 0 0 1rem; font-size: clamp(1.6rem, 6vw, 2.2rem); color: var(--wine); }
+.pl-group { margin-bottom: 1.75rem; }
+.pl-group h3 { margin: 0 0 .5rem; font-family: Manrope, system-ui, sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a6a2e; }
+.pl-group dl { margin: 0; }
+.pl-group dl div { display: flex; align-items: baseline; gap: .5rem; padding: .55rem 0; border-bottom: 1px solid rgb(110 26 44 / .15); }
+.pl-group dt { flex: 1 1 auto; }
+.pl-group dd { margin: 0; flex: none; font-weight: 700; color: var(--wine); white-space: nowrap; }
+
+.course .soon { font-size: 1.25rem; font-family: "Playfair Display", Georgia, serif; }
+.course-lead { margin: 0 0 .75rem; }
+.course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.course-actions .or-call { flex-basis: 100%; }
+.highlight { margin: .5rem 0 .75rem; padding: .6rem .9rem; border-left: 3px solid var(--gold); background: rgb(184 146 74 / .14); border-radius: 0 8px 8px 0; font-weight: 600; color: var(--wine-dark); }
+.sheet { overflow-y: auto; }
+.sheet-list { margin: 0 0 .75rem; padding-left: 1.25rem; display: grid; gap: .25rem; }
+.sheet-list li::marker { color: var(--gold); }
+.sheet #sheet-body p { margin: 0 0 .75rem; }
+.freedom { margin: 1rem 0 0; padding: 1rem 1.1rem; border-radius: var(--radius); background: var(--powder); }
+.freedom h4 { margin: 0 0 .4rem; font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; color: var(--wine); }
+.freedom p { margin: 0; }
+.sheet-actions .or-call { flex-basis: 100%; margin: 0; }
+.sheet-actions .or-call a { color: var(--wine); font-weight: 700; }
+
+/* --- Партньори --- */
+.partners { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.partner { padding: 1.25rem 1.5rem; border-radius: var(--radius); background: #fff; box-shadow: 0 2px 12px rgb(74 15 29 / .08); }
+.partner h3 { margin: 0 0 .25rem; color: var(--wine); font-size: 1.3rem; }
+.p-discount { margin: 0 0 .5rem; font-weight: 700; color: #8a6a2e; }
+.p-code { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.p-code code { padding: .35rem .7rem; border: 1px dashed var(--gold); border-radius: 8px; background: var(--cream); font: 700 1.05rem ui-monospace, Consolas, monospace; color: var(--wine-dark); }
+.copy-code { min-width: 8.5rem; }
+@media (min-width: 768px) { .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 48rem; } }
+@media (min-width: 1024px) { .reviews { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+
+/* --- Преглед на снимки --- */
+img.zoomable { cursor: zoom-in; }
+.lightbox {
+  width: 100dvw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgb(20 4 9 / .96); color: #fff; overflow: hidden;
+}
+.lightbox::backdrop { background: #140409; }
+.lb-stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 3.5rem 3.25rem 1rem; touch-action: none; }
+.lb-stage figure { margin: 0; display: grid; justify-items: center; gap: .5rem; max-width: 100%; max-height: 100%; }
+.lb-stage img { max-width: 100%; max-height: calc(100dvh - 8rem); width: auto; height: auto; object-fit: contain; border-radius: 6px; user-select: none; -webkit-user-drag: none; }
+.lb-stage figcaption { max-width: 40rem; text-align: center; font-size: .95rem; }
+.lb-count { margin: 0; font-size: .85rem; opacity: .75; }
+.lb-close, .lb-btn {
+  position: absolute; z-index: 1; display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 0; border-radius: 50%;
+  background: rgb(255 255 255 / .14); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation;
+}
+.lb-close { top: .75rem; right: .75rem; }
+.lb-btn { top: 50%; translate: 0 -50%; font-size: 2rem; }
+.lb-prev { left: .5rem; } .lb-next { right: .5rem; }
+.lightbox.single .lb-btn { display: none; }
+.lb-close:hover, .lb-btn:hover { background: rgb(255 255 255 / .25); }
+@media (max-width: 599px) { .lb-stage { padding-inline: .5rem; } .lb-btn { top: auto; bottom: 1rem; translate: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lb-in .25s ease-out; }
+  @keyframes lb-in { from { opacity: 0; } }
+}
+#sheet-title:focus { outline: none; }

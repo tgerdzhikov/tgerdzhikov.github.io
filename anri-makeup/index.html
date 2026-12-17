@@ -17,9 +17,9 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236e1a2c'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23f2d4d7' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=eff8c8d3">
-  <script src="data.js?v=eff8c8d3"></script>
-  <script src="app.js?v=eff8c8d3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8dfbf8e3">
+  <script src="data.js?v=8dfbf8e3"></script>
+  <script src="app.js?v=8dfbf8e3" defer></script>
 </head>
 <body>
   <a href="#content" class="skip-link">Към съдържанието</a>
@@ -27,7 +27,7 @@
     Демо от Тихомир Герджиков · Не е официалният сайт
   </p>
   <header class="site-header">
-    <a href="#nachalo" class="brand"><img class="logo" src="logo.svg?v=eff8c8d3" alt="" width="36" height="36"><span>Anri Makeup</span> <small>Art <span class="amp">&amp;</span> Wine</small></a>
+    <a href="#nachalo" class="brand"><img class="logo" src="logo.svg?v=8dfbf8e3" alt="" width="36" height="36"><span>Anri Makeup</span> <small>Art <span class="amp">&amp;</span> Wine</small></a>
     <nav aria-label="Основна навигация">
       <ul>
         <li><a href="#grim">Услуги</a></li>
@@ -92,6 +92,11 @@
         <p class="intro">Избери услуга и запиши час.</p>
       </div>
       <ul id="services-list" class="cards"></ul>
+      <div class="price-list" aria-labelledby="pl-title">
+        <h3 id="pl-title">Ценоразпис</h3>
+        <div id="price-list"></div>
+        <p class="pay-note" id="pay-services">Плащане в брой или по банков път.</p>
+      </div>
     </section>
     <section id="kak-protica" class="section" aria-labelledby="kak-title">
       <h2 id="kak-title" class="ed" aria-label="Как протича"><span class="ed-a" aria-hidden="true">Как</span><span class="ed-b" aria-hidden="true">протича</span></h2>
@@ -103,31 +108,31 @@
       <ul id="portfolio-list" class="gallery" tabindex="0" aria-label="Снимки — плъзни настрани"></ul>
       </section>
     -->
-    <section id="bulka" class="section" aria-labelledby="bulka-title">
-      <h2 id="bulka-title" class="ed" aria-label="Денят на булката"><span class="ed-a" aria-hidden="true">Денят</span><span class="ed-b" aria-hidden="true">на булката</span></h2>
-      <p class="intro">От пробата до вечерта.</p>
-      <ol class="timeline" id="bride-day-list"></ol> <!-- от data.js: services.bridal.timeline -->
-    </section>
     <section class="quote" aria-label="Мото">
       <picture data-photo="tsitat" data-class="quote-bg" data-w="1600" data-h="1067" data-sizes="100vw"></picture>
       <p>Гримът не те променя. Той те показва.</p>
     </section>
     <section id="zapisvane" class="section zapisvane" aria-labelledby="zapisvane-title">
       <h2 id="zapisvane-title" class="ed" aria-label="Запиши час"><span class="ed-a" aria-hidden="true">Запиши</span><span class="ed-b" aria-hidden="true">час</span></h2>
-      <p class="intro">Избери услуга, ден и час — отнема минута. Записването тук е само пример: нищо не се изпраща.</p>
+      <p class="intro">Избери услуга, ден и час — отнема минута. Записването тук е само пример: нищо не се изпраща. Плащане в брой или по банков път.</p>
       <button type="button" class="button primary" data-open-booking>Избери час</button>
       <p class="or">или се обади: <a href="tel:+359894737073">0894737073</a></p>
     </section>
     <section id="otzivi" class="section" aria-labelledby="otzivi-title">
       <h2 id="otzivi-title" class="ed" aria-label="Отзиви от клиентки"><span class="ed-a" aria-hidden="true">Отзиви</span><span class="ed-b" aria-hidden="true">от клиентки</span></h2>
       <ul id="reviews-list" class="reviews"></ul>
-      <a class="button secondary" id="reviews-link" href="https://www.instagram.com/anri_makeupandwine/">Виж отзивите в Instagram <span aria-hidden="true">→</span></a>
+      <a class="button secondary" id="reviews-link" href="https://www.instagram.com/anri_makeupandwine/">Виж всички отзиви в Instagram <span aria-hidden="true">→</span></a>
     </section>
     <section id="kursove" class="section" aria-labelledby="kursove-title">
       <h2 id="kursove-title" class="ed" aria-label="Курсове по грим"><span class="ed-a" aria-hidden="true">Курсове</span><span class="ed-b" aria-hidden="true">по грим</span></h2>
       <ul id="courses-list" class="cards"></ul>
-      <!-- Колаж от 3 примерни снимки с лек паралакс — само на компютър (≥1024px) -->
-      <div class="course-collage" aria-hidden="true"></div>
+      <!-- Колаж от 3 снимки с лек паралакс — само на компютър (≥1024px) -->
+      <div class="course-collage"></div>
+    </section>
+    <section id="partnyori" class="section" aria-labelledby="partnyori-title">
+      <h2 id="partnyori-title" class="ed" aria-label="Отстъпки от партньори"><span class="ed-a" aria-hidden="true">Отстъпки</span><span class="ed-b" aria-hidden="true">от партньори</span></h2>
+      <ul id="partners-list" class="partners"></ul>
+      <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
     </section>
     <section id="vino" class="section section-wine" aria-labelledby="vino-title">
       <!-- Чаша вино: собствен 3D рендер от Blender (украса, статична) -->
@@ -144,6 +149,8 @@
           <picture data-photo="vaucherRatse" data-w="678" data-h="1174" data-class="vs-img" data-sizes="(min-width: 768px) 19rem, 80vw"></picture>
         </figure>
         <ul id="gifts-list" class="gifts" aria-label="Ваучери"></ul>
+        <p class="gift-pack" id="gift-note"></p>
+        <p class="gift-pack" id="pay-vouchers"></p>
       </section>
     </section>
     <section id="chzv" class="section" aria-labelledby="chzv-title">
@@ -197,6 +204,15 @@
   <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
     <div class="sheet-grip" aria-hidden="true"></div>
     <div id="sheet-body"></div>
+  </dialog>
+  <!-- Преглед на снимки: ✕, Esc, клик извън снимката или плъзгане надолу затварят; стрелки и плъзгане настрани сменят -->
+  <dialog id="lightbox" class="lightbox" aria-label="Преглед на снимка">
+    <button type="button" class="lb-close" aria-label="Затвори прегледа">✕</button>
+    <div class="lb-stage">
+      <button type="button" class="lb-btn lb-prev" aria-label="Предишна снимка">‹</button>
+      <figure><img alt="" decoding="async"><figcaption></figcaption><p class="lb-count" aria-hidden="true"></p></figure>
+      <button type="button" class="lb-btn lb-next" aria-label="Следваща снимка">›</button>
+    </div>
   </dialog>
   <dialog id="booking" class="booking" aria-labelledby="booking-title">
     <div class="booking-head">
