@@ -108,6 +108,7 @@ function sheetHtml(s) {
     <dl class="facts">
       ${row("Цена", val(formatPrice(s.price)))}
       ${s.includes && s.includes !== TBD ? row("Включва", esc(s.includes)) : ""}
+      ${s.duration ? row("Продължителност", esc(s.duration)) : ""}
       ${s.lasts ? row("Колко издържа?", esc(s.lasts)) : ""}
     </dl>
     ${s.results?.length ? `<h4 class="results-title">Резултати</h4>

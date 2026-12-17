@@ -58,6 +58,7 @@ const media = {
   portfolio3: m("portfolio-grim-3", "Работа на Франческа 3", "Портфолио — галерия, 3-ва снимка", "вертикална (3:4)", "Работа.", "50% 25%"),
 };
 
+const DURATION = "около 60–90 минути"; // продължителност на грима
 const LASTS = "Докато сама не решиш да го измиеш."; // отговор на „Колко издържа?“
 
 window.ANRI = {
@@ -112,24 +113,24 @@ window.ANRI = {
         { when: "13:00", what: "Церемония" },
         { when: "Вечерта", what: "Празненство" }
       ],
-      name: "Булчински грим", price: 65, lasts: LASTS },
+      name: "Булчински грим", price: 65, duration: DURATION, lasts: LASTS },
     { id: "evening", photo: media.vecheren,
       about: "За бал, вечеря, концерт или друго събитие, на което искаш да блестиш. Избираме заедно колко изразителен да е гримът — от нежен до ефектен. Получаваш завършен вечерен вид, който пасва на тоалета ти.",
       results: [media.vecheren1, media.vecheren2],
       angles: [media.vecheren5, media.vecheren6, media.vecheren7, media.vecheren8],
       timeline: [{ when: "Ден преди", what: "избор на визия", apart: true }, { when: "В деня на събитието", what: "грим" }, { what: "Събитието" }],
-      name: "Вечерен грим", price: 50, includes: "основа, опушване, очна линия", lasts: LASTS },
+      name: "Вечерен грим", price: 50, includes: "основа, опушване, очна линия", duration: DURATION, lasts: LASTS },
     { id: "occasion", photo: media.povod,
       about: "За абитуриентски бал, шаферки и други специални поводи.",
       results: [media.povod1, media.povod2, media.povod3],
       angles: [media.povod5, media.povod6],
       timeline: [{ when: "Седмица преди", what: "консултация (по желание)", apart: true }, { when: "В деня на повода", what: "грим" }, { what: "Поводът" }],
-      name: "Грим за повод", price: 65, lasts: LASTS },
+      name: "Грим за повод", price: 65, duration: DURATION, lasts: LASTS },
     { id: "trial", photo: media.proben,
       about: "За булки и за всеки, който иска да види резултата предварително. Опитваме визията, обсъждаме какво да се промени и решаваме какво да остане. Така в големия ден знаеш какво те очаква.",
       results: [media.proben1, media.proben2, media.proben3],
       timeline: [{ when: "Консултация", what: "какво харесваш" }, { what: "Пробата" }, { what: "Решение за деня" }],
-      name: "Пробен грим", price: 50, lasts: LASTS }
+      name: "Пробен грим", price: 50, duration: DURATION, lasts: LASTS }
   ],
 
   courses: [
