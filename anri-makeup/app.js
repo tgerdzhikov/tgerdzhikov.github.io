@@ -162,19 +162,40 @@ function renderSteps(list = []) {
     </li>`).join("");
 }
 
-// Отзиви: до три карти. Без отзиви в data.js (reviews: []) се показват три празни рамки.
-function renderReviews(list = []) {
-  const items = list.slice(0, 4);
-  return items.map(r => {
-    const n = r ? Math.max(1, Math.min(5, Math.round(r.stars ?? 5))) : 5;
+// Отзиви (одобрени от Франческа): до 4; етикет „Грим“/„Art & Wine“ отгоре, източникът под името.
+// Етикетът data-kind на списъка (напр. страницата Art & Wine) оставя само отзивите от този вид.
+function renderReviews(list = [], kind = "") {
+  return list.filter(r => !kind || r.kind === kind).slice(0, 4).map(r => {
+    const n = Math.max(1, Math.min(5, Math.round(r.stars ?? 5)));
     const stars = "★".repeat(n) + "☆".repeat(5 - n);
-    return `<li class="review${r ? "" : " is-empty"}">
+    return `<li class="review">
       <span class="q-mark" aria-hidden="true">“</span>
-      <p class="r-text">${r ? esc(r.text) : "Тук ще е отзив от клиентка."}</p>
-      <p class="r-by">${r ? `<span class="stars" role="img" aria-label="${n} от 5 звезди">${stars}</span>` : `<span class="stars" aria-hidden="true">${stars}</span>`}
-        <span class="r-name">${r ? esc(r.name) : "Име на клиентка"}</span></p>
+      <p class="r-kind">${esc(r.kind)}</p>
+      <p class="r-text">${esc(r.text)}</p>
+      <button type="button" class="r-more" aria-expanded="false" hidden>Още</button>
+      <p class="r-by"><span class="stars" role="img" aria-label="${n} от 5 звезди">${stars}</span>
+        <span class="r-name">${esc(r.name)}</span> <span class="r-src">${esc(r.source)}</span></p>
     </li>`;
   }).join("");
+}
+
+// „Още“: на телефон дългите отзиви са скъсени до 3 реда; бутонът се показва само ако текстът наистина е скъсен.
+function initReviewMore() {
+  const items = [...document.querySelectorAll(".review")]; if (!items.length) return;
+  const mq = matchMedia("(max-width: 767.98px)");
+  const check = () => items.forEach(li => {
+    const t = li.querySelector(".r-text"), b = li.querySelector(".r-more");
+    if (!mq.matches) { b.hidden = true; t.classList.remove("is-open"); return; }
+    const open = t.classList.contains("is-open");
+    b.hidden = !open && t.scrollHeight <= t.clientHeight + 1 ? true : false;
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".r-more"); if (!b) return;
+    const t = b.closest(".review").querySelector(".r-text"), open = t.classList.toggle("is-open");
+    b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Скрий" : "Още";
+  });
+  mq.addEventListener("change", check); addEventListener("resize", check, { passive: true });
+  check(); document.fonts?.ready.then(check);
 }
 
 // Ваучери: от data.js; „[да се уточни]“ се събира във въпросите към Франческа.
@@ -314,7 +335,7 @@ function render(data) {
   fill("#gifts-list", renderVouchers(data.vouchers));
   fill(".course-collage", (data.collage || []).map(p => pic(p, 320, 400, { sizes: "20rem" })).join(""));
   fill("#steps-list", renderSteps(data.steps));
-  fill("#reviews-list", renderReviews(data.reviews));
+  fill("#reviews-list", renderReviews(data.reviews, document.getElementById("reviews-list")?.dataset.kind));
   fill("#ig-grid", (data.igPhotos || []).slice(0, 6).map(p => pic(p, 300, 300, { sizes: "(min-width: 1024px) 13rem, 33vw" })).join(""));
   document.querySelectorAll("#reviews-link, #ig-grid, .ig-handle a").forEach(a => { a.href = data.instagram; });
   fillPhotos(data);
@@ -324,7 +345,8 @@ function render(data) {
   if (!data.showVouchers) document.getElementById("vaucheri")?.remove();
   if (!data.showBrands) document.getElementById("za-brandove")?.remove();
   // Без истински отзиви и без отговори на въпроси секциите са скрити (и връзките към тях).
-  if (!data.reviews?.length) document.getElementById("otzivi")?.remove();
+  if (!document.querySelector("#reviews-list .review")) document.getElementById("otzivi")?.remove();
+  document.querySelectorAll("#google-link").forEach(a => { a.href = data.googleReviews; });
   if (!data.faq?.length) {
     document.getElementById("chzv")?.remove();
     document.querySelectorAll('a[href$="#chzv"]').forEach(a => a.closest("li")?.remove());
@@ -672,6 +694,7 @@ if (window.ANRI) {
   initSheet();
   initGifts();
   initCopy();
+  initReviewMore();
   initLightbox();
   initAngles();
   initArtVideo();

@@ -898,3 +898,19 @@ img.zoomable { cursor: zoom-in; }
   @keyframes lb-in { from { opacity: 0; } }
 }
 #sheet-title:focus { outline: none; }
+
+/* --- Отзиви: етикет, източник, „Още“, връзки --- */
+.r-kind { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a6a2e; }
+.r-src { font-weight: 400; font-size: .9rem; color: rgb(42 26 31 / .75); }
+.r-src::before { content: "· "; }
+.r-more { align-self: flex-start; min-height: 44px; padding: 0 .25rem; border: 0; background: none; font: inherit; font-weight: 700; color: var(--wine); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; cursor: pointer; }
+.r-more[hidden] { display: none; }
+@media (max-width: 767.98px) {
+  .r-text:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+}
+.review-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.aw-reviews { margin-top: 3rem; }
+.aw-reviews h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 6vw, 2rem); color: var(--powder); }
+.aw-reviews .review { color: var(--ink); }
+.aw-reviews .button.secondary { color: var(--cream); border-color: var(--cream); }
+@media (min-width: 1024px) { .aw-reviews { grid-column: 1 / -1; } }
