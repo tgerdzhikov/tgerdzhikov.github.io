@@ -53,14 +53,8 @@ function timelineHtml(list, compact = true) {
     return `<li${t.apart ? ' class="before"' : ""} style="--i: ${i}">${when}${sep}${valIn(t.what)}</li>`;
   }).join("");
   return compact
-    ? `<p class="tl-title">Как протича <small>(примерно)</small></p><ol class="timeline compact">${items}</ol>`
+    ? `<p class="tl-title">Как протича</p><ol class="timeline compact">${items}</ol>`
     : items;
-}
-
-function spotsText(left, cap) {
-  return typeof left === "number" && typeof cap === "number"
-    ? `остават ${left} от ${cap} места`
-    : TBD;
 }
 
 // Снимка от images/media/ (пътят е в data.js): WebP в два размера.
@@ -147,7 +141,7 @@ function renderSteps(list = []) {
 
 // Отзиви: до три карти. Без отзиви в data.js (reviews: []) се показват три празни рамки.
 function renderReviews(list = []) {
-  const items = list.length ? list.slice(0, 3) : Array.from({ length: 3 }, () => null);
+  const items = list.slice(0, 3);
   return items.map(r => {
     const n = r ? Math.max(1, Math.min(5, Math.round(r.stars ?? 5))) : 5;
     const stars = "★".repeat(n) + "☆".repeat(5 - n);
@@ -170,23 +164,17 @@ function renderVouchers(list = []) {
       <div class="gift-inside" id="gift-${i + 1}" inert>
         <h3 class="gift-title">${esc(v.title)}</h3>
         <p>${esc(v.text)}</p>
-        <p>Стойност и срок: ${val(v.value)}</p>
-        <a class="button primary" href="tel:+359${esc(ANRI.phone.slice(1))}">Поръчай</a>
+        ${v.includes ? `<p>${esc(v.includes)}</p>` : ""}
+        <p class="gift-value">${val(v.value)}</p>
+        <a class="button primary" href="${esc(ANRI.instagram)}">Поръчай в Instagram</a>
         <button type="button" class="gift-close">Затвори</button>
       </div>
     </li>`).join("");
 }
 
-// Брояч на местата: число, което отброява плавно от капацитета до истинското число.
-function spotsHtml(left, cap) {
-  return typeof left === "number" && typeof cap === "number"
-    ? `остават <span class="count" data-from="${cap}">${left}</span> от ${cap} места`
-    : val(TBD);
-}
-
 // „Попитай за курса“: имейл с готов текст (а до него — телефон), за да не е мъртъв бутон на компютър.
 function askCourse(c) {
-  const name = c.name.replace(" (пример)", "").replace(/[„“]/g, "");
+  const name = c.name.replace(/[„“]/g, "");
   const text = `Здравей, интересувам се от курса „${name}“.`;
   const mail = `mailto:${esc(ANRI.email)}?subject=${encodeURIComponent("Въпрос за курс")}&body=${encodeURIComponent(text)}`;
   return `<a class="button secondary" href="${mail}">Попитай за курса</a>
@@ -197,12 +185,8 @@ function renderCourses(list) {
   return list.map(c => `
     <li class="card course">
       <h3>${title(c.name)}</h3>
-      ${allTbd(c.price, c.duration, c.nextDate) && typeof c.spotsLeft !== "number" ? SOON : `<dl class="facts">
-        <div><dt>Цена</dt><dd class="price">${val(formatPrice(c.price))}</dd></div>
-        <div><dt>Продължителност</dt><dd>${val(c.duration)}</dd></div>
-        <div><dt>Следваща дата</dt><dd>${val(formatDate(c.nextDate))}</dd></div>
-        <div><dt>Места</dt><dd>${val(spotsText(c.spotsLeft, c.capacity))}</dd></div>
-      </dl>`}
+      <p class="soon">${esc(formatPrice(c.price))}</p>
+      ${c.duration && c.duration !== TBD ? `<p>Продължителност: ${esc(c.duration)}</p>` : ""}
       ${timelineHtml(c.timeline)}
       ${askCourse(c)}
     </li>`).join("");
@@ -210,48 +194,19 @@ function renderCourses(list) {
 
 const KIND = { "makeup-wine": "Грим & вино", "paint-wine": "Рисуване & вино" };
 
-// Състояние на събитие/курс спрямо днешната дата ("YYYY-MM-DD").
-// Изминалото е "past"; 0 места → "full"; 1–3 места → "last"; иначе "open".
-function eventState(ev, today = isoDay(new Date())) {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(ev.date || "") && ev.date < today) return "past";
-  if (ev.spotsLeft === 0) return "full";
-  if (typeof ev.spotsLeft === "number" && ev.spotsLeft <= 3) return "last";
-  return "open";
-}
-
-// Бутон за записване според състоянието. При "full" няма бутон за записване, а списък за следващото.
-function signup(state, label = "Запиши се", kind = "primary") {
-  const tel = `tel:+359${esc(ANRI.phone.slice(1))}`;
-  if (state === "full") {
-    return `<p class="state state-full">Няма места<span class="visually-hidden"> · </span></p>
-      <a class="button secondary" href="${tel}">Запиши се в списъка за следващото</a>`;
-  }
-  const badge = state === "last" ? `<p class="state state-last">Последни места</p>` : "";
-  return `${badge}<a class="button ${kind}" href="${tel}">${label}</a>`;
-}
-
-function renderEvents(list, today = isoDay(new Date())) {
-  // Изминалите събития не се показват; най-ранното предстоящо е „Следващо събитие“.
-  const upcoming = list
-    .map(e => ({ e, state: eventState(e, today) }))
-    .filter(x => x.state !== "past")
-    .sort((a, b) => a.e.date.localeCompare(b.e.date));
-  if (!upcoming.length) {
-    return `<li class="card event"><p>Скоро ще обявим следващата вечер. Следи <a href="${esc(ANRI.instagram)}">Instagram</a>.</p></li>`;
-  }
-  return upcoming.map(({ e, state }, i) => `
-    <li class="card event${i === 0 ? " next" : ""}" data-kind="${esc(e.kind)}" data-state="${state}">
+function renderEvents(list) {
+  const place = `ул. „Стефан Стамболов“ 4, ${esc(ANRI.city)}`;
+  return list.map(e => `
+    <li class="card event" data-kind="${esc(e.kind)}">
       ${pic(e.photo, 400, 300)}
-      <p class="kind">${i === 0 ? "Следващо събитие · " : ""}${esc(KIND[e.kind] || e.kind)}</p>
+      <p class="kind">${esc(KIND[e.kind] || e.kind)}</p>
       <h3>${title(e.title)}</h3>
       <dl class="facts">
-        <div><dt>Кога</dt><dd>${val(formatDate(e.date))}, ${val(e.time)}</dd></div>
-        <div><dt>Къде</dt><dd>${val(e.place)}</dd></div>
         <div><dt>Цена</dt><dd class="price">${val(formatPrice(e.price))}</dd></div>
+        <div><dt>Къде</dt><dd>${place}</dd></div>
       </dl>
-      <p class="spots">${spotsHtml(e.spotsLeft, e.capacity)}</p>
       ${timelineHtml(e.timeline)}
-      ${signup(state)}
+      <a class="button primary" href="${esc(ANRI.instagram)}">Следващата дата – в Instagram</a>
     </li>`).join("");
 }
 
@@ -300,6 +255,12 @@ function render(data) {
   // Секции, които Франческа може да изключи.
   if (!data.showVouchers) document.getElementById("vaucheri")?.remove();
   if (!data.showBrands) document.getElementById("za-brandove")?.remove();
+  // Без истински отзиви и без отговори на въпроси секциите са скрити (и връзките към тях).
+  if (!data.reviews?.length) document.getElementById("otzivi")?.remove();
+  if (!data.faq?.length) {
+    document.getElementById("chzv")?.remove();
+    document.querySelectorAll('a[href$="#chzv"]').forEach(a => a.closest("li")?.remove());
+  }
 }
 
 /* ---------- Записване за грим (демо) ---------- */
@@ -537,26 +498,6 @@ function initGifts() {
   });
 }
 
-// Броячът на местата отброява плавно до истинското число, когато картата се покаже.
-function initCounters() {
-  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(({ isIntersecting, target }) => {
-      if (!isIntersecting) return;
-      io.unobserve(target);
-      const to = Number(target.textContent), from = Number(target.dataset.from);
-      const start = performance.now(), dur = 900;
-      const step = now => {
-        const t = Math.min(1, (now - start) / dur);
-        target.textContent = Math.round(from + (to - from) * (1 - (1 - t) ** 3));
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.6 });
-  document.querySelectorAll(".count[data-from]").forEach(el => io.observe(el));
-}
-
 // Подписът в „За Франческа“ се изписва веднъж, щом секцията влезе в екрана
 function initSignature() {
   const sig = document.querySelector(".signature");
@@ -610,7 +551,6 @@ if (window.ANRI) {
   initGifts();
   initAngles();
   initArtVideo();
-  initCounters();
   initSignature();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");
