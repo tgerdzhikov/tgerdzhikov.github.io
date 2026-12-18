@@ -321,7 +321,7 @@ body { padding-bottom: 72px; }
 @media (prefers-reduced-motion: reduce) { .svc-card img { transition: none; } }
 
 .sheet {
-  width: min(100%, 40rem); max-width: none; max-height: 88svh; margin: auto auto 0; padding: .5rem 1.25rem 1.5rem;
+  width: min(100%, 40rem); max-width: none; max-height: 88svh; margin: auto auto 0; padding: 0 1.25rem 1.5rem;
   border: 0; border-radius: 1.25rem 1.25rem 0 0; background: var(--cream); color: var(--ink);
   overscroll-behavior: contain; transition: translate .25s ease-out;
 }
@@ -329,7 +329,11 @@ body { padding-bottom: 72px; }
 .sheet[open] { animation: sheet-up .45s cubic-bezier(.2,.8,.2,1); }
 @keyframes sheet-up { from { translate: 0 100%; } }
 @media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } .sheet { transition: none; } }
-.sheet-grip { width: 3rem; height: .3rem; margin: .25rem auto .75rem; border-radius: 9px; background: rgb(74 15 29 / .3); touch-action: none; cursor: grab; }
+/* Горна лента на листа: закачена (sticky), с чертичката по средата и ✕ вдясно — видими и при превъртане */
+.sheet-top { position: sticky; top: 0; z-index: 2; display: grid; place-items: center; height: 3.25rem; margin: 0 -1.25rem .25rem; background: var(--cream); border-radius: 1.25rem 1.25rem 0 0; touch-action: none; cursor: pointer; }
+.sheet-grip { width: 3rem; height: .3rem; border-radius: 9px; background: rgb(74 15 29 / .35); }
+.sheet-x { position: absolute; top: .25rem; right: .5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid rgb(74 15 29 / .15); border-radius: 50%; background: #fff; color: var(--wine); font-size: 1.15rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgb(74 15 29 / .12); }
+.sheet-x:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 #sheet-title { margin: 0 0 .75rem; color: var(--wine); font-size: 1.6rem; touch-action: none; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 
@@ -605,7 +609,7 @@ body { padding-bottom: 72px; }
 /* --- Здравей, аз съм Франческа: карта „човекът зад марката“ --- */
 @media (max-width: 1023px) {
   #za-franceska { display: grid; gap: .5rem; overflow: clip; }
-  .about-photo { order: -1; width: calc(100% + 2rem); max-width: none; aspect-ratio: 4 / 5; margin: -3rem -1rem .75rem; border-radius: 0; object-position: 50% 25%; } /* на телефон — портрет отгоре, на цяла ширина */
+  .about-photo { order: -1; width: calc(100% + 2rem); max-width: none; aspect-ratio: 4 / 5; height: auto; max-height: 70svh; object-fit: cover; margin: -3rem -1rem .75rem; border-radius: 0; object-position: 50% 15%; } /* на телефон — портрет отгоре, на цяла ширина */
   #za-franceska h2 { margin-top: .5rem; }
 }
 
@@ -916,7 +920,7 @@ img.zoomable { cursor: zoom-in; }
 @media (min-width: 1024px) { .aw-reviews { grid-column: 1 / -1; } }
 
 /* --- Истински снимки (18.12): „За мен“, курсове, ваучери, партньори, Art & Wine --- */
-.about-side { display: block; width: min(100%, 15rem); aspect-ratio: 3 / 4; height: auto; object-fit: cover; margin: .5rem 0 0; border: 6px solid #fff; border-radius: 12px; box-shadow: 0 14px 30px rgb(74 15 29 / .18); rotate: -2deg; }
+.about-side { display: block; width: min(100%, 15rem); max-height: 70svh; aspect-ratio: 4 / 5; object-position: 50% 25%; height: auto; object-fit: cover; margin: .5rem 0 0; border: 6px solid #fff; border-radius: 12px; box-shadow: 0 14px 30px rgb(74 15 29 / .18); rotate: -2deg; }
 @media (min-width: 1024px) {
   #za-franceska { grid-template-rows: 1fr auto auto auto auto 1fr; }
   #za-franceska .about-side { grid-column: 2; grid-row: 4; margin-bottom: .5rem; }

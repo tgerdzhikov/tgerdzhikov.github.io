@@ -503,13 +503,33 @@ function openBooking(serviceId) {
     body.querySelector(".confirmation").focus();
   });
   updateSummary(form);
-  dialog.showModal();
+  dialog.showModal(); backClosable(dialog);
   // Фокус: избраната услуга или първото поле.
   (form.querySelector("input:checked") || form.querySelector("input"))?.focus();
 }
 
 // Затваряне на диалозите без command/closedby (те не работят навсякъде, напр. Safari на iPhone):
 // бутон „×“ / „Затвори“, Esc и натискане върху фона. Натискането и пускането трябва да са извън прозореца, за да не се затваря при влачене.
+// Бутонът „Назад“ на телефона затваря най-горния отворен прозорец, вместо да излиза от сайта.
+// При отваряне се добавя запис в историята; „Назад“ (popstate) затваря прозореца; затваряне по друг начин маха записа (history.back).
+const backStack = [];
+let backSkip = 0, backPending = 0;
+function backClosable(d) {
+  backStack.push(d);
+  d.addEventListener("close", () => {
+    const i = backStack.lastIndexOf(d); if (i < 0) return; // вече е затворен от „Назад“
+    backStack.splice(i, 1); backSkip++; history.back();
+  }, { once: true });
+  if (backSkip) backPending++; else history.pushState({ dialog: true }, "");
+}
+addEventListener("popstate", () => {
+  if (backSkip) { // това е нашето history.back() след затваряне с ✕/Esc/отвън
+    if (--backSkip === 0) for (; backPending; backPending--) history.pushState({ dialog: true }, "");
+    return;
+  }
+  const d = backStack.pop(); if (d?.open) d.close();
+});
+
 function initDialogs() {
   for (const dialog of document.querySelectorAll("dialog")) {
     const outside = e => {
@@ -614,7 +634,7 @@ function initVoucherVideo() {
 function initSheet() {
   const sheet = document.getElementById("sheet"), body = document.getElementById("sheet-body");
   if (!sheet) return; // страницата „Вечери“ няма лист с подробности
-  const open = html => { body.innerHTML = html; sheet.style.translate = ""; sheet.showModal(); const t = document.getElementById("sheet-title"); t.tabIndex = -1; t.focus({ preventScroll: true }); sheet.scrollTop = 0; };
+  const open = html => { body.innerHTML = html; sheet.style.translate = ""; if (!sheet.open) { sheet.showModal(); backClosable(sheet); } const t = document.getElementById("sheet-title"); t.tabIndex = -1; t.focus({ preventScroll: true }); sheet.scrollTop = 0; };
   document.getElementById("services-list")?.addEventListener("click", e => {
     const s = ANRI.services.find(x => x.id === e.target.closest(".svc-card")?.dataset.service);
     if (s) open(sheetHtml(s));
@@ -629,16 +649,20 @@ function initSheet() {
     if (c) open(courseSheetHtml(c));
   });
   // Затваряне с бутона; „Запиши час“ затваря листа, а записването се отваря от initBooking.
-  sheet.addEventListener("click", e => { if (e.target.closest("[data-close-sheet], a.book")) sheet.close(); });
+  sheet.addEventListener("click", e => { if (e.target.closest("[data-close-sheet], .sheet-x, a.book")) sheet.close(); });
   // Плъзгане надолу по горната част затваря листа.
-  let y0 = null;
-  const head = e => e.target.closest(".sheet-grip, #sheet-title");
-  sheet.addEventListener("pointerdown", e => { if (head(e)) { y0 = e.clientY; sheet.setPointerCapture(e.pointerId); } });
+  // Натискане (без плъзгане) върху чертичката горе също затваря.
+  let y0 = null, onGrip = false;
+  const head = e => e.target.closest(".sheet-top, #sheet-title");
+  sheet.addEventListener("pointerdown", e => {
+    if (e.target.closest(".sheet-x") || !head(e)) return;
+    y0 = e.clientY; onGrip = !!e.target.closest(".sheet-top"); try { sheet.setPointerCapture(e.pointerId); } catch {}
+  });
   sheet.addEventListener("pointermove", e => { if (y0 !== null) sheet.style.translate = `0 ${Math.max(0, e.clientY - y0)}px`; });
   const end = e => {
     if (y0 === null) return;
     const dy = e.clientY - y0; y0 = null;
-    if (dy > 90) sheet.close(); else sheet.style.translate = "";
+    if (dy > 90 || (e.type === "pointerup" && onGrip && Math.abs(dy) < 8)) sheet.close(); else sheet.style.translate = "";
   };
   sheet.addEventListener("pointerup", end);
   sheet.addEventListener("pointercancel", end);
@@ -719,7 +743,7 @@ function initLightbox() {
     const g = t.closest(LB_GROUPS); if (!g) return;
     imgs = [...g.querySelectorAll("img")]; opener = t; show(imgs.indexOf(t));
     dlg.classList.toggle("single", imgs.length < 2);
-    dlg.showModal();
+    if (!dlg.open) { dlg.showModal(); backClosable(dlg); }
   };
   // Снимките в групите се правят достъпни с клавиатура
   const arm = root => root.querySelectorAll(LB_GROUPS).forEach(g => g.querySelectorAll("img").forEach(im => {
