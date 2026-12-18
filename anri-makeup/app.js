@@ -83,8 +83,20 @@ function renderServices(list) {
         ${pic(s.photo, 600, 750)}
         <span class="svc-name"><span>${title(s.name)}</span><span class="svc-more">${esc(formatPrice(s.price))} · Подробности <span aria-hidden="true">↑</span></span></span>
       </button>
+      ${s.promo ? `<p class="svc-promo">${esc(s.promo)}</p>` : ""}
     </li>`).join("");
 }
+
+// Видео в лист: без звук, не тръгва само; пуска се с бутона на плейъра. preload="none" — нищо не се тегли преди пускане.
+function videoHtml(v, label) {
+  if (!v?.video) return "";
+  const pst = esc(v.poster.src);
+  return `<figure class="sheet-video"><video src="${esc(v.video)}" poster="${pst}.webp" controls muted playsinline loop preload="none" aria-label="${esc(label)}"></video></figure>`;
+}
+
+// Лента със снимки в лист (за прегледа на снимки всяка лента е отделна група).
+const strip = (list, label) => list?.length
+  ? `<ul class="results" tabindex="0" aria-label="${esc(label)} — плъзни настрани">${list.map(p => `<li>${pic(p, 240, 320, { sizes: "9rem" })}</li>`).join("")}</ul>` : "";
 
 // „От всички ъгли“: една визия, снимана от няколко страни — плъзгане със снап, стрелки и точки.
 function anglesHtml(s) {
@@ -111,8 +123,8 @@ function sheetHtml(s) {
       ${s.duration ? row("Продължителност", esc(s.duration)) : ""}
       ${s.lasts ? row("Колко издържа?", esc(s.lasts)) : ""}
     </dl>
-    ${s.results?.length ? `<h4 class="results-title">Резултати</h4>
-    <ul class="results" tabindex="0" aria-label="Резултати — плъзни настрани">${s.results.map(p => `<li>${pic(p, 240, 320, { sizes: "9rem" })}</li>`).join("")}</ul>` : ""}
+    ${s.results?.length ? `<h4 class="results-title">Резултати</h4>${strip(s.results, "Резултати")}` : ""}
+    ${s.video ? `<h4 class="results-title">На живо</h4>${videoHtml(s.video, `${s.name} — видео`)}` : ""}
     ${anglesHtml(s)}
     ${timelineHtml(s.timeline)}
     <p class="pay-note">${esc(ANRI.payment)}</p>
@@ -133,15 +145,22 @@ function courseSheetHtml(c) {
       ${c.duration ? `<div><dt>Формат</dt><dd>${esc(c.duration)}</dd></div>` : ""}
     </dl>
     ${p(c.lead, "svc-about")}
+    ${c.modules?.length ? `<h4 class="results-title">Модули</h4><ol class="modules">${c.modules.map((x, i) => `<li><span class="mod-no" aria-hidden="true">${i + 1}</span><h5>${esc(x.title)}</h5><p>${esc(x.text)}</p></li>`).join("")}</ol>` : ""}
+    ${c.benefits?.length ? `<h4 class="results-title">Какво ще получиш</h4><ol class="benefits">${c.benefits.map((x, i) => `<li><span class="ben-no" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><h5>${esc(x.title)}</h5><p>${esc(x.text)}</p></div></li>`).join("")}</ol>` : ""}
     ${list(c.includesTitle || "", c.includes)}
+    ${strip(c.gallery, `${c.name} — снимки`)}
     ${p(c.bring)}
     ${list(c.stepsTitle || "", c.steps)}
     ${p(c.exam)}
     ${c.info?.length ? `<h4 class="results-title">Важна информация</h4><ul class="sheet-list">${c.info.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${strip(c.certPhotos, "Курсистки със сертификати")}
+    ${c.fitFor?.length ? `<h4 class="results-title">Подходящ е за теб, ако…</h4><ul class="fit-for">${c.fitFor.map(x => `<li><h5>${esc(x.title)}</h5><p>${esc(x.text)}</p></li>`).join("")}</ul>` : ""}
     ${p(c.goal)}
     ${c.highlight ? `<p class="highlight">${esc(c.highlight)}</p>` : ""}
     ${c.freedom ? `<aside class="freedom"><h4>${esc(c.freedom.title)}</h4><p>${esc(c.freedom.text)}</p></aside>` : ""}
+    ${(() => { const r = ANRI.reviews.filter(x => x.course === c.id); return r.length ? `<h4 class="results-title">Отзив</h4><ul class="reviews in-sheet">${renderReviews(r)}</ul>` : ""; })()}
     <p class="pay-note">${esc(ANRI.payment)}</p>
+    ${bankHtml(`Курс + твоето име`)}
     <div class="sheet-actions">
       ${askCourse(c)}
       <button type="button" class="button secondary" data-close-sheet>Затвори</button>
@@ -163,10 +182,10 @@ function renderSteps(list = []) {
     </li>`).join("");
 }
 
-// Отзиви (одобрени от Франческа): до 4; етикет „Грим“/„Art & Wine“ отгоре, източникът под името.
+// Отзиви (одобрени от Франческа): до 5; етикет „Грим“/„Art & Wine“ отгоре, източникът под името.
 // Етикетът data-kind на списъка (напр. страницата Art & Wine) оставя само отзивите от този вид.
 function renderReviews(list = [], kind = "") {
-  return list.filter(r => !kind || r.kind === kind).slice(0, 4).map(r => {
+  return list.filter(r => !kind || r.kind === kind).slice(0, 5).map(r => {
     const n = Math.max(1, Math.min(5, Math.round(r.stars ?? 5)));
     const stars = "★".repeat(n) + "☆".repeat(5 - n);
     return `<li class="review">
@@ -211,10 +230,45 @@ function renderVouchers(list = []) {
         <p>${esc(v.text)}</p>
         ${v.includes ? `<p>${esc(v.includes)}</p>` : ""}
         <p class="gift-value">${val(v.value)}</p>
-        <a class="button primary" href="${esc(ANRI.instagram)}">Поръчай в Instagram</a>
+        <button type="button" class="button primary" data-order-voucher="${i}" aria-haspopup="dialog">Поръчай</button>
         <button type="button" class="gift-close">Затвори</button>
       </div>
     </li>`).join("");
+}
+
+// Банков превод: показва се само когато всички данни в data.js (bank) са попълнени.
+const bankReady = () => ["name", "recipient", "iban", "bic"].every(k => String(ANRI.bank?.[k] || "").trim());
+function bankHtml(reason) {
+  if (!bankReady()) return "";
+  const b = ANRI.bank;
+  return `<dl class="facts bank">
+      <div><dt>Банка</dt><dd>${esc(b.name)}</dd></div>
+      <div><dt>Получател</dt><dd>${esc(b.recipient)}</dd></div>
+      <div><dt>IBAN</dt><dd><code>${esc(b.iban)}</code></dd></div>
+      <div><dt>BIC</dt><dd><code>${esc(b.bic)}</code></dd></div>
+      <div><dt>Основание</dt><dd>${esc(reason)}</dd></div>
+    </dl>
+    <button type="button" class="button secondary copy-code" data-code="${esc(b.iban.replace(/\s+/g, ""))}" aria-label="Копирай IBAN">Копирай IBAN</button>`;
+}
+
+// Лист „Поръчай ваучер“: стъпки; без банкови данни — само стъпка 1 (Instagram).
+function voucherOrderHtml(v) {
+  const ig = `<a href="${esc(ANRI.instagram)}">Instagram</a>`;
+  const steps = bankReady()
+    ? [`Пиши ни в ${ig} кой ваучер искаш.`, "Преведи сумата по сметката отдолу.", "Основание: „Ваучер + твоето име“.", `Изпрати снимка на превода в ${ig}.`]
+    : [`Пиши ни в ${ig} кой ваучер искаш.`];
+  return `
+    <h3 id="sheet-title">${title(v.title)}</h3>
+    <p class="svc-about">${esc(v.text)}</p>
+    <h4 class="results-title">Как да поръчаш</h4>
+    <ol class="order-steps">${steps.map(t => `<li>${t}</li>`).join("")}</ol>
+    ${bankHtml("Ваучер + твоето име")}
+    <p class="pay-note">${esc(ANRI.giftNote)}</p>
+    <p class="pay-note">${esc(ANRI.payment)}</p>
+    <div class="sheet-actions">
+      <a class="button primary" href="${esc(ANRI.instagram)}">Пиши ни в Instagram</a>
+      <button type="button" class="button secondary" data-close-sheet>Затвори</button>
+    </div>`;
 }
 
 // „Попитай за курса“: имейл с готов текст (а до него — телефон), за да не е мъртъв бутон на компютър.
@@ -228,9 +282,10 @@ function askCourse(c) {
 
 function renderCourses(list) {
   return list.map(c => {
-    const more = c.lead || c.includes || c.steps;
+    const more = c.lead || c.includes || c.steps || c.modules;
     return `
     <li class="card course">
+      ${c.photo ? pic(c.photo, 600, 450, { cls: "course-photo", sizes: "(min-width: 1024px) 30rem, 100vw" }) : ""}
       <h3>${title(c.name)}</h3>
       <p class="soon">${esc(formatPrice(c.price))}${c.duration ? ` · ${esc(c.duration)}` : ""}</p>
       ${c.lead ? `<p class="course-lead">${esc(c.lead)}</p>` : ""}
@@ -248,14 +303,15 @@ function renderPriceList(groups = []) {
   return groups.map(g => `
     <section class="pl-group" aria-label="${esc(g.title)}">
       <h3>${esc(g.title)}</h3>
-      <dl>${g.items.map(([n, pr]) => `<div><dt>${esc(n)}</dt><dd>${esc(formatPrice(pr))}</dd></div>`).join("")}</dl>
+      <dl>${g.items.map(([n, pr, note]) => `<div><dt>${esc(n)}${note ? ` <small class="pl-note">(${esc(note)})</small>` : ""}</dt><dd>${esc(formatPrice(pr))}</dd></div>`).join("")}</dl>
     </section>`).join("");
 }
 
 // Партньори: код с бутон „Копирай“.
 function renderPartners(list = []) {
   return list.map(x => `
-    <li class="partner">
+    <li class="partner${x.photo ? " has-photo" : ""}">
+      ${x.photo ? pic(x.photo, 240, 320, { cls: "partner-photo", sizes: "6rem" }) : ""}
       <h3>${esc(x.name)}</h3>
       <p class="p-discount">${esc(x.discount)} отстъпка</p>
       <p class="p-code">Код: <code>${esc(x.code)}</code>
@@ -538,11 +594,20 @@ function initAngles() {
 function initArtVideo() {
   const v = document.querySelector(".aw-video video"); if (!v) return;
   if (reduceMotion.matches || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
-  v.preload = "metadata"; v.controls = false;
+  v.controls = false; // preload="none" остава: видеото се тегли чак при пускане, когато е на екрана
   new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(); }, { threshold: .4 }).observe(v);
 }
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Видео над ваучерите: без звук, в цикъл, само докато се вижда. При намалено движение или Save-Data — само плакатът (видеото не се тегли).
+function initVoucherVideo() {
+  const v = document.querySelector(".voucher-stage video"); if (!v) return;
+  if (reduceMotion.matches || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }, { threshold: .25 }).observe(v);
+}
 
 // Лист с подробности за услуга.
 function initSheet() {
@@ -553,6 +618,11 @@ function initSheet() {
     const s = ANRI.services.find(x => x.id === e.target.closest(".svc-card")?.dataset.service);
     if (s) open(sheetHtml(s));
   });
+  document.getElementById("gifts-list")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-order-voucher]"); if (!b) return;
+    open(voucherOrderHtml(ANRI.vouchers[+b.dataset.orderVoucher]));
+  });
+  sheet.addEventListener("close", () => sheet.querySelectorAll("video").forEach(v => v.pause()));
   document.getElementById("courses-list")?.addEventListener("click", e => {
     const c = ANRI.courses.find(x => x.id === e.target.closest("[data-course]")?.dataset.course);
     if (c) open(courseSheetHtml(c));
@@ -699,6 +769,7 @@ if (window.ANRI) {
   initLightbox();
   initAngles();
   initArtVideo();
+  initVoucherVideo();
   initSignature();
 } else {
   console.error("Липсва window.ANRI — data.js не е зареден.");

@@ -17,9 +17,9 @@
   <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236e1a2c'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23f2d4d7' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=40c2717b">
-  <script src="data.js?v=40c2717b"></script>
-  <script src="app.js?v=40c2717b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6471d697">
+  <script src="data.js?v=6471d697"></script>
+  <script src="app.js?v=6471d697" defer></script>
 </head>
 <body>
   <a href="#content" class="skip-link">Към съдържанието</a>
@@ -27,7 +27,7 @@
     Демо от Тихомир Герджиков · Не е официалният сайт
   </p>
   <header class="site-header">
-    <a href="#nachalo" class="brand"><img class="logo" src="logo.svg?v=40c2717b" alt="" width="36" height="36"><span>Anri Makeup</span> <small>Art <span class="amp">&amp;</span> Wine</small></a>
+    <a href="#nachalo" class="brand"><img class="logo" src="logo.svg?v=6471d697" alt="" width="36" height="36"><span>Anri Makeup</span> <small>Art <span class="amp">&amp;</span> Wine</small></a>
     <nav aria-label="Основна навигация">
       <ul>
         <li><a href="#grim">Услуги</a></li>
@@ -41,7 +41,7 @@
   </header>
   <main id="content">
     <section id="nachalo" class="hero" aria-labelledby="hero-title">
-      <!-- Начало: портрет на Франческа с много бавен zoom (CSS; при намалено движение — неподвижен). -->
+      <!-- Начало: портрет на Франческа с червилото, с много бавен zoom (CSS; при намалено движение — неподвижен). -->
       <picture data-photo="franceska" data-class="hero-media" data-w="1200" data-h="1600" data-sizes="100vw" data-eager="1"></picture>
       <a class="voucher-tag" href="#vaucheri"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-4-5-4-5-1.5C7 8 9 8 12 8Zm0 0c1.5-4 5-4 5-1.5C17 8 15 8 12 8Z"/></svg> Коледни ваучери</a>
       <p class="hero-me"><span>Аз съм Франческа<span class="script">гримьор в Димитровград</span></span></p>
@@ -54,8 +54,9 @@
     </section>
     <section id="za-franceska" class="section" aria-labelledby="franceska-title">
       <h2 id="franceska-title" class="ed" aria-label="Здравей, аз съм Франческа"><span class="ed-a" aria-hidden="true">Здравей,</span><span class="ed-b" aria-hidden="true">аз съм Франческа</span></h2>
-      <picture data-photo="franceskaRabota" data-class="about-photo" data-w="480" data-h="600" data-sizes="(min-width: 1024px) 30vw, 22rem"></picture> <!-- само на компютър -->
+      <picture data-photo="franceskaChetki" data-class="about-photo" data-w="1066" data-h="1600" data-sizes="(min-width: 1024px) 30vw, 100vw"></picture>
       <div id="about-text" class="about-text"></div>
+      <picture data-photo="franceskaRabota" data-class="about-side" data-w="600" data-h="800" data-sizes="(min-width: 1024px) 15rem, 60vw"></picture>
       <!-- Ръкописен надпис с шрифт Marck Script (fonts/), не е истинският подпис на Франческа -->
       <p class="signature" lang="bg"><span>Франческа</span></p>
     </section>
@@ -147,12 +148,15 @@
       <section id="vaucheri" class="vouchers" aria-labelledby="vaucheri-title">
         <h3 id="vaucheri-title">Подари време за себе си, вдъхновение, красота и незабравими моменти!</h3>
         <p class="intro">Подари грим, курс или вечер „Грим &amp; вино“. Натисни картичка, за да я отвориш.</p>
+        <!-- Видео: чантата на елхата. Тегли се чак когато е на екрана; при намалено движение остава само плакатът. -->
         <figure class="voucher-stage">
-          <picture data-photo="vaucherElha" data-w="680" data-h="1174" data-class="vs-img" data-sizes="(min-width: 768px) 19rem, 80vw"></picture>
-          <picture data-photo="vaucherRatse" data-w="678" data-h="1174" data-class="vs-img" data-sizes="(min-width: 768px) 19rem, 80vw"></picture>
+          <video muted loop playsinline preload="none" poster="images/media/vaucher-elha-video-poster.webp" data-src="images/media/vaucher-elha-video.mp4" width="464" height="832" aria-label="Подаръчна чанта Anri Makeup &amp; Wine, окачена на коледна елха"></video>
         </figure>
         <ul id="gifts-list" class="gifts" aria-label="Ваучери"></ul>
-        <p class="gift-pack" id="gift-note"></p>
+        <div class="gift-pack-row">
+          <picture data-photo="kutiya" data-class="pack-photo" data-w="600" data-h="800" data-sizes="7rem"></picture>
+          <p class="gift-pack" id="gift-note"></p>
+        </div>
         <p class="gift-pack" id="pay-vouchers"></p>
       </section>
     </section>

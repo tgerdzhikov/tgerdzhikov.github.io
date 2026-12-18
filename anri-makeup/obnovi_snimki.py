@@ -1,17 +1,20 @@
 """Взема снимки и видеа от vhodni-snimki/ и ги записва в images/media/ с правилните имена.
 Снимки: най-много 1600 px, WebP + JPG резерва (+ малка WebP версия 800 px).
-Видеа: 720p, без звук, най-много 15 секунди, до 4 MB.
+Видеа: H.264 до 720p (без уголемяване), без звук, най-много 25 секунди, до 2 MB; плакат <име>-poster от 1-вата секунда, ако не е даден отделен.
 Стартира се с obnovi-snimki.bat (двоен клик)."""
-import subprocess, sys
+import shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageOps
-import imageio_ffmpeg
 
 ROOT = Path(__file__).parent
 SRC, OUT = ROOT / "vhodni-snimki", ROOT / "images" / "media"
 IMG_EXT, VID_EXT = {".jpg", ".jpeg", ".png", ".webp"}, {".mp4", ".mov", ".m4v", ".webm"}
-MAX_SIDE, MAX_VIDEO = 1600, 4 * 1024 * 1024
-FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+MAX_SIDE, MAX_VIDEO = 1600, 2 * 1024 * 1024
+OG_FROM = "franceska-chervilo"  # от тази снимка се прави og-image.jpg (картата при споделяне)
+try:
+    import imageio_ffmpeg; FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+except ImportError:
+    FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 done, warns = [], []
 
 def kb(p): return f"{p.stat().st_size / 1024:.0f} KB"
@@ -33,34 +36,36 @@ def video_size(path):
     r = subprocess.run([FFMPEG, "-hide_banner", "-i", str(path)], capture_output=True, text=True)
     import re
     m = re.search(r"Video:.*?, (\d{2,5})x(\d{2,5})", r.stderr)
-    return (int(m[1]), int(m[2])) if m else (1280, 720)
+    w, h = (int(m[1]), int(m[2])) if m else (1280, 720)
+    return (h, w) if re.search(r"rotation of -?(90|270)", r.stderr) else (w, h)  # снимано изправено, записано легнало
 
 def process_video(path):
     stem = path.stem.lower()
     w, h = video_size(path)
-    vf = "scale=720:-2:flags=lanczos" if h > w else "scale=-2:720:flags=lanczos"  # вертикално / хоризонтално, 720p
+    # вертикално / хоризонтално: най-много 720 по късата страна, без уголемяване
+    vf = "scale='min(720,iw)':-2:flags=lanczos" if h > w else "scale=-2:'min(720,ih)':flags=lanczos"
     target = OUT / f"{stem}.mp4"
     for crf in (23, 26, 29, 32, 35):
-        r = run_ffmpeg(["-i", str(path), "-t", "15", "-an", "-vf", vf, "-c:v", "libx264", "-profile:v", "main",
+        r = run_ffmpeg(["-i", str(path), "-t", "25", "-an", "-map_metadata", "-1", "-vf", vf, "-c:v", "libx264", "-profile:v", "main",
                         "-pix_fmt", "yuv420p", "-crf", str(crf), "-preset", "slow", "-movflags", "+faststart", str(target)])
         if r.returncode:
             warns.append(f"видео {path.name}: ffmpeg грешка: {r.stderr.strip()[:200]}"); return
         if target.stat().st_size <= MAX_VIDEO: break
     else:
-        warns.append(f"видео {stem}.mp4 е {kb(target)} — над 4 MB; подстрижи го по-късо")
+        warns.append(f"видео {stem}.mp4 е {kb(target)} — над 2 MB; подстрижи го по-късо")
     done.append(f"видео   {stem}.mp4: {'вертикално' if h > w else 'хоризонтално'} 720p, {kb(target)}")
-    # плакат от първия кадър, ако не е даден отделен
-    if stem == "nachalo" and not any((SRC / f"nachalo-poster{e}").exists() for e in IMG_EXT):
+    # плакат от 1-вата секунда, ако не е даден отделен (<име>-poster.jpg във vhodni-snimki/)
+    if not any((SRC / f"{stem}-poster{e}").exists() for e in IMG_EXT):
         tmp = OUT / "_kadar.png"
-        if not run_ffmpeg(["-i", str(target), "-frames:v", "1", str(tmp)]).returncode:
-            process_image(Image.open(tmp), "nachalo-poster"); tmp.unlink()
+        if not run_ffmpeg(["-ss", "1", "-i", str(target), "-frames:v", "1", str(tmp)]).returncode:
+            process_image(Image.open(tmp), f"{stem}-poster"); tmp.unlink()
 
 def make_og():
-    poster = OUT / "nachalo-poster.jpg"
+    poster = OUT / f"{OG_FROM}.jpg"
     if not poster.exists(): return
-    im = ImageOps.fit(Image.open(poster).convert("RGB"), (1200, 630), Image.LANCZOS)
+    im = ImageOps.fit(Image.open(poster).convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0.5, 0.3))
     im.save(OUT / "og-image.jpg", "JPEG", quality=82, optimize=True)
-    done.append(f"картa за споделяне og-image.jpg 1200×630 (от nachalo-poster)")
+    done.append(f"карта за споделяне og-image.jpg 1200×630 (от {OG_FROM})")
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)

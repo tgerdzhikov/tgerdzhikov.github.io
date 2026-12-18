@@ -1,9 +1,9 @@
 # Снимки и лицензи — Anri Makeup | Art & Wine (демо)
 
-Снимките на сайта са на Франческа (Anri Makeup | Art & Wine): предоставени от нея, с нейно разрешение за ползване в сайта (11–17.12.2026). Подбрани и обработени от Тихомир Герджиков: WebP до 1600 px (и 800 px), без EXIF/GPS. Пътищата са само в `data.js` (обект `media`).
+Снимките и видеата на сайта са на Anri Makeup & Wine (Франческа): предоставени от нея, с нейно разрешение за ползване в сайта (11–18.12.2026). На 18.12.2026 са сменени с нови оригинали (папка „снимки-оригинал 2“), с описателни имена. Подбрани и обработени от Тихомир Герджиков: WebP до 1600 px (и 800 px), без EXIF/GPS. Пътищата са само в `data.js` (обект `media`).
 Не се ползват снимки с чужди надписи, марки или имена.
 
-Стокови снимки и видеа на сайта няма. Началото е портрет на Франческа (бавен zoom с CSS), `og-image.jpg` (1200×630) е изрязан от същия портрет.
+Стокови снимки и видеа на сайта няма. Началото е портрет на Франческа с червилото (бавен zoom с CSS); `og-image.jpg` (1200×630) е изрязан от същия портрет.
 
 ## Шрифтове
 
@@ -15,9 +15,12 @@
 | playfair-display-cyrillic.woff2, playfair-display-latin.woff2 | Playfair Display (Claus Eggers Sørensen) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Playfair+Display/license |
 | marck-script-cyrillic.woff2 (само „Франческа“) | Marck Script (Denis Masharov) | SIL Open Font License 1.1 — https://fonts.google.com/specimen/Marck+Script/license |
 
-## Видео в „Art & Wine“
+## Видеа (на Anri Makeup & Wine, без звук и метаданни, H.264, под 2 MB)
 
-- `images/media/art-wine-video.mp4` и плакатът му — собствено видео на Франческа (маса за вечер), без звук и метаданни.
+- `images/media/art-wine-video.mp4` — рисуване на вечер „Рисуване & вино“ (страницата Art & Wine).
+- `images/media/bulka-video.mp4` — булка и Франческа (листът „Булчински грим“).
+- `images/media/vaucher-elha-video.mp4` — подаръчната чанта на елхата (над ваучерите).
+- Плакатите `*-video-poster.{webp,jpg}` са кадър от 1-вата секунда на всяко видео.
 
 
 ## Собствени 3D рендери (без чужди снимки)
