@@ -271,12 +271,13 @@ function voucherOrderHtml(v) {
     </div>`;
 }
 
-// „Попитай за курса“: имейл с готов текст (а до него — телефон), за да не е мъртъв бутон на компютър.
+// „Попитай за курса/урока“: имейл с готов текст (а до него — телефон), за да не е мъртъв бутон на компютър.
 function askCourse(c) {
   const name = c.name.replace(/[„“]/g, "");
-  const text = `Здравей, интересувам се от курса „${name}“.`;
-  const mail = `mailto:${esc(ANRI.email)}?subject=${encodeURIComponent("Въпрос за курс")}&body=${encodeURIComponent(text)}`;
-  return `<a class="button secondary" href="${mail}">Попитай за курса</a>
+  const what = /^Урок/.test(c.name) ? "урока" : "курса";
+  const text = `Здравей, интересувам се от ${what} „${name}“.`;
+  const mail = `mailto:${esc(ANRI.email)}?subject=${encodeURIComponent(`Въпрос за ${what}`)}&body=${encodeURIComponent(text)}`;
+  return `<a class="button secondary" href="${mail}">Попитай за ${what}</a>
     <p class="or-call">или се обади: <a href="tel:+359${esc(ANRI.phone.slice(1))}">${esc(ANRI.phone)}</a></p>`;
 }
 
