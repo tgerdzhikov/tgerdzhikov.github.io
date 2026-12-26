@@ -17,12 +17,12 @@ const SITE = {
   ],
   artists: [
     { name: ["Основателят", "The founder"], role: ["Основател", "Founder"], style: ["Примерен профил: мащабни композиции и японски мотиви.", "Example profile: large-scale compositions and Japanese motifs."], profile: "#" },
-    { name: ["Артист 2", "Artist 2"], role: ["Първо студио", "First studio"], style: ["Dark art, черно-сиво, флорални и фигуративни мотиви.", "Dark art, black and grey, botanical and figurative subjects."], profile: "#" },
-    { name: ["Артист 3", "Artist 3"], role: ["Първо студио", "First studio"], style: ["Орнамент, blackwork, blackout и руни.", "Ornamental work, blackwork, blackout and runes."], profile: "#" },
+    { name: ["Артист 2", "Artist 2"], role: ["Първо студио", "First studio"], style: ["Тъмни мотиви в черно и сиво, цветя и фигури.", "Dark art, black and grey, botanical and figurative subjects."], profile: "#" },
+    { name: ["Артист 3", "Artist 3"], role: ["Първо студио", "First studio"], style: ["Орнаменти, плътно черно и руни.", "Ornamental work, blackwork, blackout and runes."], profile: "#" },
     { name: ["Артист 4", "Artist 4"], role: ["Второ студио", "Second studio"], style: ["Фина линия, кратки надписи и деликатни флорални форми.", "Fine line, small lettering and delicate floral forms."], profile: "#" },
-    { name: ["Артист 5", "Artist 5"], role: ["Второ студио", "Second studio"], style: ["Малък формат, типография и компактни blackwork композиции.", "Small-scale work, lettering and compact blackwork compositions."], profile: "#" },
-    { name: ["Артист 6", "Artist 6"], role: ["Първо студио", "First studio"], style: ["Linework и handpoke.", "Linework and handpoke."], profile: "#" },
-    { name: ["Артист 7", "Artist 7"], role: ["Двете студиа", "Both studios"], style: ["Fine line, blackwork и neo-tribal с органични форми.", "Fine line, blackwork and neo-tribal with organic forms."], profile: "#" }
+    { name: ["Артист 5", "Artist 5"], role: ["Второ студио", "Second studio"], style: ["Малък формат, надписи и компактни композиции в плътно черно.", "Small-scale work, lettering and compact blackwork compositions."], profile: "#" },
+    { name: ["Артист 6", "Artist 6"], role: ["Първо студио", "First studio"], style: ["Линейни татуировки и ръчна техника без машинка.", "Linework and handpoke."], profile: "#" },
+    { name: ["Артист 7", "Artist 7"], role: ["Двете студиа", "Both studios"], style: ["Фини линии, плътно черно и съвременни племенни мотиви.", "Fine line, blackwork and neo-tribal with organic forms."], profile: "#" }
   ],
   stages: [
     {"title":["Идеята","The idea"],"text":["Графитът изпробва силуета. Драконът, вълните и кленовите листа очертават движението по гърба.","Graphite tests the silhouette. The dragon, waves and maple leaves establish the flow across the back."],"alt":["Подробен графитен етюд на японски дракон с вълни и кленови листа върху хартия.","Detailed graphite study of a Japanese dragon with waves and maple leaves on paper."]},
@@ -49,6 +49,18 @@ const SITE = {
   copy: {
     externalReference: ["Генериран пример","AI-generated example"],
     langName: ["English", "Български"],
+    noteText: ["Без бисквитки и проследяване.", "No cookies, no tracking."],
+    notePolicy: ["Политика", "Policy"],
+    noteOk: ["Разбрах", "Got it"],
+    cookies: ["Бисквитки", "Cookies"],
+    policyLink: ["Политика за поверителност", "Privacy policy"],
+    policyTitle: ["Политика за поверителност", "Privacy policy"],
+    policyClose: ["Затвори", "Close"],
+    policyIntro: ["Това е примерен сайт на измислен бизнес и не събира лични данни.", "This is an example site for a fictional business. It collects no personal data."],
+    policyCookies: ["Няма бисквитки, статистика, реклами и проследяване.", "No cookies, analytics, ads or tracking."],
+    policyHost: ["Сайтът е качен в GitHub Pages. GitHub записва IP адресите на посетителите с цел сигурност.", "The site is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security."],
+    policyReal: ["В истинския сайт тук ще е политиката на твоята фирма: кой отговаря за данните, за какво се ползват и колко време се пазят.", "On a real site, your company’s policy goes here: who is responsible for the data, what it is used for and how long it is kept."],
+    policyStore: ["В браузъра ти остава само отметка, че известието за бисквитки е затворено.", "Your browser keeps only a flag that the cookie notice was closed."],
     demo: ["Примерен сайт от Studio TG · бизнесът е измислен", "Example site by Studio TG · the business is fictional"],
     demoShort: ["Примерен сайт", "Example site"],
     skip: ["Към съдържанието", "Skip to content"],

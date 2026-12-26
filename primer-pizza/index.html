@@ -9,11 +9,11 @@
   <meta name="description" content="Примерен сайт на измислена пицария. Изработен от Studio TG.">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <!-- Снимки: само Pexels (безплатен лиценз). Автори и връзки — в CREDITS.md. -->
@@ -310,6 +310,12 @@
     <button class="btn btn-yellow" type="button" data-open-cart>Количка · <span data-count>0</span> · <span data-total>0,00 €</span></button>
   </div>
 
+  <aside class="cookie-note" aria-label="Бисквитки" hidden>
+    <p>Без бисквитки и проследяване.</p>
+    <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog">Политика</button>
+    <button type="button" class="btn btn-yellow" data-note-ok>Разбрах</button>
+  </aside>
+
   <p class="toast" role="status" aria-live="polite"></p>
 
   <dialog class="cart" id="cart" aria-labelledby="cart-title">
@@ -342,6 +348,8 @@
       <p>Този сайт е пример и не събира лични данни.</p>
       <ul>
         <li>Не използва бисквитки, анализи и проследяване.</li>
+        <li>В браузъра ти остава само отметка, че известието за бисквитки е затворено.</li>
+        <li>Сайтът е качен в GitHub Pages. GitHub записва IP адресите на посетителите с цел сигурност.</li>
         <li>Количката живее само в паметта на страницата и изчезва при презареждане.</li>
         <li>Името и адресът, ако ги напишеш, се ползват само за текста на съобщението във Viber и не се изпращат от сайта.</li>
         <li>Когато отвориш Viber, важат правилата на услугата.</li>

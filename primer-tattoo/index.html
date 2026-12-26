@@ -13,9 +13,9 @@
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/process-hero.jpg" as="image" media="(min-width: 761px)">
   <link rel="preload" href="assets/process-hero-mobile.jpg" as="image" media="(max-width: 760px)">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="data.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body class="professional-edition">
   <a class="skip" href="#main" data-copy="skip">Към съдържанието</a>
@@ -173,6 +173,7 @@
       <a class="wordmark" href="#top"><span>INK <small>ATELIER</small></span></a>
       <p><span data-copy="demo">Примерен сайт от Studio TG · бизнесът е измислен</span> · Сайт от Studio TG · <a class="text-link" href="https://instagram.com/studiotg.bg" rel="noopener">@studiotg.bg</a></p>
       <a class="text-link" data-link="email" data-copy="mail">Пиши на студиото</a>
+      <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog" data-copy="policyLink">Политика за поверителност</button>
       <a class="text-link" href="#top" data-copy="backTop">Горе</a>
     </div>
   </footer>
@@ -186,6 +187,25 @@
         <div><h2 id="lightbox-title"></h2><p></p><small class="lightbox-credit"></small></div>
         <button type="button" class="lightbox-next" data-aria="next" aria-label="Следваща творба">→</button>
       </div>
+    </div>
+  </dialog>
+  <aside class="cookie-note" aria-label="Бисквитки" data-aria="cookies" hidden>
+    <p data-copy="noteText">Без бисквитки и проследяване.</p>
+    <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog" data-copy="notePolicy">Политика</button>
+    <button type="button" class="cookie-ok" data-note-ok data-copy="noteOk">Разбрах</button>
+  </aside>
+
+  <dialog id="policy" class="policy" aria-labelledby="policy-title">
+    <div class="policy-body">
+      <h2 id="policy-title" tabindex="-1" autofocus data-copy="policyTitle">Политика за поверителност</h2>
+      <p data-copy="policyIntro">Това е примерен сайт на измислен бизнес и не събира лични данни.</p>
+      <ul>
+        <li data-copy="policyCookies">Няма бисквитки, статистика, реклами и проследяване.</li>
+        <li data-copy="policyStore">В браузъра ти остава само отметка, че известието за бисквитки е затворено.</li>
+        <li data-copy="policyHost">Сайтът е качен в GitHub Pages. GitHub записва IP адресите на посетителите с цел сигурност.</li>
+        <li data-copy="policyReal">В истинския сайт тук ще е политиката на твоята фирма: кой отговаря за данните, за какво се ползват и колко време се пазят.</li>
+      </ul>
+      <form method="dialog"><button class="policy-close" data-copy="policyClose">Затвори</button></form>
     </div>
   </dialog>
   <noscript><p class="no-script">За интерактивните сцени е нужен JavaScript. / Interactive scenes require JavaScript.</p></noscript>

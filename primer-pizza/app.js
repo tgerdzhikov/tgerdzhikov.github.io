@@ -123,6 +123,15 @@
 
   $$('[data-open-cart]').forEach(b => b.addEventListener('click', () => { render(); cartDlg.showModal(); }));
   $$('[data-open-policy]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); policyDlg.showModal(); }));
+  // Известие за бисквитки: помни се само, че е затворено
+  const note = $('.cookie-note'), noteKey = 'primer-pizza-cookie-note';
+  let seen = null;
+  try { seen = localStorage.getItem(noteKey); } catch { /* забранена памет: известието просто се показва пак */ }
+  note.hidden = seen === '1';
+  $('[data-note-ok]').addEventListener('click', () => {
+    note.hidden = true;
+    try { localStorage.setItem(noteKey, '1'); } catch { /* виж горе */ }
+  });
   $$('dialog').forEach(d => {
     $('[data-close]', d).addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); }); // клик извън панела

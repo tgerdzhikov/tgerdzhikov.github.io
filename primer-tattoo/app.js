@@ -303,3 +303,18 @@ $("#language").addEventListener("click", () => {
   render();
 });
 render();
+
+// Известие за бисквитки (помни се само, че е затворено) и политика за поверителност
+{
+  const note = document.querySelector(".cookie-note");
+  const policy = document.querySelector("#policy");
+  let seen = null;
+  try { seen = localStorage.getItem("primer-tattoo-cookie-note"); } catch { /* забранена памет: известието просто се показва пак */ }
+  note.hidden = seen === "1";
+  note.querySelector("[data-note-ok]").addEventListener("click", () => {
+    note.hidden = true;
+    try { localStorage.setItem("primer-tattoo-cookie-note", "1"); } catch { /* виж горе */ }
+  });
+  for (const button of document.querySelectorAll("[data-open-policy]")) button.addEventListener("click", () => policy.showModal());
+  policy.addEventListener("click", (event) => { if (event.target === policy) policy.close(); });
+}

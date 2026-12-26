@@ -7,7 +7,7 @@
   <title>Салон Ема — примерен сайт от Studio TG</title>
   <meta name="description" content="Примерен сайт на измислен фризьорски салон — подстригване, боядисване и прически. Изработен от Studio TG.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a href="#content" class="skip-link">Към съдържанието</a>
@@ -160,8 +160,46 @@
 
   <footer class="site-footer">
     <p>© Салон Ема (измислен бизнес) · Сайт от Studio TG · <a href="https://instagram.com/studiotg.bg" rel="noopener">@studiotg.bg</a></p>
+    <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog">Политика за поверителност</button>
   </footer>
 
   <a class="call-bar" href="#">Примерен телефон</a>
+
+  <aside class="cookie-note" aria-label="Бисквитки" hidden>
+    <p>Без бисквитки и проследяване.</p>
+    <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog">Политика</button>
+    <button type="button" class="cookie-ok" data-note-ok>Разбрах</button>
+  </aside>
+
+  <dialog id="policy" class="policy" aria-labelledby="policy-title">
+    <div class="policy-body">
+      <h2 id="policy-title" tabindex="-1" autofocus>Политика за поверителност</h2>
+      <p>Това е примерен сайт на измислен бизнес и не събира лични данни.</p>
+      <ul>
+        <li>Няма бисквитки, статистика, реклами и проследяване.</li>
+        <li>В браузъра Ви остава само отметка, че известието за бисквитки е затворено.</li>
+        <li>Сайтът е качен в GitHub Pages. GitHub записва IP адресите на посетителите с цел сигурност.</li>
+        <li>В истинския сайт тук ще е политиката на Вашата фирма: кой отговаря за данните, за какво се ползват и колко време се пазят.</li>
+      </ul>
+      <form method="dialog"><button class="policy-close">Затвори</button></form>
+    </div>
+  </dialog>
+
+  <script>
+    // Известие за бисквитки (помни се само, че е затворено) и политика за поверителност
+    {
+      const note = document.querySelector(".cookie-note");
+      const policy = document.querySelector("#policy");
+      let seen = null;
+      try { seen = localStorage.getItem("primer-salon-cookie-note"); } catch { /* забранена памет: известието просто се показва пак */ }
+      note.hidden = seen === "1";
+      note.querySelector("[data-note-ok]").addEventListener("click", () => {
+        note.hidden = true;
+        try { localStorage.setItem("primer-salon-cookie-note", "1"); } catch { /* виж горе */ }
+      });
+      for (const button of document.querySelectorAll("[data-open-policy]")) button.addEventListener("click", () => policy.showModal());
+      policy.addEventListener("click", (event) => { if (event.target === policy) policy.close(); });
+    }
+  </script>
 </body>
 </html>

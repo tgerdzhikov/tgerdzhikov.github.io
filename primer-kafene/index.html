@@ -9,13 +9,13 @@
   <title>Зрънце. — примерен сайт от Studio TG</title>
   <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
   <link rel="stylesheet" href="assets/css/journey.css">
   <link rel="stylesheet" href="assets/css/roasting.css">
   <link rel="stylesheet" href="assets/css/showcase.css">
   <link rel="stylesheet" href="assets/css/mobile-motion.css">
-  <script defer src="data.js"></script>
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="data.js?v=2"></script>
+  <script defer src="assets/js/site.js?v=2"></script>
   <script defer src="assets/js/journey.js"></script>
   <script defer src="assets/js/vendor/gsap.min.js"></script>
   <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
@@ -305,6 +305,7 @@
       <p data-i="mediaNotice">Снимките и видеоматериалите са примерни — в истинския сайт ще бъдат ваши.</p>
       <a class="author" data-url="author" data-business="author"></a>
       <p class="made-by" data-i="madeBy">Сайт от Studio TG</p>
+      <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog" data-i="policyLink">Политика за поверителност</button>
     </div>
   </footer>
 
@@ -318,6 +319,26 @@
         <p id="detail-text"></p>
         <dl id="detail-facts"></dl>
       </div>
+    </div>
+  </dialog>
+
+  <aside class="cookie-note" aria-label="Бисквитки" data-label="cookies" hidden>
+    <p data-i="noteText">Без бисквитки и проследяване.</p>
+    <button type="button" class="policy-link" data-open-policy aria-haspopup="dialog" data-i="notePolicy">Политика</button>
+    <button type="button" class="cookie-ok" data-note-ok data-i="noteOk">Разбрах</button>
+  </aside>
+
+  <dialog id="policy" class="policy" aria-labelledby="policy-title">
+    <div class="policy-body">
+      <h2 id="policy-title" tabindex="-1" autofocus data-i="policyTitle">Политика за поверителност</h2>
+      <p data-i="policyIntro">Това е примерен сайт на измислен бизнес и не събира лични данни.</p>
+      <ul>
+        <li data-i="policyCookies">Няма бисквитки, статистика, реклами и проследяване.</li>
+        <li data-i="policyStore">В браузъра ти остават само избраният език и отметка, че известието за бисквитки е затворено.</li>
+        <li data-i="policyHost">Сайтът е качен в GitHub Pages. GitHub записва IP адресите на посетителите с цел сигурност.</li>
+        <li data-i="policyReal">В истинския сайт тук ще е политиката на твоята фирма: кой отговаря за данните, за какво се ползват и колко време се пазят.</li>
+      </ul>
+      <form method="dialog"><button class="policy-close" data-i="policyClose">Затвори</button></form>
     </div>
   </dialog>
 </body>
