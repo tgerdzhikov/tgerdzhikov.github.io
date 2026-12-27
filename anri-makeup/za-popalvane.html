@@ -6,8 +6,8 @@
   <title>За попълване — Anri Makeup | Art & Wine (демо)</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=88829fd7">
-  <script src="data.js?v=88829fd7"></script>
+  <link rel="stylesheet" href="styles.css?v=e6b54287">
+  <script src="data.js?v=e6b54287"></script>
   <style>
     .demo-banner { white-space: normal; line-height: 1.35; }
     .todo { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
@@ -138,7 +138,7 @@
     const HIDDEN = /^portfolio/; // галерията „Портфолио“ е махната от сайта — снимките на портфолиото не се искат
     function photoRow(list, v, title, hint, files) {
       list.append(el("li", { className: "photo" },
-        el("img", { src: v.src + "-800.webp", alt: "", width: 80, height: 96, loading: "lazy", decoding: "async" }),
+        el("img", { src: v.src + "-800.webp" + (v.v || ""), alt: "", width: 80, height: 96, loading: "lazy", decoding: "async" }),
         el("div", {}, el("strong", { textContent: title }), el("p", { textContent: hint }), el("small", { textContent: files }))));
     }
     const startList = document.getElementById("photos-start"), laterList = document.getElementById("photos-later");

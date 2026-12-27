@@ -61,9 +61,9 @@ function timelineHtml(list, compact = true) {
 // o: cls — клас на <img>, sizes — подсказка за ширината, eager — без мързеливо зареждане.
 function photo(p, w = 400, h = 300, o = {}) {
   if (!p) return "";
-  const b = esc(p.src), sizes = o.sizes || "(min-width: 1024px) 25vw, 100vw";
+  const b = esc(p.src), v = p.v || "", sizes = o.sizes || "(min-width: 1024px) 25vw, 100vw";
   // WebP е навсякъде поддържан — няма нужда от JPG резерва.
-  return `<img${o.cls ? ` class="${o.cls}"` : ""} src="${b}.webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${sizes}" alt="${esc(p.alt || "")}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
+  return `<img${o.cls ? ` class="${o.cls}"` : ""} src="${b}.webp${v}" srcset="${b}-800.webp${v} 800w, ${b}.webp${v} 1600w" sizes="${sizes}" alt="${esc(p.alt || "")}" width="${w}" height="${h}"${o.eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"${p.focus ? ` style="object-position: ${esc(p.focus)}"` : ""}>`;
 }
 // Всичко е във <picture>: снимките се вмъкват там, където има data-photo (напр. data-photo="franceska").
 const pic = (p, w, h, o) => `<picture>${photo(p, w, h, o)}</picture>`;
