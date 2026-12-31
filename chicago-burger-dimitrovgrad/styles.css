@@ -1,0 +1,254 @@
+/* Sofia Sans Extra Condensed, лиценз OFL (fonts/LICENSE) */
+@font-face {
+  font-family: "Sofia Sans Extra Condensed"; font-display: swap; font-weight: 1 1000;
+  src: url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+2116;
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed"; font-display: swap; font-weight: 1 1000;
+  src: url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+:root {
+  color-scheme: dark;
+  --nosht: #110e0d;
+  --tamno: #1b1716;
+  --krem: #f6efe1;
+  --mastilo: #221a17;
+  --cherveno: #a8231f;
+  --zhalto: #ffc21f;
+  --tih: #c9bdb1;
+  --glaven: "Sofia Sans Extra Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body { background: var(--nosht); color: var(--krem); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { font-family: var(--glaven); font-stretch: condensed; line-height: 1.05; text-wrap: balance; }
+h1, h2 { font-weight: 800; }
+h1 { font-size: clamp(2.6rem, 12.5vw, 5rem); text-transform: uppercase; }
+h2 { font-size: clamp(2rem, 9vw, 3.5rem); text-transform: uppercase; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--zhalto); outline-offset: 3px; }
+.skrito { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.drebno { font-size: .8rem; color: var(--tih); }
+
+.demo { background: var(--krem); color: var(--mastilo); font-size: .8rem; text-align: center; padding: .4rem .75rem; }
+
+.buton, .vtori, .tiho, .lenta {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: .5rem 1.25rem;
+  border-radius: 6px; font-weight: 700; text-decoration: none; text-align: center;
+}
+.buton, .lenta { background: var(--zhalto); color: var(--mastilo); font-family: var(--glaven); font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; }
+.vtori { border: 2px solid currentColor; }
+.tiho { text-decoration: underline; text-underline-offset: 4px; font-weight: 400; }
+
+/* ---------- Начало: табелата светва ---------- */
+.hero__foto { position: relative; }
+.hero__foto img { width: 100%; }
+.hero__foto::before, .hero__foto::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.hero__foto::after { background: linear-gradient(#110e0d 0, transparent 8%, transparent 72%, var(--nosht)); }
+.hero__foto::before { opacity: 0; background: radial-gradient(ellipse 34% 17% at 27% 24%, transparent 55%, rgb(5 4 4 / .93) 100%); }
+.hero__text { display: grid; gap: .6rem; padding: 0 1.25rem 1.25rem; margin-top: -2.5rem; position: relative; }
+.nadpis { font-size: .9rem; color: var(--tih); }
+.ocenka a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-size: .95rem; text-underline-offset: 4px; }
+.ocenka span { color: var(--zhalto); }
+.hero__text .tiho { min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__foto::before { animation: svetva 1.8s .6s ease-in both; }
+}
+@keyframes svetva { from { opacity: 1; } to { opacity: 0; } }
+
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 76rem; margin-inline: auto; min-height: 36rem; }
+  .hero__foto { order: 2; }
+  .hero__foto::after { background: linear-gradient(90deg, var(--nosht), transparent 25%), linear-gradient(#110e0d, transparent 10%, transparent 85%, #110e0d); }
+  .hero__text { margin: 0; justify-items: start; padding: 2rem; }
+}
+
+/* ---------- Голямата сцена ----------
+   Без скрол анимации или при намалено движение се вижда само сглобеният бургер. */
+.scena { background: var(--tamno); position: relative; }
+.scena__lepka { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: .5rem; padding: 1.25rem 0; overflow: clip; }
+.scena h2 { text-align: center; position: relative; z-index: 1; }
+.scena__pole { position: relative; width: 100%; display: flex; justify-content: center; }
+.kula { position: relative; flex: none; width: min(92%, 30rem); aspect-ratio: 756 / 645; }
+.naklon { position: absolute; inset: 0; }
+.kula img { position: absolute; max-width: none; }
+.tsyal { left: 0; width: 100%; top: 0; }
+.plast, .imena, .para { display: none; }
+.znak { position: absolute; top: 245svh; bottom: 0; width: 1px; visibility: hidden; }
+
+/* топъл отблясък зад бургера и мека сянка под него */
+.kula::before, .senka { content: ""; position: absolute; pointer-events: none; }
+.kula::before { inset: 2% -14% -12%; background: radial-gradient(closest-side, rgb(255 158 74 / .2), rgb(255 158 74 / .07) 55%, transparent); }
+.senka { left: 12%; right: 12%; top: 91%; height: 15%; background: radial-gradient(closest-side, rgb(0 0 0 / .85), rgb(0 0 0 / .4) 55%, transparent); }
+
+.scena__dolu { display: grid; gap: .5rem; text-align: center; padding-inline: 1.25rem; position: relative; z-index: 1; width: 100%; max-width: 30rem; }
+.finale { font-family: var(--glaven); font-size: 1.35rem; line-height: 1.2; text-transform: uppercase; }
+.finale__cena { font-size: 2.75rem; font-weight: 800; line-height: 1.1; color: var(--zhalto); }
+
+@media (min-width: 900px) {
+  .scena__lepka {
+    grid-template: "zaglavie pole" 1fr "dolu pole" 1fr / minmax(18rem, 1fr) minmax(0, 1.7fr);
+    column-gap: 2rem; justify-items: start; padding: 1rem max(2rem, (100% - 76rem) / 2);
+  }
+  .scena h2 { grid-area: zaglavie; align-self: end; text-align: left; }
+  .scena__pole { grid-area: pole; align-self: center; }
+  .scena__dolu { grid-area: dolu; text-align: left; padding: 0; gap: .75rem; align-content: start; }
+  .scena__dolu .buton { justify-self: start; padding-inline: 2.5rem; }
+  .finale { font-size: 1.5rem; }
+  .finale__cena { font-size: 4rem; }
+  .kula { width: min(100%, 42rem, 100svh); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 34rem) {
+    .scena { height: 320svh; view-timeline: --scena block; }
+    .scena__lepka { position: sticky; top: 0; height: 100svh; }
+    .scena__pole { min-height: 0; height: 100%; align-items: center; container-type: size; }
+    .kula { --golyam: 1.7; width: auto; height: min(100cqh, 56rem, 158cqw); aspect-ratio: 756 / 1344; }
+    .tsyal { left: 7.54%; width: 85.2%; top: 29.55%; transform-origin: 50% 92%; }
+    .kula::before { inset: 28% -6% 24%; }
+    .senka { left: 17%; right: 17%; top: 67.3%; height: 6%; }
+
+    /* Пластовете са в един ред от началото до края и само се доближават: никой не минава пред друг.
+       --dy: път до мястото, --sv: свиване, когато погледът слиза отгоре към отстрани, --natisk: леко притискане преди покоя.
+       Горните пластове изминават повече и са по-бързи. */
+    .plast { display: block; left: 17.2%; width: 65.61%; transform-origin: 0 0; animation: sglobi linear both; animation-timeline: --scena; }
+    .p1 { top: 7.51%; --dy: 142.0%; --natisk: 6.5%; --sv: 0.85; animation-range: contain 13.4% contain 64.0%; }
+    .p2 { top: 21.58%; --dy: 172.8%; --natisk: 8.5%; --sv: 0.85; animation-range: contain 12.8% contain 63.2%; }
+    .p3 { top: 30.13%; --dy: 100.0%; --natisk: 8.1%; --sv: 0.85; animation-range: contain 12.2% contain 62.4%; }
+    .p4 { top: 37.43%; --dy: 53.2%; --natisk: 6.8%; --sv: 0.85; animation-range: contain 11.6% contain 61.7%; }
+    .p5 { top: 44.57%; --dy: 6.4%; --natisk: 4.4%; --sv: 0.85; animation-range: contain 11.0% contain 60.9%; }
+    .p6 { top: 52.08%; --dy: -29.0%; --natisk: 4.0%; --sv: 0.85; animation-range: contain 10.4% contain 60.1%; }
+    .p7 { top: 60.64%; --dy: -62.8%; --natisk: 2.6%; --sv: 0.85; animation-range: contain 9.8% contain 59.3%; }
+    .p8 { top: 67.34%; --dy: -102.6%; --natisk: 1.9%; --sv: 0.85; animation-range: contain 9.2% contain 58.6%; }
+    .p9 { top: 77.01%; --dy: -166.0%; --natisk: 1.2%; --sv: 0.85; animation-range: contain 8.6% contain 57.8%; }
+    .p10 { top: 81.25%; --dy: -155.6%; --natisk: 0.0%; --sv: 0.74; animation-range: contain 8.0% contain 57.0%; }
+    /* смяната със сглобения бургер е кратка и по време, за да няма прозрачен междинен кадър при бавно скролиране */
+    .tsyal { opacity: 0; transition: opacity .14s; }
+    .gotov .tsyal { opacity: 1; }
+    .gotov .plast { opacity: 0; transition: opacity .1s .14s; }
+
+    .kula, .kula::before, .senka, .imena li { animation: linear both; animation-timeline: --scena; }
+    .kula { animation-name: priblizhi; animation-range: contain 30% contain 78%; }
+    .kula::before { animation-name: poyavi; animation-range: contain 45% contain 78%; }
+    .senka { animation-name: poyavi; animation-range: contain 60% contain 72%; }
+    .tsyal { animation: polyush ease-in-out both; animation-timeline: --scena; animation-range: contain 74% contain 100%; }
+
+    .imena { display: block; position: absolute; inset: 0; pointer-events: none; font-size: .85rem; line-height: 1.2; }
+    .imena li {
+      position: absolute; top: calc(var(--y) * 1%); left: .6rem; width: 5.5rem; translate: 0 -50%;
+      animation-name: izchezni; animation-range: contain calc(var(--r) * 1%) contain calc(var(--r) * 1% + 6%);
+    }
+    .imena li.d { left: auto; right: .6rem; text-align: right; }
+
+    /* наклон след мишката: --mx и --my са от -1 до 1 (app.js) */
+    .naklon { transform-origin: 50% 70%; transform: perspective(60rem) rotateY(calc(var(--mx, 0) * 10deg)) rotateX(calc(var(--my, 0) * -7deg)); transition: transform .35s ease-out; }
+    .senka { translate: calc(var(--mx, 0) * -5%) 0; transition: translate .35s ease-out; }
+    .gotov .naklon { animation: podskok .8s ease-out; }
+
+    /* една неравна мъгла зад питката; вдига се веднъж при сглобяване (под 5 s) и остава едва видима */
+    .kula .para { display: block; left: 26%; width: 48%; height: auto; top: 18.5%; opacity: 0; }
+    .gotov .para { animation: para 4.5s ease-out both; }
+  }
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 34rem) and (min-width: 900px) {
+    .kula { --golyam: 1.75; height: min(100cqh, 56rem, 150cqw); }
+    .imena { font-size: 1rem; }
+    .imena li { width: 7rem; left: calc(50% - 19rem); }
+    .imena li.d { right: calc(50% - 19rem); }
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) { .imena li { left: calc(50% - 17rem) !important; } .imena li.d { left: auto !important; right: calc(50% - 17rem) !important; } }
+@keyframes sglobi {
+  0% { transform: translateY(0) scaleY(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  88% { transform: translateY(calc(var(--dy) + var(--natisk))) scaleY(var(--sv)); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(var(--dy)) scaleY(var(--sv)); }
+}
+@keyframes izchezni { from { opacity: 1; } to { opacity: 0; } }
+@keyframes poyavi { from { opacity: 0; } to { opacity: 1; } }
+@keyframes priblizhi { to { transform: scale(var(--golyam)); } }
+@keyframes polyush { 40% { rotate: -3deg; } 100% { rotate: 2deg; } }
+@keyframes podskok { 0% { scale: 1; } 22% { scale: 1.04 .94; } 48% { scale: .98 1.035; } 72% { scale: 1.01 .99; } 100% { scale: 1; } }
+@keyframes para {
+  0% { opacity: 0; transform: translateY(22%) scale(.9, .7); }
+  45% { opacity: .42; }
+  100% { opacity: .26; transform: none; }
+}
+
+/* ---------- Менюто ---------- */
+.menu { background: var(--krem); color: var(--mastilo); color-scheme: light; }
+.kare { height: 24px; background: repeating-conic-gradient(var(--cherveno) 0 25%, var(--krem) 0 50%) 0 0 / 24px 24px; }
+.vatre { width: min(100% - 2.5rem, 40rem); margin-inline: auto; }
+.menu .vatre { padding-block: 2.5rem 3rem; }
+.beleshka { margin-block: .75rem 1.25rem; font-size: .9rem; border-left: 4px solid var(--cherveno); padding-left: .75rem; }
+.izbor { border: 0; padding: 0; display: flex; min-width: 0; }
+.izbor label { flex: 1 1 auto; display: flex; position: relative; }
+.izbor input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.izbor span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: .25rem .5rem; text-align: center; line-height: 1.15; font-weight: 700; pointer-events: none; }
+.razdeli { border-bottom: 3px solid var(--mastilo); }
+.razdeli span { font-family: var(--glaven); text-transform: uppercase; font-size: 1.1rem; }
+.razdeli input:checked + span { background: var(--mastilo); color: var(--krem); }
+.prevkl { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.prevkl .izbor { flex: 1 1 15rem; border: 2px solid var(--mastilo); border-radius: 999px; overflow: hidden; }
+.prevkl input:checked + span { background: var(--cherveno); color: #fff; }
+.izbor input:focus-visible + span { outline: 3px solid var(--cherveno); outline-offset: -5px; }
+.izbor input:checked:focus-visible + span { outline-color: var(--zhalto); }
+
+.grupa li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-content: start; padding-block: .9rem; border-bottom: 1px solid rgb(34 26 23 / .2); }
+.grupa h4 { font-size: 1.35rem; }
+.grupa h4 small { font-size: .75rem; background: var(--cherveno); color: #fff; padding: .1rem .4rem; border-radius: 3px; vertical-align: middle; text-transform: uppercase; }
+.grupa li p { grid-column: 1; font-size: .875rem; color: #5a4b43; }
+.grupa b { grid-column: 2; grid-row: 1 / span 2; text-align: right; font-family: var(--glaven); font-size: 1.5rem; color: var(--cherveno); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grupa b small { display: block; font: 400 .8rem system-ui, sans-serif; color: #5a4b43; }
+.grupa > .drebno, .kam-menu { color: #5a4b43; margin-top: .75rem; font-size: .85rem; }
+.tor li { grid-template-columns: 1fr auto; }
+
+.grupa li .samo-menu { margin-top: .35rem; color: var(--mastilo); }
+
+/* показва се само избраното; без :has() се виждат всички раздели и цени за един бургер */
+.grupa b.m, .grupa b.dv, .kam-menu, .kam-menu .dv, .grupa li .samo-menu { display: none; }
+.menu:has(#r-tel:checked) :is(.pil, .tor) { display: none; }
+.menu:has(#r-pil:checked) :is(.tel, .tor, .razmer) { display: none; }
+.menu:has(#r-tor:checked) :is(.tel, .pil, .prevkl) { display: none; }
+.menu:has(#v-menu:checked) :is(.kam-menu, .samo-menu) { display: block; }
+.menu:has(#v-menu:checked) .grupa b.s { display: none; }
+.menu:has(#v-menu:checked) .grupa b.m:not(.e, .dv) { display: block; }
+.menu:has(#v-sam:checked):has(#z-dv:checked) .grupa b.s.e { display: none; }
+.menu:has(#v-sam:checked):has(#z-dv:checked) .grupa b.s.dv { display: block; }
+.menu:has(#v-menu:checked):has(#z-ed:checked) .grupa b.m.e { display: block; }
+.menu:has(#v-menu:checked):has(#z-dv:checked) .grupa b.m.dv { display: block; }
+.menu:has(#z-dv:checked) .kam-menu .e { display: none; }
+.menu:has(#z-dv:checked) .kam-menu .dv { display: inline; }
+
+.bombi { margin-top: 2rem; }
+.bombi h3 { font-size: 1.35rem; text-transform: uppercase; padding-bottom: .35rem; border-bottom: 3px solid var(--mastilo); }
+
+@media (min-width: 900px) {
+  .menu .vatre { width: min(100% - 2.5rem, 68rem); }
+  .grupa ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+}
+
+/* ---------- Край ---------- */
+.kray { background: var(--tamno); padding-bottom: 2.5rem; }
+.kray__foto { width: min(100%, 44rem); margin-inline: auto; }
+.kray .vatre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 1.5rem; }
+.znachka { justify-self: start; }
+.status { font-weight: 700; font-size: 1.15rem; border-left: 4px solid var(--zhalto); padding-left: .75rem; }
+.chasove div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .5rem; border-bottom: 1px solid rgb(246 239 225 / .2); }
+.chasove dd { font-variant-numeric: tabular-nums; }
+.utochnyava { font-size: .875rem; color: var(--tih); border: 1px solid rgb(246 239 225 / .25); border-radius: 6px; padding: 1rem; margin-top: .5rem; }
+.utochnyava h3 { color: var(--krem); font-size: 1.15rem; margin-bottom: .35rem; }
+.utochnyava li + li { margin-top: .35rem; }
+
+footer { padding: 2rem 1.25rem 6.5rem; max-width: 40rem; margin-inline: auto; font-size: .85rem; color: var(--tih); display: grid; gap: .75rem; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+details p + p { margin-top: .5rem; }
+
+.lenta { position: fixed; z-index: 5; inset-inline: .75rem; bottom: max(.75rem, env(safe-area-inset-bottom)); box-shadow: 0 6px 24px rgb(0 0 0 / .5); }
+@media (min-width: 900px) { .lenta { inset-inline: auto 1.5rem; bottom: 1.5rem; } }

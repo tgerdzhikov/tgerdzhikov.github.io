@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#110e0d">
+<title>Chicago Burger – бургери в Димитровград (демо)</title>
+<meta name="description" content="Chicago Burger, бургери в Димитровград: меню с цени, работно време и поръчка по телефона. Демо сайт.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="images/fasada-700.webp" imagesrcset="images/fasada-700.webp 700w, images/fasada-1200.webp 1200w" imagesizes="(min-width: 900px) 50vw, 100vw">
+<script src="app.js" defer></script>
+</head>
+<body>
+<p class="demo">Демо, изработено от Тихомир Герджиков. Това не е официалният сайт на Chicago Burger.</p>
+
+<main>
+<section class="hero" aria-labelledby="h-hero">
+  <div class="hero__foto">
+    <img src="images/fasada-700.webp" srcset="images/fasada-700.webp 700w, images/fasada-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1113" fetchpriority="high" alt="Chicago Burger вечер: светещата табела, осветените витрини и масите отпред">
+  </div>
+  <div class="hero__text">
+    <p class="nadpis">Бургери в Димитровград</p>
+    <h1 id="h-hero">Огладня ли?<br>Ето къде свети.</h1>
+    <p class="znachka status" hidden></p>
+    <p class="ocenka"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chicago+Burger+Dimitrovgrad" target="_blank" rel="noopener"><span aria-hidden="true">★</span> 4,6 от 42 отзива в Google · 29.12.2026</a></p>
+    <a class="buton" id="parvi-buton" href="tel:+359878232380">Обади се</a>
+    <a class="tiho" href="#menu">Виж менюто</a>
+  </div>
+</section>
+
+<section class="scena" aria-labelledby="h-chikago">
+  <div class="scena__lepka">
+    <h2 id="h-chikago">Чикаго бургерът</h2>
+    <div class="scena__pole">
+      <div class="kula" id="kula" role="img" aria-label="Чикаго бургер: бриош, айсберг, кисели краставички, лук, два пъти чедър и телешко кюфте, Чикаго сос">
+        <span class="senka"></span>
+        <img class="para" src="images/para.webp" width="420" height="320" alt="" loading="lazy">
+        <div class="naklon">
+        <img class="plast p10" src="images/sloy-10.webp" width="496" height="173" alt="" loading="lazy">
+        <img class="plast p9" src="images/sloy-9.webp" width="496" height="139" alt="" loading="lazy">
+        <img class="plast p8" src="images/sloy-8.webp" width="496" height="170" alt="" loading="lazy">
+        <img class="plast p7" src="images/sloy-7.webp" width="496" height="183" alt="" loading="lazy">
+        <img class="plast p6" src="images/sloy-6.webp" width="496" height="160" alt="" loading="lazy">
+        <img class="plast p5" src="images/sloy-5.webp" width="496" height="183" alt="" loading="lazy">
+        <img class="plast p4" src="images/sloy-4.webp" width="496" height="141" alt="" loading="lazy">
+        <img class="plast p3" src="images/sloy-3.webp" width="496" height="138" alt="" loading="lazy">
+        <img class="plast p2" src="images/sloy-2.webp" width="496" height="150" alt="" loading="lazy">
+        <img class="plast p1" src="images/sloy-1.webp" width="496" height="223" alt="" loading="lazy">
+        <img class="tsyal" src="images/burger.webp" width="756" height="645" alt="" loading="lazy">
+        </div>
+      </div>
+      <ul class="imena" aria-hidden="true">
+        <li style="--y:14;--r:17">Бриош</li>
+        <li class="d" style="--y:25;--r:16">Айсберг</li>
+        <li style="--y:35;--r:15">Лук</li>
+        <li class="d" style="--y:42;--r:14">Кисели краставички</li>
+        <li style="--y:50;--r:13">Чедър</li>
+        <li class="d" style="--y:57;--r:12">Телешко кюфте</li>
+        <li style="--y:66;--r:11">Чедър</li>
+        <li class="d" style="--y:73;--r:10">Телешко кюфте</li>
+        <li style="--y:80;--r:9">Чикаго сос</li>
+        <li class="d" style="--y:88;--r:8">Бриош</li>
+      </ul>
+    </div>
+    <div class="scena__dolu">
+      <div class="finale">
+        <p>2 кюфтета, 2 чедъра, Чикаго сос · 345 г</p>
+        <p class="finale__cena">6,99 €</p>
+      </div>
+      <a class="buton" id="porachay" href="tel:+359878232380">Поръчай този</a>
+      <p class="drebno">Илюстрация по състава. Истинският бургер може да изглежда различно.</p>
+    </div>
+  </div>
+  <span class="znak" id="znak" aria-hidden="true"></span>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-menu">
+  <div class="kare" aria-hidden="true"></div>
+  <div class="vatre">
+    <h2 id="h-menu">Телешко или пилешко?</h2>
+    <p class="beleshka">Цените са от таблата на заведението от януари и февруари 2026 и се уточняват.</p>
+
+    <fieldset class="izbor razdeli">
+      <legend class="skrito">Раздел от менюто</legend>
+      <label><input type="radio" name="razdel" id="r-tel" checked><span>Телешко</span></label>
+      <label><input type="radio" name="razdel" id="r-pil"><span>Пилешко</span></label>
+      <label><input type="radio" name="razdel" id="r-tor"><span>Тортили и салати</span></label>
+    </fieldset>
+    <div class="prevkl">
+      <fieldset class="izbor vid">
+        <legend class="skrito">Само бургер или меню</legend>
+        <label><input type="radio" name="vid" id="v-sam" checked><span>Само бургер</span></label>
+        <label><input type="radio" name="vid" id="v-menu"><span>Меню</span></label>
+      </fieldset>
+      <fieldset class="izbor razmer">
+        <legend class="skrito">Единичен или двоен</legend>
+        <label><input type="radio" name="razmer" id="z-ed" checked><span>Единичен</span></label>
+        <label><input type="radio" name="razmer" id="z-dv"><span>Двоен</span></label>
+      </fieldset>
+    </div>
+
+    <div class="grupa tel">
+      <h3 class="skrito">Телешки бургери</h3>
+      <p class="kam-menu"><span class="e">Единичните менюта са с напитка 330 мл и малки картофки 100 г.</span><span class="dv">Двойните менюта са с напитка 330 мл и големи картофки 140 г.</span></p>
+      <ul>
+        <li><h4>Чикаго бургер <small>двоен</small></h4><p>2 телешки кюфтета, Чикаго сос, 2 чедъра, айсберг, кисели краставички, лук</p>
+          <b class="s">6,99 € <small>345 г</small></b><b class="m">9,99 €</b>
+          <p class="samo-menu">Менюто е с напитка 330 мл и големи картофки 140 г.</p></li>
+        <li><h4>Хамбургер</h4><p>телешко кюфте, кисели краставички, горчица, лук, кетчуп</p>
+          <b class="s e">5,49 € <small>220 г</small></b><b class="s dv">6,49 € <small>310 г</small></b><b class="m e">8,20 €</b><b class="m dv">9,29 €</b></li>
+        <li><h4>Чийзбургер</h4><p>телешко кюфте, чедър, кисели краставички, горчица, лук, кетчуп</p>
+          <b class="s e">5,99 € <small>235 г</small></b><b class="s dv">6,99 € <small>330 г</small></b><b class="m e">8,49 €</b><b class="m dv">9,99 €</b></li>
+        <li><h4>Фреш бургер</h4><p>телешко кюфте, чедър, айсберг, домати, кисели краставички, лук, кетчуп, майонеза</p>
+          <b class="s e">5,99 € <small>235 г</small></b><b class="s dv">6,99 € <small>340 г</small></b><b class="m e">8,49 €</b><b class="m dv">9,99 €</b></li>
+        <li><h4>Рок бургер</h4><p>телешко кюфте, чедър, кисели краставички, лук, BBQ сос, майонеза, горчица</p>
+          <b class="s e">5,99 € <small>235 г</small></b><b class="s dv">6,99 € <small>340 г</small></b><b class="m e">8,49 €</b><b class="m dv">9,99 €</b></li>
+      </ul>
+      <p class="drebno">Всички с питка бриош. При двойните кюфтетата са две.</p>
+    </div>
+
+    <div class="grupa pil">
+      <h3 class="skrito">Пилешки бургери</h3>
+      <ul>
+        <li><h4>Криспи чикен</h4><p>хрупкаво пилешко филе, картофена палачинка, айсберг, кетчуп, майонеза</p><b class="s">6,99 € <small>330 г</small></b><b class="m">9,99 €</b></li>
+        <li><h4>Рок</h4><p>пилешко филе, чедър, кисели краставички, лук, BBQ сос, майонеза, горчица</p><b class="s">6,49 € <small>245 г</small></b><b class="m">8,59 €</b></li>
+        <li><h4>Фреш</h4><p>пилешко филе, чедър, айсберг, домати, кисели краставички, лук, кетчуп, майонеза</p><b class="s">6,49 € <small>245 г</small></b><b class="m">8,59 €</b></li>
+        <li><h4>Пилешки</h4><p>пилешко филе, айсберг, майонеза</p><b class="s">5,99 € <small>235 г</small></b><b class="m">8,49 €</b></li>
+        <li><h4>Мини пилешки</h4><p>съставът се уточнява</p><b class="s">2,59 €</b><b class="m">5,49 €</b></li>
+      </ul>
+      <p class="drebno">Пилешките бургери са с питка бриош.</p>
+    </div>
+
+    <div class="grupa tor">
+      <h3 class="skrito">Тортили и салати</h3>
+      <ul>
+        <li><h4>Тортила криспи чикен</h4><b>7,49 € <small>430 г</small></b></li>
+        <li><h4>Тортила бургер</h4><b>7,49 € <small>370 г</small></b></li>
+        <li><h4>Веган тортила</h4><b>7,49 € <small>470 г</small></b></li>
+        <li><h4>Салата хрупкаво пиле</h4><b>7,49 € <small>330 г</small></b></li>
+        <li><h4>Бургер салата</h4><b>7,49 € <small>330 г</small></b></li>
+        <li><h4>Веган салата</h4><b>7,49 € <small>330 г</small></b></li>
+      </ul>
+    </div>
+
+    <div class="grupa bombi">
+      <h3>Картофки с месо</h3>
+      <ul>
+        <li><h4>Крънч Бомб</h4><b>8,49 €</b></li>
+        <li><h4>Бургер Бомб</h4><b>8,49 €</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="kray" id="kontakti" aria-labelledby="h-kray">
+  <img class="kray__foto" src="images/chadari.webp" width="1100" height="862" loading="lazy" alt="Фасадата на Chicago Burger вечер с червените чадъри и пейките отпред">
+  <div class="vatre">
+    <h2 id="h-kray">Огладня ли?<br>Обади се.</h2>
+    <p>Чикаго бургерът е с две телешки кюфтета, два чедъра и Чикаго сос.</p>
+    <p class="status" hidden></p>
+    <a class="buton" href="tel:+359878232380">Обади се · 087 823 2380</a>
+    <a class="vtori" href="https://www.google.com/maps/dir/?api=1&amp;destination=42.0568781,25.5855041" target="_blank" rel="noopener">Упътване в Google Maps</a>
+    <dl class="chasove">
+      <div><dt>Вторник–събота</dt><dd>11:00–20:00</dd></div>
+      <div><dt>Неделя</dt><dd>8:00–17:00</dd></div>
+      <div><dt>Понеделник</dt><dd>затворено</dd></div>
+    </dl>
+    <p>На място, за вкъщи или с доставка. Поръчката за доставка е по телефона.</p>
+    <div class="utochnyava">
+      <h3>Още се уточнява</h3>
+      <ul>
+        <li>Адресът: в Google е бул. „Трети март“, във Facebook е кв. Каменец, бул. „Димитър Благоев“ 2, Автогара пазара.</li>
+        <li>Часовете са от Google и чакат потвърждение.</li>
+        <li>Докъде се доставя, на каква цена и от каква поръчка.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Снимките са от профилите на заведението. Бургерът в голямата сцена е илюстрация.</p>
+  <details id="poveritelnost">
+    <summary>Политика за поверителност</summary>
+    <p>Тази демо страница не ползва бисквитки и проследяване, няма форми и не събира лични данни.</p>
+    <p>„Обади се“ отваря телефона ви. Връзките към Google Maps ви водят в сайта на Google, където важат неговите правила.</p>
+    <p>Въпроси за данните: Chicago Burger, 087 823 2380. Юридическото име и имейлът ще се добавят заедно с фирмата.</p>
+  </details>
+  <p>Демо от Тихомир Герджиков, Studio TG.</p>
+</footer>
+
+<a class="lenta" id="lenta" href="tel:+359878232380" hidden>Обади се · 087 823 2380</a>
+</body>
+</html>
